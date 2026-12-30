@@ -1,0 +1,70 @@
+---
+import { siteConfig } from '@/config/site.config';
+---
+
+<footer class="mt-16 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+  <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6">
+    <div class="grid gap-8 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <p class="text-sm font-semibold text-[var(--text-primary)]">{siteConfig.brandName}</p>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
+          Files selected in our tools are processed locally inside your browser using JavaScript,
+          WebAssembly, and Web Workers. No files are uploaded to remote processing servers.
+        </p>
+        {
+          siteConfig.isTemporaryCodename && (
+            <p class="mt-3 text-xs text-[var(--text-muted)]">
+              Internal project codename. Final public brand and domain are configurable in central
+              site configuration.
+            </p>
+          )
+        }
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Workshops
+        </p>
+        <ul class="mt-3 space-y-2 text-sm">
+          {
+            siteConfig.primaryNav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Platform & Trust
+        </p>
+        <ul class="mt-3 space-y-2 text-sm">
+          {
+            siteConfig.trustNav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
+      <span>{siteConfig.brandName} — Browser Utility Platform</span>
+      <span class="mono-data">Static Astro Architecture</span>
+    </div>
+  </div>
+</footer>

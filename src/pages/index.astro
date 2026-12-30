@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site.config';
+import { getToolsByCategory } from '@/registry/tools';
+---
+
+<BaseLayout>
+  <section class="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 sm:py-12">
+      <div class="max-w-3xl">
+        <p class="mono-data text-xs font-medium uppercase tracking-wider text-[var(--accent-text)]">
+          Browser File Workshop • Milestone 1 Foundation
+        </p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          Process images, metadata, and PDFs directly in your browser.
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
+          {siteConfig.description}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6">
+    <div class="space-y-10">
+      {
+        siteConfig.categories.map((category) => {
+          const tools = getToolsByCategory(category.slug);
+          return (
+            <div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+                <div>
+                  <h2 class="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+                    {category.label}
+                  </h2>
+                  <p class="mt-1 text-sm text-[var(--text-secondary)]">{category.description}</p>
+                </div>
+                <span class="mono-data text-xs text-[var(--text-muted)]">
+                  {tools.length} MVP tools planned
+                </span>
+              </div>
+
+              <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {tools.map((tool) => (
+                  <article class="surface-panel flex flex-col justify-between p-4">
+                    <div>
+                      <div class="flex items-start justify-between gap-3">
+                        <h3 class="text-sm font-semibold text-[var(--text-primary)]">
+                          {tool.name}
+                        </h3>
+                        <span class="mono-data shrink-0 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--text-muted)]">
+                          {tool.status}
+                        </span>
+                      </div>
+                      <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                        {tool.summary}
+                      </p>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                      {tool.formats.map((fmt) => (
+                        <span class="mono-data rounded-[var(--radius-sm)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
+                          {fmt}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

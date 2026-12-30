@@ -1,0 +1,19 @@
+# Prevent search engines from indexing Cloudflare Pages preview hosts
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://*.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# Immutable long-lived caching for hashed static bundles & self-hosted WASM
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/wasm/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Baseline security headers (deliberately no COOP/COEP to preserve future AdSense compatibility)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

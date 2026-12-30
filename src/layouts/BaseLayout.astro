@@ -1,0 +1,106 @@
+---
+import '@/styles/global.css';
+import { buildCanonicalUrl, siteConfig } from '@/config/site.config';
+import Header from '@/components/static/Header.astro';
+import Footer from '@/components/static/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title = `${siteConfig.brandName} — ${siteConfig.tagline}`,
+  description = siteConfig.description,
+  noindex = siteConfig.isPreviewDeployment,
+  structuredData,
+} = Astro.props;
+
+const canonicalUrl = buildCanonicalUrl(Astro.url.pathname);
+const jsonLdList = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('ul-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (_err) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+
+    {
+      jsonLdList.map((entry) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(entry)} />
+      ))
+    }
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--accent-contrast)]"
+    >
+      Skip to main content
+    </a>
+
+    {
+      siteConfig.isPreviewDeployment && (
+        <div
+          role="status"
+          class="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-1.5 text-center text-xs text-[var(--text-secondary)]"
+        >
+          <span class="mono-data font-medium text-[var(--text-primary)]">
+            {siteConfig.internalCodename}
+          </span>
+          {' '}internal preview ({siteConfig.cloudflarePagesSlug}) — search indexing disabled (<span class="mono-data">noindex</span>).
+        </div>
+      )
+    }
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    {
+      siteConfig.analytics.cloudflareBeaconToken && !siteConfig.isPreviewDeployment && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: siteConfig.analytics.cloudflareBeaconToken })}
+        />
+      )
+    }
+  </body>
+</html>
