@@ -10,12 +10,24 @@ function ensurePdfWorker(): void {
   }
 }
 
-export async function openPdfForRendering(buffer: ArrayBuffer): Promise<pdfjsLib.PDFDocumentProxy> {
+export interface OpenedPdfSession {
+  readonly pdf: pdfjsLib.PDFDocumentProxy;
+  readonly dispose: () => Promise<void>;
+}
+
+export async function openPdfForRendering(buffer: ArrayBuffer): Promise<OpenedPdfSession> {
   ensurePdfWorker();
   const loadingTask = pdfjsLib.getDocument({
     data: new Uint8Array(buffer.slice(0)),
   });
-  return loadingTask.promise;
+  const pdf = await loadingTask.promise;
+  return {
+    pdf,
+    dispose: async () => {
+      await pdf.cleanup().catch(() => {});
+      await loadingTask.destroy().catch(() => {});
+    },
+  };
 }
 
 export async function renderPdfPageToCanvas(

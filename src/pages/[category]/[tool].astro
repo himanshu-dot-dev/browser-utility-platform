@@ -1,0 +1,73 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import { mvpTools, type ToolDescriptor } from '@/registry/tools';
+import { toolDocsById } from '@/registry/toolDocs';
+import { ImageBatchWorkbench } from '@/components/workspace/tools/ImageBatchWorkbench';
+import { ImageMetadataWorkbench } from '@/components/workspace/tools/ImageMetadataWorkbench';
+import { ImageCanvasEditorWorkbench } from '@/components/workspace/tools/ImageCanvasEditorWorkbench';
+import { SvgToPngWorkbench } from '@/components/workspace/tools/SvgToPngWorkbench';
+import { ImageToPdfWorkbench } from '@/components/workspace/tools/ImageToPdfWorkbench';
+import { ImagePipelineWorkbench } from '@/components/workspace/tools/ImagePipelineWorkbench';
+import { PdfMetadataWorkbench } from '@/components/workspace/tools/PdfMetadataWorkbench';
+import { PdfMergerWorkbench } from '@/components/workspace/tools/PdfMergerWorkbench';
+import { PdfPageGridWorkbench } from '@/components/workspace/tools/PdfPageGridWorkbench';
+import { PdfExportSecurityWorkbench } from '@/components/workspace/tools/PdfExportSecurityWorkbench';
+
+export function getStaticPaths() {
+  return mvpTools
+    .filter((tool) => tool.status === 'live')
+    .map((tool) => ({
+      params: { category: tool.category, tool: tool.slug },
+      props: { tool },
+    }));
+}
+
+interface Props {
+  tool: ToolDescriptor;
+}
+
+const { tool } = Astro.props;
+const docs = toolDocsById[tool.id];
+const relatedTools = mvpTools.filter((item) => docs.relatedToolIds.includes(item.id));
+---
+
+<ToolLayout
+  tool={tool}
+  supportedInputs={docs.supportedInputs}
+  supportedOutputs={docs.supportedOutputs}
+  limitations={docs.limitations}
+  faqs={docs.faqs}
+  relatedTools={relatedTools}
+>
+  <Fragment slot="workspace">
+    {tool.id === 'image-compressor' && <ImageBatchWorkbench client:load mode="compress" />}
+    {tool.id === 'image-resizer' && <ImageBatchWorkbench client:load mode="resize" />}
+    {tool.id === 'image-converter' && <ImageBatchWorkbench client:load mode="convert" />}
+    {tool.id === 'image-cropper' && <ImageCanvasEditorWorkbench client:load mode="crop" />}
+    {
+      tool.id === 'image-rotator-flipper' && (
+        <ImageCanvasEditorWorkbench client:load mode="transform" />
+      )
+    }
+    {tool.id === 'svg-to-png' && <SvgToPngWorkbench client:load />}
+    {tool.id === 'image-to-pdf' && <ImageToPdfWorkbench client:load />}
+    {tool.id === 'image-web-pipeline' && <ImagePipelineWorkbench client:load />}
+    {tool.id === 'image-metadata-viewer' && <ImageMetadataWorkbench client:load mode="view" />}
+    {tool.id === 'exif-remover' && <ImageMetadataWorkbench client:load mode="remove" />}
+    {tool.id === 'pdf-metadata-remover' && <PdfMetadataWorkbench client:load />}
+    {tool.id === 'pdf-merger' && <PdfMergerWorkbench client:load />}
+    {tool.id === 'pdf-splitter' && <PdfPageGridWorkbench client:load mode="split" />}
+    {tool.id === 'pdf-page-organizer' && <PdfPageGridWorkbench client:load mode="organize" />}
+    {tool.id === 'pdf-to-image' && <PdfExportSecurityWorkbench client:load mode="to-image" />}
+    {
+      tool.id === 'pdf-password-protect' && (
+        <PdfExportSecurityWorkbench client:load mode="security" />
+      )
+    }
+  </Fragment>
+
+  <Fragment slot="documentation">
+    <h2>{docs.guidanceTitle}</h2>
+    {docs.guidanceParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </Fragment>
+</ToolLayout>

@@ -24,10 +24,9 @@ export interface ToolDescriptor {
 /**
  * Central Tool Registry.
  * Only tools with `status === 'live'` are emitted as indexable routes and added to the sitemap.
- * Tools are marked 'planned' during Milestone 1-4 until implemented and QA-verified in Milestone 5.
  */
 export const mvpTools: readonly ToolDescriptor[] = [
-  // Image Tools (7)
+  // Image Tools (7 + 1 Chained Pipeline)
   {
     id: 'image-compressor',
     slug: 'image-compressor',
@@ -36,7 +35,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Single and batch compression with live visual diff slider and ZIP export.',
     formats: ['JPG', 'PNG', 'WebP', 'AVIF'],
     archetype: 'visual-diff-batch',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'image-resizer',
@@ -46,7 +45,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Resize batches by exact pixels, percentage, or web presets with aspect lock.',
     formats: ['JPG', 'PNG', 'WebP', 'AVIF'],
     archetype: 'visual-diff-batch',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'image-converter',
@@ -56,7 +55,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Convert batches locally between JPG, PNG, WebP, and AVIF with alpha handling.',
     formats: ['JPG', 'PNG', 'WebP', 'AVIF'],
     archetype: 'visual-diff-batch',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'image-cropper',
@@ -66,7 +65,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Interactive touch-friendly crop canvas with aspect-ratio presets and exact px readout.',
     formats: ['JPG', 'PNG', 'WebP'],
     archetype: 'interactive-canvas',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'image-rotator-flipper',
@@ -76,7 +75,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Rotate 90/180/270 degrees or flip horizontally and vertically in batches.',
     formats: ['JPG', 'PNG', 'WebP'],
     archetype: 'interactive-canvas',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'svg-to-png',
@@ -86,7 +85,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Rasterize vector SVG files to crisp 1x-4x high-DPI PNG outputs.',
     formats: ['SVG', 'PNG'],
     archetype: 'linear-export-form',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'image-to-pdf',
@@ -96,7 +95,17 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Combine ordered photos into A4, Letter, or fit-to-image PDFs with size control.',
     formats: ['JPG', 'PNG', 'WebP', 'PDF'],
     archetype: 'linear-export-form',
-    status: 'planned',
+    status: 'live',
+  },
+  {
+    id: 'image-web-pipeline',
+    slug: 'image-web-pipeline',
+    category: 'image-tools',
+    name: 'Image Privacy & Web Prep Pipeline',
+    summary: 'Chain EXIF/GPS removal, max-width resize, format conversion, compression, and ZIP export.',
+    formats: ['JPG', 'PNG', 'WebP', 'AVIF', 'ZIP'],
+    archetype: 'chained-pipeline',
+    status: 'live',
   },
   // Privacy & Metadata Tools (3)
   {
@@ -107,7 +116,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Inspect camera model, timestamps, XMP/IPTC, and embedded GPS coordinates locally.',
     formats: ['JPG', 'PNG', 'WebP', 'TIFF', 'HEIC'],
     archetype: 'privacy-audit-table',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'exif-remover',
@@ -117,7 +126,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Scrub GPS location and camera metadata with lossless JPEG stripping and before/after audit.',
     formats: ['JPG', 'PNG', 'WebP'],
     archetype: 'privacy-audit-table',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'pdf-metadata-remover',
@@ -127,7 +136,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Inspect and wipe hidden Author, Producer, Title, and XMP properties from PDFs.',
     formats: ['PDF'],
     archetype: 'privacy-audit-table',
-    status: 'planned',
+    status: 'live',
   },
   // PDF Tools (5)
   {
@@ -138,7 +147,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Combine multiple PDFs with first-page previews and drag-to-reorder sequencing.',
     formats: ['PDF'],
     archetype: 'visual-page-grid',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'pdf-splitter',
@@ -148,7 +157,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Extract custom page ranges or split every page into a ZIP archive.',
     formats: ['PDF', 'ZIP'],
     archetype: 'visual-page-grid',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'pdf-page-organizer',
@@ -158,7 +167,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Reorder, rotate, and delete individual PDF pages visually in one grid.',
     formats: ['PDF'],
     archetype: 'visual-page-grid',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'pdf-to-image',
@@ -168,7 +177,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Render PDF pages sequentially to PNG, JPG, or WebP and download as ZIP.',
     formats: ['PDF', 'PNG', 'JPG', 'WebP'],
     archetype: 'linear-export-form',
-    status: 'planned',
+    status: 'live',
   },
   {
     id: 'pdf-password-protect',
@@ -178,7 +187,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     summary: 'Encrypt PDFs with AES-256 or remove protection when you know the current password.',
     formats: ['PDF'],
     archetype: 'linear-export-form',
-    status: 'planned',
+    status: 'live',
   },
 ] as const;
 

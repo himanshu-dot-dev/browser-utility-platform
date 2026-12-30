@@ -26,14 +26,17 @@ const guides = (await getCollection('guides'))
 
         <div class="surface-well p-4 lg:col-span-4">
           <p class="text-xs font-semibold text-[var(--text-primary)]">
-            Chained Workflow (Milestone 5)
+            Chained Privacy & Web Prep Pipeline
           </p>
           <p class="mono-data mt-1 text-xs text-[var(--text-secondary)]">
             EXIF Strip → Resize → WebP → Compress → ZIP
           </p>
-          <p class="mt-1.5 text-xs text-[var(--text-muted)]">
-            Pass outputs between tools in memory without saving intermediate files.
-          </p>
+          <a
+            href="/image-tools/image-web-pipeline/"
+            class="mt-2 inline-block text-xs font-medium text-[var(--accent-text)] no-underline hover:underline"
+          >
+            Open chained pipeline →
+          </a>
         </div>
       </div>
     </div>
