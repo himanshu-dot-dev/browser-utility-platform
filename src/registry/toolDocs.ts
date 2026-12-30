@@ -25,38 +25,38 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-compressor': {
     metaDescription:
       'Compress JPG, PNG, WebP, and AVIF images locally in your browser with live split comparison, EXIF privacy stripping, and batch ZIP export. Zero uploads.',
-    engineLabel: 'Web Worker + @jsquash WebAssembly codecs',
+    engineLabel: 'In-browser WebAssembly image engine',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['JPG', 'PNG', 'WebP', 'AVIF', 'ZIP (batch)'],
     steps: [
       {
         title: 'Select photos from your device',
-        detail: 'Drop a single photo or a batch of JPG, PNG, WebP, or AVIF images directly into the stage.',
+        detail: 'Drop a single photo or a batch of JPG, PNG, WebP, or AVIF images directly onto the page.',
       },
       {
-        title: 'Tune quality & inspect live split',
-        detail: 'Adjust WebP, AVIF, or MozJPEG quality locally inside a Web Worker and inspect crispness.',
+        title: 'Tune quality & compare side by side',
+        detail: 'Adjust quality for WebP, AVIF, or JPG in your browser and drag the split slider to check sharpness.',
       },
       {
         title: 'Download individually or as ZIP',
-        detail: 'Save lightweight images straight from browser memory with EXIF & GPS headers stripped.',
+        detail: 'Save lightweight images straight to your device with private location tags removed.',
       },
     ],
     limitations: [
-      'Processing runs sequentially (1 image at a time) on mobile devices to stay within browser RAM limits.',
-      'PNG uses lossless compression; for maximum byte reduction on photographs, switch output format to WebP or JPEG.',
-      'Very large images above 16.7 MP on iOS Safari may hit browser canvas limits unless a max width is set.',
+      'On phones, batches run one photo at a time so your browser tab stays responsive and avoids running out of memory.',
+      'PNG uses lossless compression; switch output format to WebP or JPG for big size reductions on camera photos.',
+      'Very large photos on iPhone/iPad may compress more reliably if you also enter a max width.',
     ],
     guidanceTitle: 'Choosing Practical Compression Settings',
     guidanceParagraphs: [
-      'A quality setting between 75% and 85% in WebP or MozJPEG usually cuts file weight dramatically while keeping edges, text, and skin tones clean. Use the live split-screen slider above to inspect fine detail before downloading.',
-      'For oversized smartphone photos (4000px+ wide), combining quality compression with a 1200px or 1920px max width produces far smaller files than crushing full-resolution pixels alone.',
+      'A quality setting between 75% and 85% in WebP or JPEG usually shrinks file size dramatically while keeping edges, text, and skin tones crisp. Drag the split comparison slider above before saving.',
+      'For huge phone photos (4000px+ wide), combining compression with a 1200px or 1920px max width produces much smaller files than lowering quality alone.',
     ],
     faqs: [
       {
         question: 'Are my photos uploaded to any server?',
         answer:
-          'No. Compression runs inside your browser using WebAssembly codecs (@jsquash) in an isolated Web Worker. Zero file bytes are sent over the network.',
+          'No. Compression runs directly inside your browser using local WebAssembly encoders. Your photos stay on your device from start to finish.',
       },
       {
         question: 'Can I compress multiple images at once?',
@@ -74,7 +74,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-resizer': {
     metaDescription:
       'Resize JPG, PNG, WebP, and AVIF photos in batches by exact pixels, percentage, or web presets with aspect-ratio lock directly in your browser.',
-    engineLabel: 'Web Worker + OffscreenCanvas & @jsquash encoders',
+    engineLabel: 'In-browser canvas scaling & WebAssembly encoders',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['JPG', 'PNG', 'WebP', 'AVIF', 'ZIP (batch)'],
     steps: [
@@ -88,17 +88,17 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
       },
       {
         title: 'Export scaled images locally',
-        detail: 'Verify pixel dimensions in the output queue and save single files or one batch ZIP.',
+        detail: 'Verify pixel dimensions in the queue and save single files or one batch ZIP.',
       },
     ],
     limitations: [
-      'Upscaling small images beyond 100% interpolates existing pixels and will not synthesize sharp new detail.',
-      'Mobile browsers limit individual output canvases to ~16.7 million pixels.',
+      'Making a tiny image larger stretches existing pixels and will not add sharp new detail.',
+      'Mobile browsers cap maximum output canvas dimensions on very huge images.',
     ],
     guidanceTitle: 'Resizing Without Distortion',
     guidanceParagraphs: [
-      'Leave "Preserve aspect ratio" checked and enter only a target width (for example, 1200px for blog images) so height scales proportionally across mixed portrait and landscape batches.',
-      'Percentage scaling reads each photo’s original dimensions first, making it useful for shrinking mixed camera batches by 50% in one pass.',
+      'Leave "Preserve aspect ratio" checked and enter only a target width (for example, 1200px for websites) so height scales naturally across mixed portrait and landscape batches.',
+      'Percentage scaling measures each photo’s original dimensions first, making it easy to cut a folder of camera photos to 50% size in one click.',
     ],
     faqs: [
       {
@@ -109,7 +109,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
       {
         question: 'Does resizing happen locally on my device?',
         answer:
-          'Yes. OffscreenCanvas and WebAssembly encoders run inside your browser with zero server uploads.',
+          'Yes. All image scaling and encoding run directly inside your browser with zero server uploads.',
       },
     ],
     relatedToolIds: ['image-compressor', 'image-cropper', 'image-converter'],
@@ -117,21 +117,21 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-converter': {
     metaDescription:
       'Convert JPG, PNG, WebP, and AVIF image batches locally using WebAssembly codecs with custom JPEG background fill and ZIP download. Zero uploads.',
-    engineLabel: 'Web Worker + @jsquash codecs (WebP / MozJPEG / AVIF / PNG)',
+    engineLabel: 'In-browser WebAssembly format converters',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['WebP', 'JPG', 'PNG', 'AVIF', 'ZIP (batch)'],
     steps: [
       {
         title: 'Drop images in any web format',
-        detail: 'Load JPG, PNG, WebP, or AVIF files straight into browser memory without uploading.',
+        detail: 'Load JPG, PNG, WebP, or AVIF files right in your browser without uploading.',
       },
       {
         title: 'Pick target format & fill color',
-        detail: 'Convert to WebP, AVIF, PNG, or JPEG and choose a background color if flattening alpha transparency.',
+        detail: 'Switch to WebP, AVIF, PNG, or JPG and pick a background color when replacing transparent areas.',
       },
       {
         title: 'Download converted files cleanly',
-        detail: 'Save individual converted images or bundle the entire batch into a single ZIP archive.',
+        detail: 'Save individual converted images or bundle the whole batch into one ZIP archive.',
       },
     ],
     limitations: [
@@ -160,7 +160,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-metadata-viewer': {
     metaDescription:
       'Inspect hidden EXIF camera details, capture timestamps, IPTC/XMP headers, and embedded GPS coordinates in photos locally without uploading files.',
-    engineLabel: 'Web Worker + exifr header parser (read-only)',
+    engineLabel: 'Read-only browser header inspector',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'TIFF', 'HEIC'],
     supportedOutputs: ['On-screen grouped table', 'JSON metadata report'],
     steps: [
@@ -169,28 +169,28 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         detail: 'Drop a JPEG, PNG, WebP, TIFF, or HEIC image from your camera roll or downloads.',
       },
       {
-        title: 'Review highlighted privacy headers',
-        detail: 'Inspect GPS coordinates, camera model, lens details, timestamps, and color profiles grouped by risk.',
+        title: 'Review highlighted privacy details',
+        detail: 'See GPS location coordinates, camera model, lens details, timestamps, and settings grouped clearly.',
       },
       {
-        title: 'Export JSON or clean headers',
-        detail: 'Copy the parsed metadata report as JSON or pass the image directly to EXIF & GPS Remover.',
+        title: 'Download report or clean headers',
+        detail: 'Save a summary if needed, or switch straight to EXIF & GPS Remover to erase personal tags.',
       },
     ],
     limitations: [
-      'Social media platforms (WhatsApp, Instagram, X) usually strip EXIF headers on upload; downloaded social images often show zero camera tags.',
-      'Reads metadata headers only—it does not modify or clean the file.',
+      'Messaging and social apps (WhatsApp, Instagram, X) usually strip EXIF data automatically when images are sent.',
+      'This tool is read-only—it shows hidden details without altering your file.',
     ],
     guidanceTitle: 'Understanding Hidden Photo Metadata',
     guidanceParagraphs: [
-      'Smartphones frequently embed exact GPS latitude/longitude, altitude, capture timestamps, lens specs, and device identifiers inside EXIF and XMP headers.',
-      'Fields highlighted as sensitive help you spot location or device identifiers immediately before sharing photos publicly.',
+      'Phones and cameras frequently store exact GPS latitude/longitude, date and time taken, lens info, and device model inside your photo file.',
+      'Sensitive items are highlighted automatically so you can check whether a picture reveals your home or workplace before sharing it online.',
     ],
     faqs: [
       {
         question: 'Does viewing my photo metadata send my photo anywhere?',
         answer:
-          'No. Only the local file header bytes are parsed inside a browser Web Worker.',
+          'No. Your browser reads only the local file on your device—nothing is uploaded.',
       },
       {
         question: 'Why did my photo show no GPS tags?',
@@ -203,31 +203,31 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'exif-remover': {
     metaDescription:
       'Remove GPS coordinates and EXIF/XMP/IPTC metadata from JPG, PNG, and WebP photos locally. Lossless JPEG marker stripping with Before/After tag audit.',
-    engineLabel: 'Binary JPEG marker stripper & Canvas re-encoder + exifr audit',
+    engineLabel: 'Lossless JPEG cleaner & browser re-encoder',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP'],
     supportedOutputs: ['Cleaned JPG (lossless)', 'Cleaned PNG/WebP', 'ZIP (batch)'],
     steps: [
       {
         title: 'Load photos before sharing',
-        detail: 'Select single photos or batches that may hold GPS coordinates or device metadata.',
+        detail: 'Select single photos or batches that may hold GPS coordinates or device info.',
       },
       {
-        title: 'Strip EXIF, XMP & IPTC locally',
-        detail: 'Binary JPEG APP1/APP13 markers are removed losslessly without re-compressing camera pixels.',
+        title: 'Remove EXIF & GPS tags locally',
+        detail: 'For JPG photos, hidden metadata sections are deleted directly while keeping your image pixels untouched.',
       },
       {
-        title: 'Confirm 0 tags in audit & save',
-        detail: 'Verify Before & After tag counts show GPS cleanly wiped before saving individual files or ZIP.',
+        title: 'Confirm 0 tags remain & download',
+        detail: 'Check the Before & After table confirming GPS data is wiped, then save clean files or a ZIP.',
       },
     ],
     limitations: [
-      'Metadata removal does not erase visual information (such as street signs or faces) inside the pixels themselves.',
-      'PNG and WebP files are cleanly re-encoded via Canvas because lossless segment stripping applies specifically to JPEG APP1/APP13/COM markers.',
+      'Cleaning metadata does not blur or hide street signs, faces, or text visible inside the picture itself.',
+      'PNG and WebP photos are rebuilt cleanly by your browser canvas, whereas JPG photos keep exact original pixel quality.',
     ],
-    guidanceTitle: 'Lossless JPEG Cleaning vs. Re-Encoding',
+    guidanceTitle: 'Lossless Cleaning Without Quality Loss',
     guidanceParagraphs: [
-      'For JPEG photos, this tool strips APP1 (EXIF and XMP), APP13 (IPTC), and COM comment segments directly from the binary file structure while keeping the compressed image pixels and ICC color profile intact—so zero generation loss occurs.',
-      'After cleaning, every file is re-inspected locally to confirm zero remaining EXIF or GPS tags.',
+      'For JPG photos, this tool deletes hidden EXIF, GPS, and camera info directly from the file header while keeping the picture data intact—so your photo stays at 100% original quality.',
+      'Every cleaned photo is double-checked right inside your browser so you can confirm zero GPS tags remain before downloading.',
     ],
     faqs: [
       {
@@ -246,7 +246,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-cropper': {
     metaDescription:
       'Crop JPG, PNG, WebP, and AVIF images in your browser with 1:1, 16:9, 4:3, and 4:5 aspect presets, exact pixel readout, and automatic EXIF cleanup.',
-    engineLabel: 'Browser Canvas 2D + Web Worker encoder',
+    engineLabel: 'In-browser interactive crop editor',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['JPG', 'PNG', 'WebP'],
     steps: [
@@ -288,29 +288,29 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-rotator-flipper': {
     metaDescription:
       'Rotate photos 90°, 180°, or 270° and mirror horizontally or vertically in batches directly inside your browser. Permanent pixel transform with ZIP download.',
-    engineLabel: 'Web Worker + OffscreenCanvas pixel transform',
+    engineLabel: 'In-browser pixel rotation & mirror engine',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['JPG', 'PNG', 'WebP', 'ZIP (batch)'],
     steps: [
       {
         title: 'Select sideways or mirrored photos',
-        detail: 'Add one image or a batch of camera photos that display rotated in browsers or apps.',
+        detail: 'Add one image or a batch of camera photos that show rotated in apps or browsers.',
       },
       {
         title: 'Apply 90° turns or mirror flips',
-        detail: 'Rotate 90°, 180°, 270° or flip horizontally/vertically with live preview confirmation.',
+        detail: 'Rotate 90°, 180°, 270° or flip horizontally/vertically with a live preview.',
       },
       {
-        title: 'Save pixel-corrected images',
-        detail: 'Download upright files individually or as a ZIP archive baked directly into the pixel grid.',
+        title: 'Save upright, ready-to-share images',
+        detail: 'Download corrected photos individually or packed into one ZIP archive.',
       },
     ],
     limitations: [
-      'Rotates pixels cleanly inside OffscreenCanvas rather than altering EXIF Orientation flags, ensuring consistent display across all apps.',
+      'Saves the upright rotation directly into the image itself instead of relying on camera orientation flags, so photos display upright in every app.',
     ],
     guidanceTitle: 'Fixing Sideways Phone Photos Permanently',
     guidanceParagraphs: [
-      'Many apps display sideways images when they ignore EXIF Orientation headers. Baking the 90/180/270-degree rotation or horizontal/vertical mirror directly into pixels guarantees consistent display everywhere.',
+      'Many portals and viewers ignore phone orientation tags and display vertical photos sideways. Saving the actual rotation permanently into the image prevents that everywhere.',
     ],
     faqs: [
       {
@@ -329,7 +329,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'svg-to-png': {
     metaDescription:
       'Convert vector SVG files into crisp 1x–4x high-DPI PNG images with optional transparency locally in your browser. Supports batch rasterization and ZIP.',
-    engineLabel: 'Browser SVG rasterizer + Canvas HiDPI exporter',
+    engineLabel: 'In-browser SVG-to-PNG high-DPI exporter',
     supportedInputs: ['SVG'],
     supportedOutputs: ['PNG', 'ZIP (batch)'],
     steps: [
@@ -339,31 +339,31 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
       },
       {
         title: 'Set 1x–4x scale or custom width',
-        detail: 'Choose crisp HiDPI multipliers and keep transparency or apply a solid background color.',
+        detail: 'Choose crisp high-resolution multipliers and keep transparency or apply a solid background.',
       },
       {
         title: 'Download sharp PNGs or ZIP',
-        detail: 'Export high-resolution PNG files ready for decks, app icons, or social posts.',
+        detail: 'Save crisp PNG images ready for presentations, apps, or social media.',
       },
     ],
     limitations: [
-      'SVGs referencing external cross-origin <image> URLs may fail browser canvas rendering due to CORS security rules.',
-      'Custom external web fonts referenced inside an SVG require embedded paths or system fonts to render identically.',
+      'SVGs that link to external web images may not render inside the browser preview due to browser security rules.',
+      'Custom web fonts referenced inside an SVG render best if converted to outlines beforehand.',
     ],
-    guidanceTitle: 'Exporting Crisp High-DPI PNGs From Vector SVGs',
+    guidanceTitle: 'Exporting Sharp PNGs From Vector SVGs',
     guidanceParagraphs: [
-      'Choose 2x or 4x scale multipliers for Retina/HiDPI logos and icons, or set an exact pixel width while preserving the SVG viewBox aspect ratio.',
+      'Choose 2x or 4x scale multipliers for crisp high-resolution logos and icons, or type an exact pixel width while keeping proportions locked.',
     ],
     faqs: [
       {
         question: 'Does SVG to PNG preserve transparent backgrounds?',
         answer:
-          'Yes, transparency is preserved by default. Uncheck "Transparent background" if you want a solid fill color behind the icon.',
+          'Yes, transparency is kept by default. Uncheck "Transparent background" if you want a solid fill color behind the graphic.',
       },
       {
-        question: 'Why does SVG output scale sharply at 2x or 4x?',
+        question: 'Why does SVG output stay sharp at 2x or 4x?',
         answer:
-          'SVG graphics are mathematical vectors rather than fixed pixels, so scaling before rasterizing renders crisp edges for high-DPI displays.',
+          'SVG graphics are mathematical vectors rather than fixed pixels, so scaling before saving renders crisp edges at any size.',
       },
     ],
     relatedToolIds: ['image-converter', 'image-resizer', 'image-compressor'],
@@ -371,7 +371,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-to-pdf': {
     metaDescription:
       'Combine ordered JPG, PNG, and WebP photos into compact A4, US Letter, or fit-to-image PDF files in your browser with optional optimization and EXIF strip.',
-    engineLabel: 'Web Worker image optimizer + @cantoo/pdf-lib assembler',
+    engineLabel: 'In-browser image optimizer & PDF builder',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP'],
     supportedOutputs: ['PDF'],
     steps: [
@@ -412,35 +412,35 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-web-pipeline': {
     metaDescription:
       'Strip EXIF/GPS metadata, cap max width, convert to WebP or AVIF, compress, and download one ZIP archive in a single local browser worker pipeline.',
-    engineLabel: 'Chained Web Workers (Metadata Strip → Resize → @jsquash → JSZip)',
+    engineLabel: 'Multi-step in-browser workflow engine',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['WebP', 'AVIF', 'JPG', 'PNG', 'ZIP (batch)'],
     steps: [
       {
         title: 'Drop raw camera or product photos',
-        detail: 'Select a full folder of photos ready for blog publishing, e-commerce, or docs.',
+        detail: 'Select a full folder of photos ready for your blog, store, or social posts.',
       },
       {
-        title: 'Configure the 4-stage pipeline',
-        detail: 'Set EXIF/GPS stripping, max width cap, WebP/AVIF conversion, and target quality in one pass.',
+        title: 'Choose your 4 cleanup & size settings',
+        detail: 'Set EXIF/GPS removal, max width, WebP/AVIF format, and quality all in one place.',
       },
       {
-        title: 'Export web-ready assets & ZIP',
-        detail: 'Run all stages inside browser workers and download the finished images or ZIP bundle.',
+        title: 'Export web-ready photos & ZIP',
+        detail: 'Process everything locally on your device and download the finished images or ZIP.',
       },
     ],
     limitations: [
-      'Applies one consistent max-width, format, and quality preset across the entire batch.',
+      'Applies one consistent max-width, format, and quality preset across the whole batch.',
     ],
     guidanceTitle: 'One-Pass Privacy & Web Publishing Workflow',
     guidanceParagraphs: [
-      'Instead of opening four separate tools to clean GPS metadata, resize wide camera photos, convert to WebP, and compress for web delivery, this pipeline runs all four steps sequentially inside browser workers and packs the results into one ZIP.',
+      'Instead of opening four separate tools to clean GPS location tags, resize wide camera photos, convert to WebP, and shrink file sizes, this pipeline handles every step at once and packs the results into one ZIP.',
     ],
     faqs: [
       {
         question: 'Are intermediate files uploaded or saved anywhere?',
         answer:
-          'No. Intermediate buffers stay in browser worker memory and are released immediately after packing the final download.',
+          'No. Files stay in your browser tab memory throughout all four steps and clear automatically when you close the page.',
       },
       {
         question: 'Does the pipeline preserve aspect ratios when capping width?',
@@ -453,41 +453,41 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'pdf-metadata-remover': {
     metaDescription:
       'Inspect and wipe hidden Author, Producer, Creator, Title, and XMP XML metadata from PDF documents strictly inside your browser with zero file uploads.',
-    engineLabel: 'Web Worker + @cantoo/pdf-lib Info & XMP scrubber',
+    engineLabel: 'In-browser PDF property inspector & cleaner',
     supportedInputs: ['PDF'],
     supportedOutputs: ['Cleaned PDF'],
     steps: [
       {
         title: 'Select a PDF to inspect',
-        detail: 'Drop reports, contracts, or resumes directly from disk without uploading bytes.',
+        detail: 'Drop reports, contracts, or resumes directly from your device without uploading.',
       },
       {
-        title: 'Inspect existing document fields',
-        detail: 'Review embedded Author, Creator, Producer, Title, Subject, and XMP streams locally.',
+        title: 'Review hidden document details',
+        detail: 'See embedded Author, software creator, Title, Subject, and XML metadata stored inside the PDF.',
       },
       {
-        title: 'Scrub properties & save clean PDF',
-        detail: 'Clear hidden metadata fields while keeping every page layout, font, and vector intact.',
+        title: 'Clear properties & save clean PDF',
+        detail: 'Wipe hidden metadata fields while keeping every page layout, font, and image intact.',
       },
     ],
     limitations: [
-      'Clearing metadata removes Info dictionary fields and XMP XML streams; it does not redact visible text or images inside pages.',
-      'Password-encrypted PDFs must be unlocked before inspecting or scrubbing metadata.',
+      'Clearing metadata removes hidden document properties; it does not redact or black out visible text on pages.',
+      'Password-protected PDFs must be unlocked first before inspecting or cleaning properties.',
     ],
     guidanceTitle: 'What Hidden Data Lives Inside PDFs',
     guidanceParagraphs: [
-      'Office suites and PDF exporters often write Author names, software versions (Producer/Creator), titles, and timestamps into both the PDF Info dictionary and embedded XMP streams. Scrubbing both locally protects privacy before sharing documents.',
+      'Office apps and PDF writers often save Author names, software details, titles, and timestamps inside document properties. Clearing them locally protects your privacy before sharing PDFs publicly.',
     ],
     faqs: [
       {
         question: 'Is PDF metadata cleaning the same as PDF redaction?',
         answer:
-          'No. Metadata cleaning clears hidden document properties (Author, Producer, dates). It does not black out or remove visible content on pages.',
+          'No. Metadata cleaning clears hidden document properties (Author, software name, dates). It does not black out visible text on pages.',
       },
       {
-        question: 'Does wiping PDF metadata alter layout or text?',
+        question: 'Does wiping PDF metadata change layout or text?',
         answer:
-          'No. Document pages, vector text, and fonts remain untouched; only the document Info dictionary and XML metadata stream are cleared.',
+          'No. Pages, fonts, and layout remain untouched; only hidden document info fields are cleared.',
       },
     ],
     relatedToolIds: ['exif-remover', 'pdf-password-protect', 'pdf-merger'],
@@ -495,13 +495,13 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'pdf-merger': {
     metaDescription:
       'Merge multiple PDF documents in custom order directly in your browser with first-page thumbnails, page count checks, and zero server uploads.',
-    engineLabel: 'PDF.js thumbnail renderer + @cantoo/pdf-lib Web Worker',
+    engineLabel: 'In-browser PDF thumbnail preview & merger',
     supportedInputs: ['PDF (2 or more)'],
     supportedOutputs: ['Combined PDF'],
     steps: [
       {
         title: 'Select two or more PDF files',
-        detail: 'Drop contracts, invoices, or application packets; each file renders a page-1 preview locally.',
+        detail: 'Drop contracts, invoices, or application packets; each file shows a page-1 preview.',
       },
       {
         title: 'Order files in exact sequence',
@@ -509,7 +509,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
       },
       {
         title: 'Merge & download immediately',
-        detail: 'Join documents structurally inside a Web Worker with original text and vectors preserved.',
+        detail: 'Combine files right in your browser with original sharp text and formatting preserved.',
       },
     ],
     limitations: [
@@ -537,7 +537,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'pdf-splitter': {
     metaDescription:
       'Extract specific page ranges (1-3, 5) or split every page into individual PDFs packed in a ZIP archive locally inside your browser without uploading.',
-    engineLabel: 'PDF.js lazy thumbnails + @cantoo/pdf-lib Web Worker',
+    engineLabel: 'In-browser PDF page viewer & splitter',
     supportedInputs: ['PDF'],
     supportedOutputs: ['Extracted PDF', 'Individual Page PDFs (ZIP)'],
     steps: [
@@ -578,13 +578,13 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'pdf-page-organizer': {
     metaDescription:
       'Reorder pages, rotate sideways scans 90°, and delete unwanted PDF pages in a visual thumbnail grid locally in your browser with zero quality loss.',
-    engineLabel: 'PDF.js lazy thumbnails + @cantoo/pdf-lib page copier',
+    engineLabel: 'In-browser PDF page viewer & organizer',
     supportedInputs: ['PDF'],
     supportedOutputs: ['Reordered / Rotated PDF'],
     steps: [
       {
         title: 'Open a PDF in the thumbnail grid',
-        detail: 'Page previews render lazily as you scroll so longer PDFs stay responsive.',
+        detail: 'Page previews load as you scroll so longer PDFs stay quick and smooth.',
       },
       {
         title: 'Reorder, rotate 90°, or delete',
@@ -592,22 +592,22 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
       },
       {
         title: 'Save organized PDF locally',
-        detail: 'Rebuild page order structurally inside a Web Worker with zero re-compression loss.',
+        detail: 'Save the new page order right from browser memory with zero quality loss.',
       },
     ],
     limitations: [
-      'Thumbnails render lazily as you scroll so multi-page PDFs stay lightweight on mobile.',
+      'Thumbnails load on demand as you scroll so multi-page PDFs stay lightweight on phones.',
       'You must keep at least 1 page in the output PDF.',
     ],
     guidanceTitle: 'Visual Page Management Without Cloud Uploads',
     guidanceParagraphs: [
-      'Inspect every page thumbnail in one responsive grid to move pages left or right, rotate sideways scans 90 degrees, and delete blank or unwanted cover sheets in a single export.',
+      'Inspect every page thumbnail in one grid to move pages left or right, rotate sideways scans 90 degrees, and delete blank or unwanted cover sheets in a single export.',
     ],
     faqs: [
       {
-        question: 'Does rotating or deleting pages re-compress text?',
+        question: 'Does rotating or deleting pages blur text or images?',
         answer:
-          'No. Pages are copied structurally with @cantoo/pdf-lib, preserving original vector text and embedded fonts.',
+          'No. Pages are copied directly without re-compressing, keeping original text and graphics sharp.',
       },
       {
         question: 'Will a large 50-page PDF slow down my phone?',
@@ -620,7 +620,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'pdf-to-image': {
     metaDescription:
       'Render PDF pages to crisp PNG, JPG, or WebP images at 1x–3x resolution locally in your browser, with automatic ZIP export for multi-page documents.',
-    engineLabel: 'PDF.js canvas renderer + OffscreenCanvas / @jsquash + JSZip',
+    engineLabel: 'In-browser PDF renderer & image exporter',
     supportedInputs: ['PDF'],
     supportedOutputs: ['PNG', 'JPG', 'WebP', 'ZIP (multi-page)'],
     steps: [
@@ -662,29 +662,29 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
   'pdf-password-protect': {
     metaDescription:
       'Encrypt PDF files with local AES-256 protection or unlock password-protected PDFs you own directly inside your browser tab memory. Zero uploads.',
-    engineLabel: '@cantoo/pdf-lib AES-256 (/V 5 /R 6) + Web Crypto API',
+    engineLabel: 'In-browser AES-256 encryption engine',
     supportedInputs: ['PDF'],
     supportedOutputs: ['AES-256 Protected PDF', 'Unlocked PDF'],
     steps: [
       {
         title: 'Choose Protect or Unlock mode',
-        detail: 'Drop a PDF to either lock with AES-256 encryption or decrypt using your known password.',
+        detail: 'Drop a PDF to either lock with a password or unlock a document using your known password.',
       },
       {
-        title: 'Enter password in tab memory',
-        detail: 'Passwords never leave your browser tab; cryptographic keys are generated locally via Web Crypto.',
+        title: 'Enter your password safely locally',
+        detail: 'Passwords never leave your browser; encryption runs right on your device.',
       },
       {
         title: 'Download encrypted or unlocked PDF',
-        detail: 'Save the protected or decrypted document immediately with zero server round-trips.',
+        detail: 'Save the protected or decrypted document immediately with zero server uploads.',
       },
     ],
     limitations: [
-      'Unlock mode works strictly for documents whose current password you already know. Password cracking is not supported.',
+      'Unlock mode works strictly for PDFs whose current password you already know. Forgotten-password cracking is not supported.',
     ],
-    guidanceTitle: 'AES-256 Browser Encryption',
+    guidanceTitle: 'Strong Browser PDF Encryption',
     guidanceParagraphs: [
-      'Protect mode encrypts your PDF locally using AES-256 (/V 5 /R 6) and Web Crypto randomness. Unlock mode decrypts a protected PDF in browser memory when you provide the valid password and saves an unprotected copy.',
+      'Protect mode locks your PDF locally using industry-standard AES-256 encryption. Unlock mode decrypts a protected PDF right in your browser when you enter the valid password and saves an unprotected copy.',
     ],
     faqs: [
       {

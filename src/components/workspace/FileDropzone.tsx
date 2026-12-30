@@ -98,7 +98,7 @@ export function FileDropzone({
             Drop {multiple ? 'files' : 'a file'} here to process locally
           </p>
           <p className="mt-1 text-[13.5px] text-[var(--text-secondary)]">
-            {helperText ?? 'Runs inside browser Web Workers · Zero server uploads'}
+            {helperText ?? 'Runs locally in your browser · Zero server uploads'}
           </p>
 
           <button

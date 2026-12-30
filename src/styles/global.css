@@ -377,7 +377,40 @@
   color: var(--accent-text);
 }
 
-/* Header Share Popover & Subtle Workspace Reveal */
+/* Header Action Buttons (Share & Theme Toggle) & Share Popover */
+.header-action-btn {
+  cursor: pointer;
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-action-btn svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-action-btn:hover,
+.header-action-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent-tint);
+  color: var(--accent-text);
+  transform: translateY(-1px);
+}
+
+.header-action-btn:hover svg {
+  transform: scale(1.08);
+}
+
+.header-action-btn--theme:hover svg {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.header-action-btn:active {
+  transform: translateY(0);
+}
+
 .share-popover {
   opacity: 0;
   visibility: hidden;
@@ -417,6 +450,8 @@
     scroll-behavior: auto;
   }
   body,
+  .header-action-btn,
+  .header-action-btn svg,
   .share-popover,
   .faq-plus,
   .tool-row-card,

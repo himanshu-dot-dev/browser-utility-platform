@@ -23,8 +23,8 @@ const guides = (await getCollection('guides'))
         </span>
       </h1>
       <p class="mx-auto mt-4 max-w-[560px] text-[15.5px] leading-relaxed text-[var(--text-secondary)]">
-        Compress photos, scrub GPS coordinates, and merge or organize PDFs locally using Web Workers
-        and WebAssembly — no uploads, no accounts.
+        Shrink photos, remove hidden GPS location data, and merge or edit PDFs directly in your
+        browser — fast, free, and without uploading files to any server.
       </p>
 
       <QuickStartRouter client:load />
@@ -45,11 +45,11 @@ const guides = (await getCollection('guides'))
     <div class="mx-auto grid max-w-[1180px] items-center gap-8 lg:grid-cols-12">
       <div class="lg:col-span-6">
         <h2 class="text-[26px] font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">
-          Run multi-step image prep in one local worker pass
+          Clean, resize, and convert batches in one step
         </h2>
         <p class="mt-2.5 text-[14.5px] leading-relaxed text-[var(--text-secondary)]">
-          Instead of downloading and re-uploading files across four separate websites, chain EXIF
-          stripping, max-width resizing, WebP/AVIF conversion, and ZIP bundling locally.
+          Instead of bouncing files across four separate websites, remove GPS tags, resize oversized
+          photos, convert formats, and bundle everything into one ZIP right in your browser.
         </p>
         <a
           href="/image-tools/image-web-pipeline/"
@@ -63,9 +63,9 @@ const guides = (await getCollection('guides'))
         <div class="alpha-checker-box p-5" aria-label="Pipeline step overview">
           <div class="grid gap-2.5">
             <div class="flex items-center justify-between gap-3 rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[13px]">
-              <span><strong>1.</strong> Strip EXIF &amp; GPS Location</span>
+              <span><strong>1.</strong> Remove EXIF &amp; GPS Location</span>
               <span class="mono-data text-xs font-medium" style="color: var(--cat-priv-fg);">
-                Lossless JPEG / Canvas
+                Quality preserved
               </span>
             </div>
             <div class="flex items-center justify-between gap-3 rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[13px]">
@@ -73,13 +73,13 @@ const guides = (await getCollection('guides'))
               <span class="mono-data text-xs text-[var(--text-muted)]">e.g. 1600 px</span>
             </div>
             <div class="flex items-center justify-between gap-3 rounded-[9px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[13px]">
-              <span><strong>3.</strong> Encode WebP / AVIF</span>
+              <span><strong>3.</strong> Convert to WebP / AVIF</span>
               <span class="mono-data text-xs font-medium text-[var(--accent-text)]">
                 Quality 80%
               </span>
             </div>
             <div class="flex items-center justify-between gap-3 rounded-[9px] border border-[var(--accent)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[13px]">
-              <span><strong>4.</strong> Bundle Output Archive</span>
+              <span><strong>4.</strong> Download One Clean ZIP</span>
               <span class="mono-data text-xs font-medium text-[var(--accent-text)]">
                 web-ready.zip
               </span>
@@ -166,8 +166,12 @@ const guides = (await getCollection('guides'))
         </summary>
         <div class="faq-answer-wrap">
           <p>
-            No. Image codecs (@jsquash), EXIF scrubbing, and PDF editing (PDF.js / @cantoo/pdf-lib)
-            execute strictly inside browser Web Workers on your device.
+            No. Every tool runs directly inside your web browser on your own phone or computer, so
+            your photos and PDFs stay on your device from start to finish. (See{' '}
+            <a href="/about/#architecture" class="font-medium text-[var(--accent-text)] underline">
+              how it works under the hood
+            </a>{' '}
+            for technical details.)
           </p>
         </div>
       </details>

@@ -26,4 +26,32 @@ import { siteConfig } from '@/config/site.config';
     <li><strong>Honest constraints:</strong> Where browser memory or codec trade-offs exist (such as large files on mobile devices), we state limits plainly rather than silently failing.</li>
     <li><strong>Batch and workflow ready:</strong> Multi-file queues, visual comparisons, and ZIP exports come standard instead of hidden behind paywalls.</li>
   </ul>
+
+  <h2 id="architecture">How Processing Works Under the Hood</h2>
+  <p>
+    For visitors, developers, and security reviewers who want full technical transparency, every
+    tool executes inside isolated browser Web Workers using vetted open-source libraries:
+  </p>
+  <ul>
+    <li>
+      <strong>Image compression, resizing &amp; conversion:</strong> Powered by
+      <code>@jsquash</code> WebAssembly encoders (MozJPEG, WebP, PNG, AVIF) alongside browser
+      <code>OffscreenCanvas</code> pixel scaling.
+    </li>
+    <li>
+      <strong>Photo metadata &amp; EXIF stripping:</strong> Parsed read-only with <code>exifr</code>;
+      JPEG files are cleaned losslessly by removing binary <code>APP1</code> (EXIF/XMP),
+      <code>APP13</code> (IPTC), and comment segments without re-compressing pixels.
+    </li>
+    <li>
+      <strong>PDF editing &amp; encryption:</strong> Page thumbnails render locally via
+      <code>PDF.js</code>, while merging, splitting, rotation, metadata wiping, and
+      <code>AES-256</code> (<code>/V 5 /R 6</code>) encryption run via
+      <code>@cantoo/pdf-lib</code> and the browser Web Crypto API.
+    </li>
+    <li>
+      <strong>Batch ZIP packaging:</strong> Multi-file downloads are packed directly in browser RAM
+      using <code>fflate</code> and served via temporary in-memory <code>blob:</code> URLs.
+    </li>
+  </ul>
 </InfoPageLayout>
