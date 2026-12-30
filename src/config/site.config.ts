@@ -14,7 +14,7 @@ export interface CategoryMeta {
   readonly order: number;
 }
 
-const DEFAULT_PREVIEW_URL = 'https://browser-utility-lab-preview.pages.dev';
+const DEFAULT_PREVIEW_URL = 'https://browser-utility-platform.pages.dev';
 
 function normalizeOrigin(rawUrl: string | undefined): string {
   const value = (rawUrl ?? '').trim() || DEFAULT_PREVIEW_URL;
@@ -31,7 +31,9 @@ const forcePreviewNoindex =
     (typeof process !== 'undefined' ? process.env.PUBLIC_PREVIEW_NOINDEX : undefined)) === 'true';
 
 const isPagesDevPreview =
-  resolvedSiteUrl.includes('.pages.dev') || resolvedSiteUrl.includes('localhost');
+  resolvedSiteUrl.includes('.pages.dev') ||
+  resolvedSiteUrl.includes('.workers.dev') ||
+  resolvedSiteUrl.includes('localhost');
 
 export const siteConfig = {
   internalCodename: 'Utility Lab',
@@ -41,7 +43,7 @@ export const siteConfig = {
   tagline: 'Privacy-first browser file workshop. Zero uploads, zero sign-ups.',
   description:
     'Compress, resize, convert images, strip EXIF/GPS metadata, and organize PDFs directly inside your browser. All files stay on your device.',
-  cloudflarePagesSlug: 'browser-utility-lab-preview',
+  cloudflarePagesSlug: 'browser-utility-platform',
   siteUrl: resolvedSiteUrl,
   isPreviewDeployment: forcePreviewNoindex || isPagesDevPreview,
   sitemapPath: '/sitemap-index.xml',

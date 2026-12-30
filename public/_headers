@@ -1,8 +1,11 @@
-# Prevent search engines from indexing Cloudflare Pages preview hosts
+# Prevent search engines from indexing Cloudflare temporary preview hosts
 https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
 https://*.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://*.workers.dev/*
   X-Robots-Tag: noindex, nofollow
 
 # Immutable long-lived caching for hashed static bundles & self-hosted WASM

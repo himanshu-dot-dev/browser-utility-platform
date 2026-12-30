@@ -6,5 +6,5 @@
 
 - **Internal project name:** Utility Lab
 - **Project folder / GitHub repository:** `browser-utility-platform`
-- **Cloudflare Pages preview slug:** `browser-utility-lab-preview`
+- **Cloudflare Pages project slug:** `browser-utility-platform`
 - **Production domain:** Undecided
