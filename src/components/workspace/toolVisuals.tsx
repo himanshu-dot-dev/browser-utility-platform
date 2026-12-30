@@ -2,28 +2,37 @@ import {
   Archive,
   AppWindow,
   Binary,
+  Braces,
+  Code,
+  Code2,
   Contrast,
   Crop,
   Droplet,
   FileLock2,
   FilePlus2,
+  FileSpreadsheet,
   FileText,
   Fingerprint,
   Hash,
   Image as ImageIcon,
   Images,
+  KeyRound,
   Layers,
   LayoutGrid,
+  Link as LinkIcon,
   Lock,
   Maximize2,
   Minimize2,
   Palette,
   RefreshCw,
+  Regex,
   RotateCw,
   ScanSearch,
   Scissors,
+  Shield,
   ShieldOff,
   Stamp,
+  Type,
   Workflow,
 } from 'lucide-react';
 import type { CategoryMeta } from '@/config/site.config';
@@ -45,6 +54,10 @@ const CATEGORY_TONES: Record<CategoryMeta['slug'], CategoryTone> = {
   'pdf-tools': {
     label: 'PDF Tools',
     fgVar: 'var(--cat-pdf-fg)',
+  },
+  'developer-tools': {
+    label: 'Developer Tools',
+    fgVar: 'var(--cat-dev-fg)',
   },
 };
 
@@ -109,6 +122,26 @@ function renderGlyph(toolId: string) {
       return <FileText className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'pdf-grayscale':
       return <Contrast className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'json-formatter':
+      return <Braces className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'json-csv-converter':
+      return <FileSpreadsheet className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'xml-formatter':
+      return <Code2 className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'text-base64':
+      return <Type className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'url-encoder-parser':
+      return <LinkIcon className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'html-entity-converter':
+      return <Code className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'jwt-decoder':
+      return <Shield className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'uuid-password-generator':
+      return <KeyRound className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'regex-tester':
+      return <Regex className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'number-ascii-converter':
+      return <Binary className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     default:
       return <Workflow className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
   }

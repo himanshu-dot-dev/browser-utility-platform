@@ -7,6 +7,21 @@ import decodeJpeg, { init as initJpegDecode } from '@jsquash/jpeg/decode.js';
 import encodeWebp, { init as initWebpEncode } from '@jsquash/webp/encode.js';
 import exifr from 'exifr';
 import { degrees, PDFDocument, rgb, StandardFonts } from '@cantoo/pdf-lib';
+import {
+  asciiCodesToText,
+  base64ToUtf8,
+  csvToJson,
+  decodeHtmlEntities,
+  decodeJwtToken,
+  encodeHtmlEntities,
+  formatXmlString,
+  generateSecurePassword,
+  jsonToCsv,
+  textToAsciiCodes,
+  textToUnicodeEscapes,
+  unicodeEscapesToText,
+  utf8ToBase64,
+} from '../src/engine/devUtils.ts';
 
 async function initNodeWasmCodecs() {
   const loadWasm = (relPath) =>
@@ -158,6 +173,23 @@ async function runTests() {
   const reloadedStamped = await PDFDocument.load(stampedBytes);
   assert.equal(reloadedStamped.getPageCount(), 2);
   console.log('✓ @cantoo/pdf-lib watermark & page numbering verified');
+
+  // 7. Pure developer utility helpers (JSON/CSV, XML, UTF-8 Base64, HTML entities, JWT, password, Unicode)
+  const csvOut = jsonToCsv('[{"a":"hello, world","b":1}]');
+  assert.ok(csvOut.includes('"hello, world"'));
+  assert.equal(JSON.parse(csvToJson(csvOut))[0].a, 'hello, world');
+  assert.ok(formatXmlString('<a><b>hi</b></a>', 2).includes('\n  <b>hi</b>'));
+  const b64 = utf8ToBase64('Utility Lab 🚀', true);
+  assert.equal(base64ToUtf8(b64), 'Utility Lab 🚀');
+  assert.equal(decodeHtmlEntities(encodeHtmlEntities('<script>"&\'')), '<script>"&\'');
+  const jwt = decodeJwtToken(
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJpYXQiOjE3OTg2MjAwMDB9.sig',
+  );
+  assert.equal(jwt.payload.sub, '123');
+  assert.equal(generateSecurePassword({ length: 24, upper: true, lower: true, digits: true, symbols: false }).length, 24);
+  assert.equal(asciiCodesToText(textToAsciiCodes('Dev!')), 'Dev!');
+  assert.equal(unicodeEscapesToText(textToUnicodeEscapes('Hi!')), 'Hi!');
+  console.log('✓ Developer utilities (CSV/JSON, XML, Base64, HTML, JWT, Password, ASCII/Unicode) verified');
 }
 
 runTests().catch((err) => {

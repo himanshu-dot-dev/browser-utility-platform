@@ -1114,4 +1114,380 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     ],
     relatedToolIds: ['pdf-to-image', 'pdf-page-organizer', 'pdf-merger'],
   },
+  'json-formatter': {
+    metaDescription:
+      'Format, minify, validate syntax, and escape or unescape JSON strings directly in your browser with instant copy, download, and zero server uploads.',
+    engineLabel: 'Built-in browser JSON parser',
+    supportedInputs: ['Raw or minified JSON', 'Escaped JSON string'],
+    supportedOutputs: ['Beautified JSON (2/4 spaces)', 'Minified JSON', 'Escaped String'],
+    steps: [
+      {
+        title: 'Paste or type JSON data',
+        detail: 'Drop in API responses, config files, or messy minified JSON objects.',
+      },
+      {
+        title: 'Choose Beautify, Minify, or Escape',
+        detail: 'Format with 2 or 4 spaces, strip whitespace, or check for exact syntax errors.',
+      },
+      {
+        title: 'Copy or save .json output',
+        detail: 'Copy formatted JSON with one click or download it straight as a .json file.',
+      },
+    ],
+    limitations: [
+      'Follows strict JSON syntax (comments and trailing commas are flagged as invalid JSON).',
+    ],
+    guidanceTitle: 'Keeping Sensitive JSON Payloads Local',
+    guidanceParagraphs: [
+      'API responses and app configs often contain user records or internal URLs. Formatting and validating JSON directly inside your browser keeps payloads off external paste sites.',
+    ],
+    faqs: [
+      {
+        question: 'Is my JSON saved or logged anywhere?',
+        answer:
+          'No. Everything runs strictly in your browser tab memory and disappears as soon as you clear or close the page.',
+      },
+      {
+        question: 'Does it tell me why invalid JSON fails?',
+        answer:
+          'Yes. Syntax errors display the browser parser error message immediately so you can locate missing quotes or trailing commas.',
+      },
+    ],
+    relatedToolIds: ['json-csv-converter', 'xml-formatter', 'jwt-decoder'],
+  },
+  'json-csv-converter': {
+    metaDescription:
+      'Convert JSON arrays to CSV spreadsheets or parse CSV text back into clean JSON objects directly inside your browser with comma, semicolon, or tab support.',
+    engineLabel: 'In-browser RFC-4180 CSV & JSON converter',
+    supportedInputs: ['JSON Array', 'CSV / TSV Text'],
+    supportedOutputs: ['CSV File (.csv)', 'JSON File (.json)'],
+    steps: [
+      {
+        title: 'Pick conversion direction',
+        detail: 'Switch cleanly between JSON → CSV and CSV → JSON mode at the top.',
+      },
+      {
+        title: 'Paste data & pick delimiter',
+        detail: 'Select comma, semicolon, or tab separation matching your spreadsheet export.',
+      },
+      {
+        title: 'Copy or download converted file',
+        detail: 'Copy output directly or save it locally as a .csv or .json file.',
+      },
+    ],
+    limitations: [
+      'Nested JSON objects inside array items are serialized as compact JSON strings inside CSV cells.',
+    ],
+    guidanceTitle: 'Converting Tables Cleanly Without Server Uploads',
+    guidanceParagraphs: [
+      'Handles quoted cells containing commas or line breaks cleanly according to RFC-4180 rules without sending company exports to remote conversion websites.',
+    ],
+    faqs: [
+      {
+        question: 'Does JSON to CSV preserve commas inside text values?',
+        answer:
+          'Yes. Any field containing commas, quotes, or line breaks is automatically wrapped in double quotes.',
+      },
+      {
+        question: 'Can I convert semicolon-separated European CSV files?',
+        answer:
+          'Yes. Choose Semicolon (;) or Tab from the delimiter menu before converting.',
+      },
+    ],
+    relatedToolIds: ['json-formatter', 'xml-formatter', 'file-hash-generator'],
+  },
+  'xml-formatter': {
+    metaDescription:
+      'Format, indent, minify, and validate XML syntax right inside your browser using the built-in XML parser, with instant error checks and zero uploads.',
+    engineLabel: 'Built-in browser XML DOMParser',
+    supportedInputs: ['XML', 'SVG markup', 'RSS / Sitemap XML'],
+    supportedOutputs: ['Indented XML (2/4 spaces)', 'Minified XML'],
+    steps: [
+      {
+        title: 'Paste XML, sitemap, or SVG markup',
+        detail: 'Insert unformatted or single-line XML straight into the editor.',
+      },
+      {
+        title: 'Format & check syntax automatically',
+        detail: 'Indent nested tags cleanly with 2 or 4 spaces and spot unclosed tag errors.',
+      },
+      {
+        title: 'Copy or download clean XML',
+        detail: 'Grab formatted XML or a minified compact string in one click.',
+      },
+    ],
+    limitations: [
+      'Validates well-formed XML tags using the browser parser rather than checking external XSD schemas.',
+    ],
+    guidanceTitle: 'Checking Feeds, Sitemaps & Config XMLs',
+    guidanceParagraphs: [
+      'Quickly spot mismatched closing tags or missing quotes inside sitemaps, Maven/Android configs, and SVG markup without uploading internal files.',
+    ],
+    faqs: [
+      {
+        question: 'Can it catch unclosed XML tags?',
+        answer:
+          'Yes. Browser DOMParser immediately reports tag mismatch or syntax errors.',
+      },
+    ],
+    relatedToolIds: ['json-formatter', 'html-entity-converter', 'svg-to-png'],
+  },
+  'text-base64': {
+    metaDescription:
+      'Encode plain text or UTF-8 strings into standard or URL-safe Base64 and decode Base64 strings back into readable text locally inside your browser.',
+    engineLabel: 'Native browser UTF-8 TextEncoder & Base64 API',
+    supportedInputs: ['Plain UTF-8 text', 'Base64 / Base64URL strings'],
+    supportedOutputs: ['Base64 string', 'URL-safe Base64', 'Decoded UTF-8 text'],
+    steps: [
+      {
+        title: 'Choose Encode or Decode',
+        detail: 'Switch between Text → Base64 and Base64 → Text anytime.',
+      },
+      {
+        title: 'Paste text or Base64 string',
+        detail: 'Toggle URL-safe mode (- and _ instead of + and /) when preparing tokens or URLs.',
+      },
+      {
+        title: 'Copy result in one click',
+        detail: 'Handled instantaneously in browser memory with full Unicode and emoji support.',
+      },
+    ],
+    limitations: [
+      'Designed for text strings; use Image to Base64 if you want Data URIs for image files.',
+    ],
+    guidanceTitle: 'UTF-8 Safe Encoding vs. Basic btoa()',
+    guidanceParagraphs: [
+      'Standard JavaScript btoa() fails on emojis and accented characters. Encoding via UTF-8 bytes first prevents character corruption across international languages.',
+    ],
+    faqs: [
+      {
+        question: 'Does this support non-English text and emojis?',
+        answer:
+          'Yes. Text is converted through UTF-8 byte arrays first so emojis and accented text encode and decode reliably.',
+      },
+    ],
+    relatedToolIds: ['image-base64', 'jwt-decoder', 'url-encoder-parser'],
+  },
+  'url-encoder-parser': {
+    metaDescription:
+      'Encode and decode URL components, break URLs into protocol/host/path parts, and edit query string parameters interactively in your browser.',
+    engineLabel: 'Built-in browser URL & URLSearchParams API',
+    supportedInputs: ['Full URLs', 'Encoded URL strings', 'Query strings'],
+    supportedOutputs: ['Encoded / Decoded URL', 'Editable Query Parameters table'],
+    steps: [
+      {
+        title: 'Paste a URL or encoded string',
+        detail: 'Enter a full web link or any query parameter string.',
+      },
+      {
+        title: 'Inspect parts or edit query keys',
+        detail: 'View protocol, host, path, and hash, or modify and add query parameters cleanly.',
+      },
+      {
+        title: 'Copy updated or encoded URL',
+        detail: 'Copy the rebuilt URL or encoded string with one click.',
+      },
+    ],
+    limitations: [
+      'Full URL breakdown requires a scheme like https://; partial strings still work in Encode/Decode mode.',
+    ],
+    guidanceTitle: 'Clean Query Parameter Debugging',
+    guidanceParagraphs: [
+      'Long tracking or redirect URLs become readable in seconds when split into individual key-value parameter rows you can toggle or edit directly.',
+    ],
+    faqs: [
+      {
+        question: 'Can I add or delete individual query parameters?',
+        answer:
+          'Yes. Edit keys/values, add new rows, or remove tracking parameters and copy the clean rebuilt URL.',
+      },
+    ],
+    relatedToolIds: ['text-base64', 'html-entity-converter', 'jwt-decoder'],
+  },
+  'html-entity-converter': {
+    metaDescription:
+      'Escape HTML tags into safe entities (&lt;, &gt;, &amp;, &quot;) or decode escaped HTML entities back to readable characters locally in your browser.',
+    engineLabel: 'In-browser HTML entity mapper',
+    supportedInputs: ['HTML markup', 'Escaped HTML entities (&lt;, &#39;, &amp;)'],
+    supportedOutputs: ['Escaped text', 'Decoded readable text'],
+    steps: [
+      {
+        title: 'Pick Escape or Unescape mode',
+        detail: 'Choose whether to convert raw markup into entities or decode existing entities.',
+      },
+      {
+        title: 'Paste code snippet or text',
+        detail: 'Optionally enable encoding for non-ASCII symbols as numeric entities.',
+      },
+      {
+        title: 'Copy safe output',
+        detail: 'Paste directly into templates, documentation, or email HTML.',
+      },
+    ],
+    limitations: [
+      'Decodes common named entities plus decimal (&#123;) and hex (&#x7B;) numeric entities.',
+    ],
+    guidanceTitle: 'Displaying Code Snippets Safely in HTML',
+    guidanceParagraphs: [
+      'Escaping <, >, &, and quotes prevents browsers from treating tutorial code examples or user text as active HTML tags.',
+    ],
+    faqs: [
+      {
+        question: 'Does unescaping execute HTML scripts?',
+        answer:
+          'No. Output is displayed strictly inside plain text boxes without ever rendering as active DOM markup.',
+      },
+    ],
+    relatedToolIds: ['url-encoder-parser', 'xml-formatter', 'text-base64'],
+  },
+  'jwt-decoder': {
+    metaDescription:
+      'Inspect JWT headers, payload claims, and expiration timestamps directly inside your browser without pasting auth tokens onto third-party servers.',
+    engineLabel: 'In-browser Base64URL JWT claim inspector',
+    supportedInputs: ['JSON Web Token (header.payload.signature)'],
+    supportedOutputs: ['Decoded Header JSON', 'Decoded Payload JSON', 'Expiration status'],
+    steps: [
+      {
+        title: 'Paste your JWT string locally',
+        detail: 'Drop a bearer token (with or without Bearer prefix) or load the built-in sample token.',
+      },
+      {
+        title: 'Read header, payload & expiry time',
+        detail: 'View pretty-printed JSON claims plus readable UTC ISO dates for exp and iat fields.',
+      },
+      {
+        title: 'Copy decoded JSON safely',
+        detail: 'Inspect claims cleanly knowing your token never left your device.',
+      },
+    ],
+    limitations: [
+      'Decodes Base64URL header and payload claims only; it does not verify cryptographic signatures because secret/public keys are not uploaded.',
+    ],
+    guidanceTitle: 'Why You Should Never Paste Real JWTs Into Online Cloud Tools',
+    guidanceParagraphs: [
+      'Live session JWTs often grant access to real APIs or accounts. Decoding tokens locally in your browser eliminates the risk of third-party access logs capturing active credentials.',
+    ],
+    faqs: [
+      {
+        question: 'Does this verify whether a JWT signature is valid?',
+        answer:
+          'No. Checking signatures requires your server secret or public key. This tool safely decodes and checks claim timestamps locally.',
+      },
+      {
+        question: 'Are tokens sent over the network?',
+        answer:
+          'Never. Splitting and Base64URL decoding happen purely in your browser memory.',
+      },
+    ],
+    relatedToolIds: ['text-base64', 'json-formatter', 'uuid-password-generator'],
+  },
+  'uuid-password-generator': {
+    metaDescription:
+      'Generate bulk v4 UUIDs and strong customizable random passwords locally inside your browser using the built-in Web Crypto API with zero network requests.',
+    engineLabel: 'Built-in browser Web Crypto API (randomUUID & getRandomValues)',
+    supportedInputs: ['Quantity, length & character rules'],
+    supportedOutputs: ['UUID v4 list', 'Cryptographic random passwords'],
+    steps: [
+      {
+        title: 'Generate bulk UUIDs or a password',
+        detail: 'Pick how many v4 UUIDs to generate (1–50) or adjust password length and symbol sets.',
+      },
+      {
+        title: 'Customize formatting',
+        detail: 'Toggle uppercase or hyphen-free UUIDs, and include uppercase, numbers, or symbols.',
+      },
+      {
+        title: 'Copy generated values locally',
+        detail: 'Everything is created straight from your OS hardware entropy via Web Crypto.',
+      },
+    ],
+    limitations: [
+      'Passwords and UUIDs are never stored—copy and save generated credentials into your password manager before refreshing.',
+    ],
+    guidanceTitle: 'Cryptographic Randomness Inside the Browser',
+    guidanceParagraphs: [
+      'Uses crypto.randomUUID() and rejection-sampled crypto.getRandomValues() rather than weak Math.random(), ensuring unbiased random passwords and compliant v4 UUIDs.',
+    ],
+    faqs: [
+      {
+        question: 'Does anyone else see the passwords generated here?',
+        answer:
+          'No. Values are generated locally inside your browser tab memory and never transmitted anywhere.',
+      },
+    ],
+    relatedToolIds: ['file-hash-generator', 'jwt-decoder', 'text-base64'],
+  },
+  'regex-tester': {
+    metaDescription:
+      'Test JavaScript regular expressions with live match highlights, capture groups, and flags (g, i, m, s, u) directly inside your browser.',
+    engineLabel: 'Built-in browser RegExp engine',
+    supportedInputs: ['Regex pattern + flags', 'Sample test text'],
+    supportedOutputs: ['Highlighted matches', 'Capture groups table'],
+    steps: [
+      {
+        title: 'Enter a regular expression & flags',
+        detail: 'Type your pattern and toggle g, i, m, s, or u flags.',
+      },
+      {
+        title: 'Paste sample text to match',
+        detail: 'Matches highlight live inside your sample text with zero page reloads.',
+      },
+      {
+        title: 'Inspect match indices & groups',
+        detail: 'Review every captured subgroup and character position in the results list.',
+      },
+    ],
+    limitations: [
+      'Uses your browser’s JavaScript RegExp engine; PCRE/Python-only syntax may behave differently.',
+      'Caps match iteration on extremely huge inputs to keep your tab responsive.',
+    ],
+    guidanceTitle: 'Debugging Patterns Without Guesswork',
+    guidanceParagraphs: [
+      'Live inline highlights paired with numbered capture groups make it easy to verify whether parentheses capture exact substrings before deploying patterns to production code.',
+    ],
+    faqs: [
+      {
+        question: 'Why does only the first match appear?',
+        answer:
+          'Enable the "g" (global) flag to find every match across the test string instead of stopping after the first hit.',
+      },
+    ],
+    relatedToolIds: ['json-formatter', 'url-encoder-parser', 'number-ascii-converter'],
+  },
+  'number-ascii-converter': {
+    metaDescription:
+      'Convert numbers live between Binary, Octal, Decimal, and Hexadecimal—and convert text to ASCII decimal codes or Unicode \\uXXXX escapes in your browser.',
+    engineLabel: 'Pure browser integer radix & UTF code-point converter',
+    supportedInputs: ['Binary, Octal, Decimal, Hex', 'Text, ASCII codes, \\uXXXX escapes'],
+    supportedOutputs: ['Live 4-base sync', 'ASCII codes & Unicode escapes'],
+    steps: [
+      {
+        title: 'Edit any number base input',
+        detail: 'Type Binary, Decimal, Hex, or Octal and watch the other three fields update instantly.',
+      },
+      {
+        title: 'Or convert text ↔ ASCII / Unicode',
+        detail: 'Translate strings into decimal ASCII/UTF code points or JavaScript \\uXXXX escapes.',
+      },
+      {
+        title: 'Copy values directly',
+        detail: 'Grab exact hex codes, binary bit strings, or escaped Unicode literals cleanly.',
+      },
+    ],
+    limitations: [
+      'Standard integer number base boxes support integers safely up to BigInt decimal/hex ranges.',
+    ],
+    guidanceTitle: 'Instant Radix & Character Inspection',
+    guidanceParagraphs: [
+      'Useful when inspecting permission bitmasks, color channel hex values, Unicode emoji code points, or ASCII byte sequences.',
+    ],
+    faqs: [
+      {
+        question: 'Does it support large 64-bit hex or binary integers?',
+        answer:
+          'Yes. Number base conversion uses BigInt under the hood so large 64-bit and 128-bit integers stay exact without floating-point rounding.',
+      },
+    ],
+    relatedToolIds: ['text-base64', 'html-entity-converter', 'image-color-extractor'],
+  },
 };

@@ -7,7 +7,7 @@
  */
 
 export interface CategoryMeta {
-  readonly slug: 'image-tools' | 'privacy-tools' | 'pdf-tools';
+  readonly slug: 'image-tools' | 'privacy-tools' | 'pdf-tools' | 'developer-tools';
   readonly label: string;
   readonly shortLabel: string;
   readonly description: string;
@@ -80,11 +80,20 @@ export const siteConfig = {
         'Merge, split, reorder, rotate, delete pages, convert PDF to images, and protect or unlock PDFs locally.',
       order: 3,
     },
+    {
+      slug: 'developer-tools',
+      label: 'Developer Tools',
+      shortLabel: 'Dev Tools',
+      description:
+        'Format JSON and XML, convert JSON/CSV, inspect JWT tokens, test regex, encode Base64/URL/HTML, and generate UUIDs or passwords locally.',
+      order: 4,
+    },
   ] satisfies readonly CategoryMeta[],
   primaryNav: [
     { label: 'Image Tools', href: '/image-tools/' },
     { label: 'Privacy Tools', href: '/privacy-tools/' },
     { label: 'PDF Tools', href: '/pdf-tools/' },
+    { label: 'Dev Tools', href: '/developer-tools/' },
     { label: 'Guides', href: '/guides/' },
   ] as const,
   trustNav: [

@@ -50,6 +50,7 @@
   --cat-img-fg: #c2410c;
   --cat-priv-fg: #0f766e;
   --cat-pdf-fg: #b91c1c;
+  --cat-dev-fg: #1d4ed8;
   --cat-pipe-fg: #1d4ed8;
 
   --success: #047857;
@@ -82,6 +83,7 @@
   --cat-img-fg: #fb923c;
   --cat-priv-fg: #2dd4bf;
   --cat-pdf-fg: #f87171;
+  --cat-dev-fg: #60a5fa;
   --cat-pipe-fg: #60a5fa;
 
   --success: #34d399;

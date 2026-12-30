@@ -18,6 +18,9 @@ import { ImageColorBase64Workbench } from '@/components/workspace/tools/ImageCol
 import { FileIntegrityArchiveWorkbench } from '@/components/workspace/tools/FileIntegrityArchiveWorkbench';
 import { PdfStampWorkbench } from '@/components/workspace/tools/PdfStampWorkbench';
 import { PdfTextGrayscaleWorkbench } from '@/components/workspace/tools/PdfTextGrayscaleWorkbench';
+import { DevTransformWorkbench } from '@/components/workspace/tools/DevTransformWorkbench';
+import { DevInspectorWorkbench } from '@/components/workspace/tools/DevInspectorWorkbench';
+import { DevGeneratorConverterWorkbench } from '@/components/workspace/tools/DevGeneratorConverterWorkbench';
 
 export function getStaticPaths() {
   return mvpTools
@@ -95,6 +98,26 @@ const relatedTools = mvpTools.filter((item) => docs.relatedToolIds.includes(item
     {tool.id === 'pdf-page-numbers' && <PdfStampWorkbench client:load mode="page-numbers" />}
     {tool.id === 'pdf-text-extractor' && <PdfTextGrayscaleWorkbench client:load mode="text" />}
     {tool.id === 'pdf-grayscale' && <PdfTextGrayscaleWorkbench client:load mode="grayscale" />}
+    {tool.id === 'json-formatter' && <DevTransformWorkbench client:load mode="json" />}
+    {tool.id === 'json-csv-converter' && <DevTransformWorkbench client:load mode="json-csv" />}
+    {tool.id === 'xml-formatter' && <DevTransformWorkbench client:load mode="xml" />}
+    {tool.id === 'text-base64' && <DevTransformWorkbench client:load mode="base64" />}
+    {tool.id === 'html-entity-converter' && (
+      <DevTransformWorkbench client:load mode="html-entity" />
+    )}
+    {tool.id === 'url-encoder-parser' && <DevInspectorWorkbench client:load mode="url" />}
+    {tool.id === 'jwt-decoder' && <DevInspectorWorkbench client:load mode="jwt" />}
+    {tool.id === 'regex-tester' && <DevInspectorWorkbench client:load mode="regex" />}
+    {
+      tool.id === 'uuid-password-generator' && (
+        <DevGeneratorConverterWorkbench client:load mode="uuid-password" />
+      )
+    }
+    {
+      tool.id === 'number-ascii-converter' && (
+        <DevGeneratorConverterWorkbench client:load mode="number-ascii" />
+      )
+    }
   </Fragment>
 
   <Fragment slot="documentation">
