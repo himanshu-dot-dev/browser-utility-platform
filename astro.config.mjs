@@ -18,5 +18,18 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    worker: {
+      format: 'es',
+    },
+    optimizeDeps: {
+      exclude: [
+        '@jsquash/jpeg',
+        '@jsquash/webp',
+        '@jsquash/png',
+        '@jsquash/avif',
+        '@jsquash/resize',
+        '@neslinesli93/qpdf-wasm',
+      ],
+    },
   },
 });

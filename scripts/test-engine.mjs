@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { zipSync, unzipSync } from 'fflate';
+import encodeJpeg, { init as initJpegEncode } from '@jsquash/jpeg/encode.js';
+import decodeJpeg, { init as initJpegDecode } from '@jsquash/jpeg/decode.js';
+import encodeWebp, { init as initWebpEncode } from '@jsquash/webp/encode.js';
+import exifr from 'exifr';
+import { PDFDocument } from '@cantoo/pdf-lib';
+
+async function initNodeWasmCodecs() {
+  const loadWasm = (relPath) =>
+    WebAssembly.compile(fs.readFileSync(path.resolve(process.cwd(), 'node_modules', relPath)));
+
+  await Promise.all([
+    initJpegEncode(await loadWasm('@jsquash/jpeg/codec/enc/mozjpeg_enc.wasm')),
+    initJpegDecode(await loadWasm('@jsquash/jpeg/codec/dec/mozjpeg_dec.wasm')),
+    initWebpEncode(await loadWasm('@jsquash/webp/codec/enc/webp_enc.wasm')),
+  ]);
+}
+
+function createSampleRgbaImage(width, height) {
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const idx = (y * width + x) * 4;
+      data[idx] = (x * 13) % 255;
+      data[idx + 1] = (y * 17) % 255;
+      data[idx + 2] = ((x + y) * 7) % 255;
+      data[idx + 3] = 255;
+    }
+  }
+  return { data, width, height, colorSpace: 'srgb' };
+}
+
+function injectFakeApp1ExifSegment(jpegBytes) {
+  // Inject a minimal APP1 (0xFFE1) EXIF header right after SOI (0xFFD8)
+  const payload = Buffer.from('Exif\0\0MM\0*\0\0\0\x08\0\0\0\0\0\0', 'binary');
+  const len = payload.length + 2;
+  const app1 = Buffer.concat([Buffer.from([0xff, 0xe1, (len >> 8) & 0xff, len & 0xff]), payload]);
+  return Buffer.concat([jpegBytes.subarray(0, 2), app1, jpegBytes.subarray(2)]);
+}
+
+function stripJpegApp1AndCom(bytes) {
+  assert.equal(bytes[0], 0xff);
+  assert.equal(bytes[1], 0xd8);
+  const chunks = [bytes.subarray(0, 2)];
+  let offset = 2;
+  while (offset + 1 < bytes.length) {
+    while (offset < bytes.length && bytes[offset] === 0xff) offset += 1;
+    const marker = bytes[offset - 1];
+    const code = bytes[offset];
+    offset += 1;
+    if (code === 0xda || code === 0xd9) {
+      chunks.push(new Uint8Array([marker, code]), bytes.subarray(offset));
+      break;
+    }
+    const segLen = (bytes[offset] << 8) | bytes[offset + 1];
+    const end = offset + segLen;
+    if (code !== 0xe1 && code !== 0xed && code !== 0xfe) {
+      chunks.push(new Uint8Array([marker, code]), bytes.subarray(offset, end));
+    }
+    offset = end;
+  }
+  return Buffer.concat(chunks);
+}
+
+async function runTests() {
+  await initNodeWasmCodecs();
+
+  // 1. fflate ZIP roundtrip
+  const packed = zipSync({ 'hello.txt': new TextEncoder().encode('utility-lab') });
+  const unpacked = unzipSync(packed);
+  assert.equal(new TextDecoder().decode(unpacked['hello.txt']), 'utility-lab');
+  console.log('✓ fflate ZIP pack/unpack verified');
+
+  // 2. @jsquash/jpeg + @jsquash/webp WASM encode/decode
+  const sample = createSampleRgbaImage(32, 32);
+  const jpegBuf = await encodeJpeg(sample, { quality: 80 });
+  assert.ok(jpegBuf.byteLength > 100);
+  const decoded = await decodeJpeg(jpegBuf);
+  assert.equal(decoded.width, 32);
+  assert.equal(decoded.height, 32);
+  const webpBuf = await encodeWebp(sample, { quality: 80 });
+  assert.ok(webpBuf.byteLength > 50);
+  console.log('✓ @jsquash/jpeg & @jsquash/webp WASM encode/decode verified');
+
+  // 3. JPEG lossless metadata segment strip + exifr check
+  const withApp1 = injectFakeApp1ExifSegment(Buffer.from(jpegBuf));
+  const stripped = stripJpegApp1AndCom(withApp1);
+  assert.ok(stripped.length < withApp1.length);
+  const parsedAfter = await exifr.parse(stripped);
+  assert.equal(parsedAfter, undefined);
+  const decodedStripped = await decodeJpeg(stripped.buffer.slice(stripped.byteOffset, stripped.byteOffset + stripped.byteLength));
+  assert.equal(decodedStripped.width, 32);
+  console.log('✓ JPEG lossless EXIF segment strip & decode verified');
+
+  // 4. @cantoo/pdf-lib merge, metadata wipe, AES-256 encrypt + known-password decrypt
+  const docA = await PDFDocument.create();
+  docA.addPage([200, 200]);
+  docA.setAuthor('Sensitive Author');
+  docA.setCreator('Secret App');
+  const bytesA = await docA.save();
+
+  const docB = await PDFDocument.create();
+  docB.addPage([200, 200]);
+  const bytesB = await docB.save();
+
+  const merged = await PDFDocument.create();
+  for (const srcBytes of [bytesA, bytesB]) {
+    const src = await PDFDocument.load(srcBytes);
+    const pages = await merged.copyPages(src, src.getPageIndices());
+    pages.forEach((p) => merged.addPage(p));
+  }
+  assert.equal(merged.getPageCount(), 2);
+
+  // Encrypt AES-256 and unlock with known password
+  merged.encrypt({ userPassword: 'test-pass-123', ownerPassword: 'test-owner-123', algorithm: 'AES-256' });
+  const encryptedBytes = await merged.save({ useObjectStreams: false });
+
+  await assert.rejects(() => PDFDocument.load(encryptedBytes, { ignoreEncryption: false }));
+  const unlocked = await PDFDocument.load(encryptedBytes, { password: 'test-pass-123' });
+  assert.equal(unlocked.getPageCount(), 2);
+  unlocked.setAuthor('');
+  unlocked.setCreator('');
+  const cleanSaved = await unlocked.save();
+  const reloadedClean = await PDFDocument.load(cleanSaved);
+  assert.equal(reloadedClean.getAuthor(), '');
+  console.log('✓ @cantoo/pdf-lib merge, AES-256 encrypt/decrypt & metadata wipe verified');
+}
+
+runTests().catch((err) => {
+  console.error('Engine smoke test FAILED:', err);
+  process.exit(1);
+});
