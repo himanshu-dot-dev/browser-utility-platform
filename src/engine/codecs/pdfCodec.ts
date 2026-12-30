@@ -1,4 +1,5 @@
-import { degrees, PageSizes, PDFDocument } from '@cantoo/pdf-lib';
+import { degrees, PageSizes, PDFDocument, rgb, StandardFonts } from '@cantoo/pdf-lib';
+import type { PdfPageNumberOptions, PdfWatermarkOptions } from '../types';
 
 export interface PdfInspectSummary {
   readonly pageCount: number;
@@ -245,5 +246,100 @@ export async function unlockPdfWithKnownPassword(
   }
 
   const doc = await PDFDocument.load(buffer, { password });
+  return copyToFreshBuffer(await doc.save());
+}
+
+function parseHexToPdfRgb(hex: string) {
+  const clean = hex.replace('#', '').trim();
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
+    return rgb(0.4, 0.4, 0.45);
+  }
+  const r = Number.parseInt(clean.slice(0, 2), 16) / 255;
+  const g = Number.parseInt(clean.slice(2, 4), 16) / 255;
+  const b = Number.parseInt(clean.slice(4, 6), 16) / 255;
+  return rgb(r, g, b);
+}
+
+export async function watermarkPdfPages(
+  buffer: ArrayBuffer,
+  options: PdfWatermarkOptions,
+): Promise<ArrayBuffer> {
+  const label = options.text.trim();
+  if (!label) {
+    throw new Error('Enter watermark text to stamp onto PDF pages.');
+  }
+
+  const doc = await PDFDocument.load(buffer, { ignoreEncryption: false });
+  const font = await doc.embedFont(StandardFonts.HelveticaBold);
+  const color = parseHexToPdfRgb(options.colorHex);
+  const size = Math.max(12, Math.min(120, options.fontSize));
+  const opacity = Math.max(0.05, Math.min(0.95, options.opacity));
+  const rad = (options.angleDegrees * Math.PI) / 180;
+
+  for (const page of doc.getPages()) {
+    const { width, height } = page.getSize();
+    const textWidth = font.widthOfTextAtSize(label, size);
+    const textHeight = font.heightAtSize(size);
+    // Center rotated text cleanly around page midpoint
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+    const x = width / 2 - (textWidth / 2) * cos + (textHeight / 2) * sin;
+    const y = height / 2 - (textWidth / 2) * sin - (textHeight / 2) * cos;
+
+    page.drawText(label, {
+      x,
+      y,
+      size,
+      font,
+      color,
+      opacity,
+      rotate: degrees(options.angleDegrees),
+    });
+  }
+
+  return copyToFreshBuffer(await doc.save());
+}
+
+export async function addPdfPageNumbers(
+  buffer: ArrayBuffer,
+  options: PdfPageNumberOptions,
+): Promise<ArrayBuffer> {
+  const doc = await PDFDocument.load(buffer, { ignoreEncryption: false });
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const pages = doc.getPages();
+  const totalPages = pages.length;
+  const fontSize = Math.max(8, Math.min(28, options.fontSize));
+  const margin = 28;
+
+  pages.forEach((page, idx) => {
+    if (options.skipFirstPage && idx === 0) return;
+
+    const displayNum = options.startNumber + (options.skipFirstPage ? idx - 1 : idx);
+    const displayTotal = options.skipFirstPage ? Math.max(1, totalPages - 1) : totalPages;
+    const label =
+      options.format === 'page-x-of-y'
+        ? `Page ${displayNum} of ${displayTotal}`
+        : options.format === 'x-of-y'
+          ? `${displayNum} / ${displayTotal}`
+          : String(displayNum);
+
+    const { width, height } = page.getSize();
+    const textWidth = font.widthOfTextAtSize(label, fontSize);
+    const isTop = options.position.startsWith('top');
+    const y = isTop ? height - margin - fontSize : margin;
+
+    let x = (width - textWidth) / 2;
+    if (options.position.endsWith('left')) x = margin;
+    if (options.position.endsWith('right')) x = width - margin - textWidth;
+
+    page.drawText(label, {
+      x,
+      y,
+      size: fontSize,
+      font,
+      color: rgb(0.22, 0.25, 0.31),
+    });
+  });
+
   return copyToFreshBuffer(await doc.save());
 }

@@ -1,4 +1,5 @@
 import {
+  addPdfPageNumbers,
   extractPdfPages,
   imagesToPdf,
   inspectPdf,
@@ -7,10 +8,12 @@ import {
   protectPdfWithPassword,
   splitPdfToSinglePages,
   unlockPdfWithKnownPassword,
+  watermarkPdfPages,
   type ImageToPdfEntry,
   type PdfPageOperation,
   type PdfPagePreset,
 } from '../codecs/pdfCodec';
+import type { PdfPageNumberOptions, PdfWatermarkOptions } from '../types';
 import { registerWorkerHandlers } from './workerRuntime';
 
 registerWorkerHandlers({
@@ -73,6 +76,24 @@ registerWorkerHandlers({
     progress(30, 'Decrypting PDF');
     const buffer = await unlockPdfWithKnownPassword(payload.buffer, payload.password);
     progress(100, 'Unlocked');
+    return { result: { buffer, byteLength: buffer.byteLength }, transfer: [buffer] };
+  },
+  watermarkPdf: async (
+    payload: { buffer: ArrayBuffer; options: PdfWatermarkOptions },
+    progress,
+  ) => {
+    progress(30, 'Stamping PDF watermark');
+    const buffer = await watermarkPdfPages(payload.buffer, payload.options);
+    progress(100, 'Watermark applied');
+    return { result: { buffer, byteLength: buffer.byteLength }, transfer: [buffer] };
+  },
+  addPageNumbers: async (
+    payload: { buffer: ArrayBuffer; options: PdfPageNumberOptions },
+    progress,
+  ) => {
+    progress(30, 'Adding page numbers');
+    const buffer = await addPdfPageNumbers(payload.buffer, payload.options);
+    progress(100, 'Page numbers added');
     return { result: { buffer, byteLength: buffer.byteLength }, transfer: [buffer] };
   },
 });

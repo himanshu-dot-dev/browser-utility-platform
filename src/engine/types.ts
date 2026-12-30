@@ -104,3 +104,47 @@ export interface MetadataCleanResult {
   readonly remainingTags: number;
   readonly remainingGps: boolean;
 }
+
+export type WatermarkPosition =
+  | 'bottom-right'
+  | 'bottom-left'
+  | 'top-right'
+  | 'top-left'
+  | 'center'
+  | 'tiled';
+
+export interface ImageWatermarkOptions {
+  readonly text: string;
+  readonly position: WatermarkPosition;
+  readonly opacity: number; // 0.1..1
+  readonly fontScale: number; // percentage of min dimension (2..10)
+  readonly color: string;
+  readonly format: ImageOutputFormat;
+  readonly quality: number;
+}
+
+export type PdfPageNumberPosition =
+  | 'bottom-center'
+  | 'bottom-right'
+  | 'bottom-left'
+  | 'top-center'
+  | 'top-right'
+  | 'top-left';
+
+export type PdfPageNumberFormat = 'number' | 'x-of-y' | 'page-x-of-y';
+
+export interface PdfWatermarkOptions {
+  readonly text: string;
+  readonly opacity: number; // 0.08..0.8
+  readonly fontSize: number;
+  readonly angleDegrees: number;
+  readonly colorHex: string;
+}
+
+export interface PdfPageNumberOptions {
+  readonly position: PdfPageNumberPosition;
+  readonly format: PdfPageNumberFormat;
+  readonly startNumber: number;
+  readonly skipFirstPage: boolean;
+  readonly fontSize: number;
+}

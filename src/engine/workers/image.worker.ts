@@ -1,6 +1,10 @@
-import { processImageInWorker } from '../codecs/imageCodec';
+import {
+  generateFaviconAssetsInWorker,
+  processImageInWorker,
+  watermarkImageInWorker,
+} from '../codecs/imageCodec';
 import { stripJpegMetadataLossless } from '../codecs/metadataCodec';
-import type { ImageTransformOptions } from '../types';
+import type { ImageTransformOptions, ImageWatermarkOptions } from '../types';
 import { registerWorkerHandlers } from './workerRuntime';
 
 registerWorkerHandlers({
@@ -37,5 +41,44 @@ registerWorkerHandlers({
     );
     progress(100, 'Complete');
     return { result, transfer: [result.buffer] };
+  },
+  watermarkImage: async (
+    payload: {
+      buffer: ArrayBuffer;
+      sourceMimeType: string;
+      options: ImageWatermarkOptions;
+      maxSafePixels: number;
+    },
+    progress,
+  ) => {
+    progress(20, 'Applying watermark');
+    const result = await watermarkImageInWorker(
+      payload.buffer,
+      payload.sourceMimeType,
+      payload.options,
+      payload.maxSafePixels,
+    );
+    progress(100, 'Complete');
+    return { result, transfer: [result.buffer] };
+  },
+  generateFavicon: async (
+    payload: {
+      buffer: ArrayBuffer;
+      sourceMimeType: string;
+      paddingPercent?: number;
+      backgroundHex?: string;
+    },
+    progress,
+  ) => {
+    progress(25, 'Rendering icon sizes');
+    const assets = await generateFaviconAssetsInWorker(payload.buffer, payload.sourceMimeType, {
+      paddingPercent: payload.paddingPercent,
+      backgroundHex: payload.backgroundHex,
+    });
+    progress(100, 'Favicon kit ready');
+    return {
+      result: assets,
+      transfer: [assets.icoBuffer, ...assets.pngs.map((p) => p.buffer)],
+    };
   },
 });

@@ -12,6 +12,12 @@ import { PdfMetadataWorkbench } from '@/components/workspace/tools/PdfMetadataWo
 import { PdfMergerWorkbench } from '@/components/workspace/tools/PdfMergerWorkbench';
 import { PdfPageGridWorkbench } from '@/components/workspace/tools/PdfPageGridWorkbench';
 import { PdfExportSecurityWorkbench } from '@/components/workspace/tools/PdfExportSecurityWorkbench';
+import { ImageWatermarkWorkbench } from '@/components/workspace/tools/ImageWatermarkWorkbench';
+import { FaviconGeneratorWorkbench } from '@/components/workspace/tools/FaviconGeneratorWorkbench';
+import { ImageColorBase64Workbench } from '@/components/workspace/tools/ImageColorBase64Workbench';
+import { FileIntegrityArchiveWorkbench } from '@/components/workspace/tools/FileIntegrityArchiveWorkbench';
+import { PdfStampWorkbench } from '@/components/workspace/tools/PdfStampWorkbench';
+import { PdfTextGrayscaleWorkbench } from '@/components/workspace/tools/PdfTextGrayscaleWorkbench';
 
 export function getStaticPaths() {
   return mvpTools
@@ -67,6 +73,28 @@ const relatedTools = mvpTools.filter((item) => docs.relatedToolIds.includes(item
         <PdfExportSecurityWorkbench client:load mode="security" />
       )
     }
+    {tool.id === 'image-watermark' && <ImageWatermarkWorkbench client:load />}
+    {tool.id === 'favicon-generator' && <FaviconGeneratorWorkbench client:load />}
+    {
+      tool.id === 'image-color-extractor' && (
+        <ImageColorBase64Workbench client:load mode="colors" />
+      )
+    }
+    {tool.id === 'image-base64' && <ImageColorBase64Workbench client:load mode="base64" />}
+    {
+      tool.id === 'file-hash-generator' && (
+        <FileIntegrityArchiveWorkbench client:load mode="hash" />
+      )
+    }
+    {
+      tool.id === 'zip-creator-extractor' && (
+        <FileIntegrityArchiveWorkbench client:load mode="zip" />
+      )
+    }
+    {tool.id === 'pdf-watermark' && <PdfStampWorkbench client:load mode="watermark" />}
+    {tool.id === 'pdf-page-numbers' && <PdfStampWorkbench client:load mode="page-numbers" />}
+    {tool.id === 'pdf-text-extractor' && <PdfTextGrayscaleWorkbench client:load mode="text" />}
+    {tool.id === 'pdf-grayscale' && <PdfTextGrayscaleWorkbench client:load mode="grayscale" />}
   </Fragment>
 
   <Fragment slot="documentation">

@@ -700,4 +700,418 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     ],
     relatedToolIds: ['pdf-metadata-remover', 'pdf-merger', 'pdf-page-organizer'],
   },
+  'image-watermark': {
+    metaDescription:
+      'Add custom text watermarks to JPG, PNG, and WebP photos in single or batch mode right inside your browser, with corner or tiled layouts and ZIP export.',
+    engineLabel: 'In-browser canvas overlay & WebAssembly encoders',
+    supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
+    supportedOutputs: ['JPG', 'PNG', 'WebP', 'ZIP (batch)'],
+    steps: [
+      {
+        title: 'Add photos to watermark',
+        detail: 'Drop one image or a folder of photos directly onto the workspace.',
+      },
+      {
+        title: 'Customize text, opacity & position',
+        detail: 'Pick corner, center, or tiled diagonal placement and preview results side by side.',
+      },
+      {
+        title: 'Download watermarked images or ZIP',
+        detail: 'Save single watermarked images or pack the entire batch into one ZIP file.',
+      },
+    ],
+    limitations: [
+      'Watermark font sizing scales automatically based on each image’s width and height so batches stay consistent.',
+      'Re-saves images cleanly in browser memory; keep originals if you ever need unwatermarked copies later.',
+    ],
+    guidanceTitle: 'Practical Watermark Placement Tips',
+    guidanceParagraphs: [
+      'Use 25%–45% opacity with a bottom-right corner mark for subtle attribution, or switch to Tiled mode when protecting client proofs before final delivery.',
+    ],
+    faqs: [
+      {
+        question: 'Can I watermark multiple photos at once?',
+        answer:
+          'Yes. Drop a batch of images, apply your text and position settings once, and download everything together in one ZIP.',
+      },
+      {
+        question: 'Are my photos uploaded to add a watermark?',
+        answer:
+          'No. Watermarking runs strictly inside your browser without uploading files anywhere.',
+      },
+    ],
+    relatedToolIds: ['image-compressor', 'image-cropper', 'pdf-watermark'],
+  },
+  'favicon-generator': {
+    metaDescription:
+      'Generate a multi-size favicon.ico and 16px–512px PNG app icons from any logo or image directly inside your browser, ready to download in one ZIP kit.',
+    engineLabel: 'In-browser icon scaler & ICO binary builder',
+    supportedInputs: ['PNG', 'JPG / JPEG', 'WebP', 'SVG'],
+    supportedOutputs: ['favicon.ico (16/32/48px)', 'PNG (16–512px)', 'HTML tags + ZIP'],
+    steps: [
+      {
+        title: 'Upload your square logo or mark',
+        detail: 'Drop a high-resolution PNG, SVG, or photo to preview how it scales down to 16px.',
+      },
+      {
+        title: 'Adjust optional padding & background',
+        detail: 'Keep a transparent background or add a solid fill color and subtle inner padding.',
+      },
+      {
+        title: 'Download favicon.ico or full ZIP kit',
+        detail: 'Save all web and mobile icon sizes plus copy-ready HTML link tags.',
+      },
+    ],
+    limitations: [
+      'Works best with square images (512×512 or larger); non-square logos are centered cleanly without stretching.',
+    ],
+    guidanceTitle: 'Building Crisp Tiny Icons',
+    guidanceParagraphs: [
+      'Keep your favicon mark bold and simple—thin hairlines disappear at 16×16 pixels. Check the small 16px preview before downloading to confirm edges stay clear.',
+    ],
+    faqs: [
+      {
+        question: 'What sizes are inside the favicon.ico file?',
+        answer:
+          'The generated favicon.ico packs 16×16, 32×32, and 48×48 PNG frames, while the ZIP kit also adds 180×180 Apple Touch and 192×192 / 512×512 Android PNG icons.',
+      },
+      {
+        question: 'Does it preserve transparent backgrounds?',
+        answer:
+          'Yes. Transparent PNG and SVG marks keep their alpha transparency unless you turn on a background color.',
+      },
+    ],
+    relatedToolIds: ['svg-to-png', 'image-resizer', 'image-color-extractor'],
+  },
+  'image-color-extractor': {
+    metaDescription:
+      'Extract dominant HEX and RGB color palettes from any JPG, PNG, WebP, or SVG image right inside your browser with one-click copy and CSS variables export.',
+    engineLabel: 'In-browser pixel color sampler',
+    supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'SVG'],
+    supportedOutputs: ['HEX', 'RGB', 'CSS Custom Properties'],
+    steps: [
+      {
+        title: 'Drop any photo, UI shot, or logo',
+        detail: 'Select an image from your computer or phone right inside your browser.',
+      },
+      {
+        title: 'Inspect top dominant color swatches',
+        detail: 'View clustered HEX and RGB values sorted by visual presence across the image.',
+      },
+      {
+        title: 'Copy swatches or CSS variables',
+        detail: 'Click any color swatch to copy its HEX code or copy the whole palette as CSS variables.',
+      },
+    ],
+    limitations: [
+      'Very subtle gradients are grouped into distinct representative shades rather than listing thousands of near-identical pixels.',
+    ],
+    guidanceTitle: 'Using Extracted Palettes in Design',
+    guidanceParagraphs: [
+      'Upload product photos, brand moodboards, or illustrations to pull clean starting colors and verify contrast before applying them in stylesheets or design decks.',
+    ],
+    faqs: [
+      {
+        question: 'Are uploaded images stored on a server?',
+        answer:
+          'No. Pixel colors are sampled directly inside your browser tab with zero uploads.',
+      },
+      {
+        question: 'What color formats can I copy?',
+        answer:
+          'Every swatch displays both HEX and RGB values, plus a one-click Copy CSS Variables button for web projects.',
+      },
+    ],
+    relatedToolIds: ['favicon-generator', 'image-cropper', 'image-compressor'],
+  },
+  'image-base64': {
+    metaDescription:
+      'Encode PNG, JPG, WebP, or SVG images into Base64 Data URIs and CSS strings—or decode Base64 text back to downloadable image files locally in your browser.',
+    engineLabel: 'Native browser FileReader & Base64 decoder',
+    supportedInputs: ['PNG', 'JPG / JPEG', 'WebP', 'SVG', 'Base64 / Data URI'],
+    supportedOutputs: ['Data URI', 'Raw Base64', 'CSS background url()', 'Image File'],
+    steps: [
+      {
+        title: 'Choose Encode or Decode mode',
+        detail: 'Drop an image to convert to Base64 text, or switch tabs and paste Base64 text to preview an image.',
+      },
+      {
+        title: 'Pick output format',
+        detail: 'Copy full Data URI (data:image/...), CSS url(...), or raw Base64 payload.',
+      },
+      {
+        title: 'Copy snippet or download file',
+        detail: 'Use 1-click copy for code snippets or save decoded Base64 strings back as clean image files.',
+      },
+    ],
+    limitations: [
+      'Base64 encoding increases payload size by ~33%, so it is best suited for small icons (< 50 KB) rather than large photos.',
+    ],
+    guidanceTitle: 'When Base64 Images Help (and When They Don’t)',
+    guidanceParagraphs: [
+      'Embedding tiny icons or email assets as Base64 removes extra network requests, whereas normal website photos should stay external WebP or AVIF files so browsers can cache them efficiently.',
+    ],
+    faqs: [
+      {
+        question: 'Is my pasted Base64 or image sent anywhere?',
+        answer:
+          'No. Encoding and decoding happen instantaneously in your browser memory.',
+      },
+      {
+        question: 'Can I convert a Base64 string without a data:image header?',
+        answer:
+          'Yes. Both full Data URIs and raw Base64 strings are decoded cleanly into previewable, downloadable images.',
+      },
+    ],
+    relatedToolIds: ['svg-to-png', 'image-converter', 'favicon-generator'],
+  },
+  'file-hash-generator': {
+    metaDescription:
+      'Compute SHA-256, SHA-384, and SHA-1 file checksums locally in your browser and compare against an expected hash to verify downloads with zero file uploads.',
+    engineLabel: 'Built-in browser Web Crypto API (SHA-256 / SHA-384 / SHA-1)',
+    supportedInputs: ['Any file type (ZIP, PDF, EXE, DMG, ISO, Images)'],
+    supportedOutputs: ['SHA-256', 'SHA-384', 'SHA-1 checksums'],
+    steps: [
+      {
+        title: 'Select any file from your device',
+        detail: 'Drop installers, archives, PDFs, or images into the local checksum calculator.',
+      },
+      {
+        title: 'Inspect local SHA hashes',
+        detail: 'View SHA-256, SHA-384, and SHA-1 fingerprints computed directly in browser memory.',
+      },
+      {
+        title: 'Compare against expected checksum',
+        detail: 'Paste a publisher’s expected hash to see an instant Match or Mismatch confirmation.',
+      },
+    ],
+    limitations: [
+      'Requires loading the file into browser memory to hash it; avoid multi-gigabyte disk images on low-RAM phones.',
+    ],
+    guidanceTitle: 'Verifying Software & Document Integrity',
+    guidanceParagraphs: [
+      'SHA-256 produces a unique digital fingerprint for any file—even changing a single character creates a completely different hash. Comparing hashes lets you confirm a download wasn’t corrupted or altered.',
+    ],
+    faqs: [
+      {
+        question: 'Do I have to upload sensitive documents to check their hash?',
+        answer:
+          'No. Your browser’s built-in Web Crypto engine calculates every SHA hash locally on your device.',
+      },
+      {
+        question: 'Why are SHA-1 hashes shown alongside SHA-256?',
+        answer:
+          'SHA-256 is the modern standard for security verification; SHA-1 is included for compatibility with older release notes.',
+      },
+    ],
+    relatedToolIds: ['zip-creator-extractor', 'pdf-metadata-remover', 'exif-remover'],
+  },
+  'zip-creator-extractor': {
+    metaDescription:
+      'Create compressed ZIP archives from multiple files or open and extract individual files from any .zip inside your browser with zero uploads or size quotas.',
+    engineLabel: 'In-browser ZIP packer & extractor',
+    supportedInputs: ['Any files (Create)', '.zip archives (Inspect & Extract)'],
+    supportedOutputs: ['.zip archive', 'Extracted individual files'],
+    steps: [
+      {
+        title: 'Choose Create ZIP or Open ZIP',
+        detail: 'Drop files you want to bundle, or load an existing .zip archive to browse its contents.',
+      },
+      {
+        title: 'Review entries & compression level',
+        detail: 'Check filenames and sizes, adjust ZIP compression speed, or pick individual files to save.',
+      },
+      {
+        title: 'Download ZIP or extracted files',
+        detail: 'Save the new .zip file or extract only the specific items you need right away.',
+      },
+    ],
+    limitations: [
+      'AES-encrypted / password-locked .zip files created by external desktop tools cannot be decrypted inside this standard browser ZIP utility.',
+    ],
+    guidanceTitle: 'Bundling & Inspecting Archives Without Cloud Uploads',
+    guidanceParagraphs: [
+      'Need to peek inside an unfamiliar .zip attachment safely before downloading every file, or bundle receipts and photos into one compact archive? Everything runs straight inside browser memory.',
+    ],
+    faqs: [
+      {
+        question: 'Can I extract just one file from inside a ZIP?',
+        answer:
+          'Yes. Inspect mode lists every file inside the archive with its own Download button so you do not need to unpack everything.',
+      },
+      {
+        question: 'Are archived files sent over the internet?',
+        answer:
+          'No. Both ZIP creation and extraction run inside an isolated background thread on your device.',
+      },
+    ],
+    relatedToolIds: ['file-hash-generator', 'image-web-pipeline', 'pdf-splitter'],
+  },
+  'pdf-watermark': {
+    metaDescription:
+      'Add diagonal or horizontal text watermarks (CONFIDENTIAL, DRAFT, or custom text) across every page of a PDF locally in your browser with zero uploads.',
+    engineLabel: 'In-browser PDF stamping engine',
+    supportedInputs: ['PDF'],
+    supportedOutputs: ['Watermarked PDF'],
+    steps: [
+      {
+        title: 'Select a PDF document',
+        detail: 'Drop a contract, invoice, or draft PDF right from your computer or phone.',
+      },
+      {
+        title: 'Customize text, angle & opacity',
+        detail: 'Type your watermark label, pick diagonal (45°) or flat angle, color, size, and opacity.',
+      },
+      {
+        title: 'Stamp & download PDF',
+        detail: 'Apply the watermark cleanly to every page in browser memory and save the output.',
+      },
+    ],
+    limitations: [
+      'Password-protected PDFs must be unlocked before adding a watermark.',
+      'Text watermarks stamp onto all pages uniformly.',
+    ],
+    guidanceTitle: 'Adding Readable Yet Unobtrusive Watermarks',
+    guidanceParagraphs: [
+      'For shared proposals or drafts, setting opacity between 15% and 25% at a 45° diagonal keeps underlying contract clauses completely legible while marking document status clearly.',
+    ],
+    faqs: [
+      {
+        question: 'Does watermarking blur text inside my PDF?',
+        answer:
+          'No. The watermark is drawn as clean vector text directly onto each page without re-compressing existing content.',
+      },
+      {
+        question: 'Do confidential documents stay private?',
+        answer:
+          'Yes. Your PDF stays inside your browser tab memory and is never uploaded to any server.',
+      },
+    ],
+    relatedToolIds: ['pdf-page-numbers', 'pdf-password-protect', 'pdf-metadata-remover'],
+  },
+  'pdf-page-numbers': {
+    metaDescription:
+      'Add custom page numbers (1, 1 / N, Page 1 of N) in top or bottom corners of any PDF locally in your browser, with optional cover-page skip and start offset.',
+    engineLabel: 'In-browser PDF pagination engine',
+    supportedInputs: ['PDF'],
+    supportedOutputs: ['Numbered PDF'],
+    steps: [
+      {
+        title: 'Load your PDF file',
+        detail: 'Select any unencrypted report, thesis, or application packet from your device.',
+      },
+      {
+        title: 'Pick position & number style',
+        detail: 'Choose bottom/top alignment, numbering style (1, 1 / 10, Page 1 of 10), and cover-page skip.',
+      },
+      {
+        title: 'Download numbered PDF',
+        detail: 'Stamp clean vector page numbers onto every page locally with zero uploads.',
+      },
+    ],
+    limitations: [
+      'Locked PDFs must be unlocked before page numbers can be added.',
+    ],
+    guidanceTitle: 'Clean Pagination for Reports & Submissions',
+    guidanceParagraphs: [
+      'Turn on "Skip page 1" when numbering reports with a title cover so page numbering starts cleanly as "1" on the second page.',
+    ],
+    faqs: [
+      {
+        question: 'Can I skip numbering the cover page?',
+        answer:
+          'Yes. Check "Skip first page (cover sheet)" so numbering begins cleanly on page 2.',
+      },
+      {
+        question: 'Does adding page numbers degrade PDF quality?',
+        answer:
+          'No. Vector fonts are stamped directly onto existing pages without rasterizing text or images.',
+      },
+    ],
+    relatedToolIds: ['pdf-merger', 'pdf-watermark', 'pdf-page-organizer'],
+  },
+  'pdf-text-extractor': {
+    metaDescription:
+      'Extract selectable text page by page from PDF documents directly inside your browser, with word counts, one-click clipboard copy, and .txt export.',
+    engineLabel: 'In-browser PDF text reader',
+    supportedInputs: ['PDF (with selectable text)'],
+    supportedOutputs: ['Plain Text (.txt)', 'Clipboard copy'],
+    steps: [
+      {
+        title: 'Open a PDF locally',
+        detail: 'Drop a PDF report, manual, or article straight into your browser.',
+      },
+      {
+        title: 'Review extracted pages & counts',
+        detail: 'View text cleanly separated by page along with total word and character counts.',
+      },
+      {
+        title: 'Copy text or download .txt',
+        detail: 'Copy all text in one click or save everything as a clean .txt document.',
+      },
+    ],
+    limitations: [
+      'Reads embedded digital text only; scanned image-only PDFs contain no text layer to extract without OCR.',
+      'Multi-column magazine layouts may appear sequentially block by block.',
+    ],
+    guidanceTitle: 'Checking Text-Based vs. Scanned PDFs',
+    guidanceParagraphs: [
+      'If you can highlight words inside your PDF reader, this tool extracts them instantaneously. If a PDF is a flat camera scan with zero selectable text, extracted output will appear empty.',
+    ],
+    faqs: [
+      {
+        question: 'Why did a scanned PDF extract very little or no text?',
+        answer:
+          'Scanned PDFs store pages as flat photographs rather than digital text characters, so an OCR engine is required to recognize letters inside scans.',
+      },
+      {
+        question: 'Are extracted documents uploaded anywhere?',
+        answer:
+          'No. PDF parsing runs strictly inside your browser tab memory.',
+      },
+    ],
+    relatedToolIds: ['pdf-splitter', 'pdf-metadata-remover', 'pdf-to-image'],
+  },
+  'pdf-grayscale': {
+    metaDescription:
+      'Convert color PDFs into clean black-and-white / grayscale PDFs inside your browser for ink-saving printing and smaller visual proofs. Zero file uploads.',
+    engineLabel: 'In-browser PDF grayscale renderer',
+    supportedInputs: ['PDF'],
+    supportedOutputs: ['Grayscale PDF'],
+    steps: [
+      {
+        title: 'Drop a color PDF document',
+        detail: 'Load slides, brochures, or forms from your device without uploading.',
+      },
+      {
+        title: 'Pick 1x or 2x print clarity',
+        detail: 'Choose 1x for fast lighter files or 2x for sharp text and charts before printing.',
+      },
+      {
+        title: 'Convert & save grayscale PDF',
+        detail: 'Download the black-and-white PDF ready for printers or grayscale submissions.',
+      },
+    ],
+    limitations: [
+      'Renders pages to crisp grayscale images to guarantee true black-and-white output, meaning text in the output is flattened rather than selectable.',
+      'For 30+ page PDFs on mobile, keep 1x clarity to stay inside browser RAM limits.',
+    ],
+    guidanceTitle: 'Preparing Color PDFs for Black-and-White Printing',
+    guidanceParagraphs: [
+      'Converting colorful slides or charts to true grayscale beforehand lets you preview contrast cleanly and avoid washed-out prints when printing on monochrome office printers.',
+    ],
+    faqs: [
+      {
+        question: 'Can I still select or highlight text in the grayscale PDF?',
+        answer:
+          'No. Pages are converted visually to clean grayscale images so colored graphics, charts, and backgrounds all become true black-and-white.',
+      },
+      {
+        question: 'Which quality setting should I pick?',
+        answer:
+          '2x produces crisp readable text for standard documents and reports; 1x keeps long multi-page PDFs faster and lighter on phones.',
+      },
+    ],
+    relatedToolIds: ['pdf-to-image', 'pdf-page-organizer', 'pdf-merger'],
+  },
 };

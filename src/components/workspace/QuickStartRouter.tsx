@@ -34,7 +34,7 @@ function classifyFile(file: File): DetectedFileInfo {
         { label: 'Merge PDFs', href: '/pdf-tools/pdf-merger/' },
         { label: 'Split / Extract Pages', href: '/pdf-tools/pdf-splitter/' },
         { label: 'Page Organizer', href: '/pdf-tools/pdf-page-organizer/' },
-        { label: 'Wipe PDF Metadata', href: '/privacy-tools/pdf-metadata-remover/' },
+        { label: 'Add Watermark', href: '/pdf-tools/pdf-watermark/' },
         { label: 'Protect / Unlock PDF', href: '/pdf-tools/pdf-password-protect/' },
       ],
     };
@@ -45,20 +45,47 @@ function classifyFile(file: File): DetectedFileInfo {
       name: file.name,
       size: file.size,
       kindLabel: 'SVG vector',
-      suggestions: [{ label: 'Convert SVG to PNG', href: '/image-tools/svg-to-png/' }],
+      suggestions: [
+        { label: 'Convert SVG to PNG', href: '/image-tools/svg-to-png/' },
+        { label: 'Favicon Generator', href: '/image-tools/favicon-generator/' },
+      ],
+    };
+  }
+
+  if (mime === 'application/zip' || lower.endsWith('.zip')) {
+    return {
+      name: file.name,
+      size: file.size,
+      kindLabel: 'ZIP archive',
+      suggestions: [
+        { label: 'Inspect & Extract ZIP', href: '/privacy-tools/zip-creator-extractor/' },
+        { label: 'Verify File Hash', href: '/privacy-tools/file-hash-generator/' },
+      ],
+    };
+  }
+
+  if (mime.startsWith('image/') || /\.(png|jpe?g|webp|avif|gif)$/i.test(lower)) {
+    return {
+      name: file.name,
+      size: file.size,
+      kindLabel: 'Image file',
+      suggestions: [
+        { label: 'Compress Image', href: '/image-tools/image-compressor/' },
+        { label: 'EXIF & GPS Remover', href: '/privacy-tools/exif-remover/' },
+        { label: 'Watermark Image', href: '/image-tools/image-watermark/' },
+        { label: 'Extract Colors', href: '/image-tools/image-color-extractor/' },
+        { label: 'Web Prep Pipeline', href: '/image-tools/image-web-pipeline/' },
+      ],
     };
   }
 
   return {
     name: file.name,
     size: file.size,
-    kindLabel: 'Raster image',
+    kindLabel: 'Local file',
     suggestions: [
-      { label: 'Compress Image', href: '/image-tools/image-compressor/' },
-      { label: 'EXIF & GPS Remover', href: '/privacy-tools/exif-remover/' },
-      { label: 'Convert Format', href: '/image-tools/image-converter/' },
-      { label: 'Resize / Crop', href: '/image-tools/image-resizer/' },
-      { label: 'Web Prep Pipeline', href: '/image-tools/image-web-pipeline/' },
+      { label: 'File Hash Verifier', href: '/privacy-tools/file-hash-generator/' },
+      { label: 'Pack into ZIP', href: '/privacy-tools/zip-creator-extractor/' },
     ],
   };
 }
@@ -179,7 +206,7 @@ export function QuickStartRouter() {
           ref={fileInputRef}
           id={fileInputId}
           type="file"
-          accept="image/*,.svg,application/pdf,.pdf"
+          accept="image/*,.svg,application/pdf,.pdf,.zip"
           onChange={handleChange}
           className="sr-only"
         />

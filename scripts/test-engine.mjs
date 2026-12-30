@@ -6,7 +6,7 @@ import encodeJpeg, { init as initJpegEncode } from '@jsquash/jpeg/encode.js';
 import decodeJpeg, { init as initJpegDecode } from '@jsquash/jpeg/decode.js';
 import encodeWebp, { init as initWebpEncode } from '@jsquash/webp/encode.js';
 import exifr from 'exifr';
-import { degrees, PDFDocument } from '@cantoo/pdf-lib';
+import { degrees, PDFDocument, rgb, StandardFonts } from '@cantoo/pdf-lib';
 
 async function initNodeWasmCodecs() {
   const loadWasm = (relPath) =>
@@ -140,6 +140,24 @@ async function runTests() {
   assert.equal(reloadedReordered.getPageCount(), 2);
   assert.equal(reloadedReordered.getPage(0).getRotation().angle, 90);
   console.log('✓ @cantoo/pdf-lib page extract, reorder & 90° rotation verified');
+
+  // 6. PDF Watermark & Page Numbering smoke test
+  const stampedDoc = await PDFDocument.load(reorderedBytes);
+  const boldFont = await stampedDoc.embedFont(StandardFonts.HelveticaBold);
+  stampedDoc.getPage(0).drawText('CONFIDENTIAL', {
+    x: 40,
+    y: 100,
+    size: 24,
+    font: boldFont,
+    color: rgb(0.4, 0.4, 0.4),
+    opacity: 0.25,
+    rotate: degrees(45),
+  });
+  stampedDoc.getPage(1).drawText('2 / 2', { x: 80, y: 24, size: 11, font: boldFont });
+  const stampedBytes = await stampedDoc.save();
+  const reloadedStamped = await PDFDocument.load(stampedBytes);
+  assert.equal(reloadedStamped.getPageCount(), 2);
+  console.log('✓ @cantoo/pdf-lib watermark & page numbering verified');
 }
 
 runTests().catch((err) => {

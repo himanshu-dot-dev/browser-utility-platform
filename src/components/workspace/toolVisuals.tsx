@@ -1,7 +1,15 @@
 import {
+  Archive,
+  AppWindow,
+  Binary,
+  Contrast,
   Crop,
+  Droplet,
   FileLock2,
   FilePlus2,
+  FileText,
+  Fingerprint,
+  Hash,
   Image as ImageIcon,
   Images,
   Layers,
@@ -9,11 +17,13 @@ import {
   Lock,
   Maximize2,
   Minimize2,
+  Palette,
   RefreshCw,
   RotateCw,
   ScanSearch,
   Scissors,
   ShieldOff,
+  Stamp,
   Workflow,
 } from 'lucide-react';
 import type { CategoryMeta } from '@/config/site.config';
@@ -63,12 +73,24 @@ function renderGlyph(toolId: string) {
       return <FilePlus2 className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'image-web-pipeline':
       return <Workflow className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'image-watermark':
+      return <Stamp className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'favicon-generator':
+      return <AppWindow className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'image-color-extractor':
+      return <Palette className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'image-base64':
+      return <Binary className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'image-metadata-viewer':
       return <ScanSearch className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'exif-remover':
       return <ShieldOff className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'pdf-metadata-remover':
       return <FileLock2 className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'file-hash-generator':
+      return <Fingerprint className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'zip-creator-extractor':
+      return <Archive className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'pdf-merger':
       return <Layers className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'pdf-splitter':
@@ -79,6 +101,14 @@ function renderGlyph(toolId: string) {
       return <Images className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     case 'pdf-password-protect':
       return <Lock className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'pdf-watermark':
+      return <Droplet className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'pdf-page-numbers':
+      return <Hash className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'pdf-text-extractor':
+      return <FileText className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'pdf-grayscale':
+      return <Contrast className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
     default:
       return <Workflow className={cls} strokeWidth={strokeWidth} aria-hidden="true" />;
   }
