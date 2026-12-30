@@ -70,10 +70,10 @@ export function FileDropzone({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`rounded-[var(--radius-md)] border border-dashed p-6 text-center transition-colors sm:p-8 ${
+        className={`rounded-[var(--radius-md)] border border-dashed px-6 py-8 text-center transition-colors sm:py-10 ${
           isDragging
             ? 'border-[var(--accent)] bg-[var(--accent-tint)]'
-            : 'border-[var(--border-default)] bg-[var(--bg-surface)]'
+            : 'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--accent)]'
         } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
       >
         <input
@@ -87,41 +87,34 @@ export function FileDropzone({
           className="sr-only"
         />
 
-        <div className="mx-auto flex max-w-md flex-col items-center">
-          <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--accent-text)]">
+        <div className="mx-auto flex max-w-lg flex-col items-center">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--accent-text)]">
             <Upload className="h-5 w-5" aria-hidden="true" />
           </div>
 
-          <p className="mt-3 text-base font-semibold text-[var(--text-primary)]">
+          <p className="mt-3.5 text-base font-semibold tracking-tight text-[var(--text-primary)]">
             Drop {multiple ? 'files' : 'a file'} here to process locally
           </p>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            {helperText ?? 'Runs inside your browser using Web Workers. Zero server uploads.'}
+            {helperText ?? 'Runs inside browser Web Workers. Zero server uploads.'}
           </p>
 
           <button
             type="button"
             disabled={disabled}
             onClick={() => inputRef.current?.click()}
-            className="control-btn mt-4 bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
+            className="control-btn mt-5 bg-[var(--accent)] px-5 text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
           >
             Select {multiple ? 'Files' : 'File'}
           </button>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
-            {acceptedLabels.map((fmt) => (
-              <span
-                key={fmt}
-                className="mono-data rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
-              >
-                {fmt}
-              </span>
-            ))}
-          </div>
+          <p className="mono-data mt-4 text-xs text-[var(--text-muted)]">
+            {acceptedLabels.join(' · ')} — up to {maxRecommendedMB} MB recommended
+          </p>
 
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+          <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
             <ShieldCheck className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
-            <span>Stays on your device (guideline: up to {maxRecommendedMB} MB per file)</span>
+            <span>Processed strictly on your device</span>
           </p>
         </div>
       </div>

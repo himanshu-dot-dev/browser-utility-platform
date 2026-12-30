@@ -2,48 +2,118 @@
 import { siteConfig } from '@/config/site.config';
 ---
 
-<footer class="mt-16 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-  <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6">
-    <div class="grid gap-8 md:grid-cols-4">
+<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+  <div class="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
+    <div class="grid gap-8 md:grid-cols-5">
       <div class="md:col-span-2">
-        <p class="text-sm font-semibold text-[var(--text-primary)]">{siteConfig.brandName}</p>
-        <p class="mt-2 max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
-          Files selected in our tools are processed locally inside your browser using JavaScript,
-          WebAssembly, and Web Workers. No files are uploaded to remote processing servers.
+        <a
+          href="/"
+          class="font-display inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[var(--text-primary)] no-underline"
+        >
+          <span
+            aria-hidden="true"
+            class="mono-data inline-flex h-[32px] w-[32px] items-center justify-center rounded-[9px] bg-gradient-to-br from-blue-600 to-blue-800 text-xs font-bold text-white"
+          >
+            UL
+          </span>
+          <span>{siteConfig.brandName}</span>
+        </a>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
+          Privacy-first browser utilities running locally via JavaScript, WebAssembly, and Web
+          Workers. Zero files ever leave your device.
         </p>
         {
           siteConfig.isTemporaryCodename && (
             <p class="mt-3 text-xs text-[var(--text-muted)]">
-              Internal project codename. Final public brand and domain are configurable in central
-              site configuration.
+              Internal project codename. Domain and final public brand are configurable centrally.
             </p>
           )
         }
       </div>
 
       <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-          Workshops
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+          Image &amp; Privacy
         </p>
         <ul class="mt-3 space-y-2 text-sm">
-          {
-            siteConfig.primaryNav.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
+          <li>
+            <a
+              href="/image-tools/image-compressor/"
+              class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+            >
+              Image Compressor
+            </a>
+          </li>
+          <li>
+            <a
+              href="/image-tools/image-converter/"
+              class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+            >
+              Image Converter
+            </a>
+          </li>
+          <li>
+            <a
+              href="/privacy-tools/exif-remover/"
+              class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+            >
+              EXIF &amp; GPS Remover
+            </a>
+          </li>
+          <li>
+            <a
+              href="/image-tools/image-web-pipeline/"
+              class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+            >
+              Web Prep Pipeline
+            </a>
+          </li>
         </ul>
       </div>
 
       <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-          Platform & Trust
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+          PDF Tools
+        </p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li>
+            <a
+              href="/pdf-tools/pdf-merger/"
+              class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+            >
+              PDF Merger
+            </a>
+          </li>
+          <li>
+            <a
+              href="/pdf-tools/pdf-splitter/"
+              class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+            >
+              PDF Splitter
+            </a>
+          </li>
+          <li>
+            <a
+              href="/pdf-tools/pdf-page-organizer/"
+              class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+            >
+              PDF Page Organizer
+            </a>
+          </li>
+          <li>
+            <a
+              href="/pdf-tools/pdf-password-protect/"
+              class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+            >
+              PDF Protect &amp; Unlock
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
+          Trust &amp; Docs
         </p>
         <ul class="mt-3 space-y-2 text-sm">
           {
@@ -58,13 +128,21 @@ import { siteConfig } from '@/config/site.config';
               </li>
             ))
           }
+          <li>
+            <a
+              href="/guides/"
+              class="text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+            >
+              Guides
+            </a>
+          </li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
       <span>{siteConfig.brandName} — Browser Utility Platform</span>
-      <span class="mono-data">Static Astro Architecture</span>
+      <span class="mono-data">100% Browser-Side Execution · Static Astro Architecture</span>
     </div>
   </div>
 </footer>

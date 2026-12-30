@@ -40,6 +40,13 @@ const STATUS_LABEL: Record<QueueItemStatus, string> = {
   error: 'Failed',
 };
 
+const STATUS_DOT: Record<QueueItemStatus, string> = {
+  queued: 'bg-[var(--text-muted)]',
+  processing: 'bg-[var(--accent)] animate-pulse',
+  done: 'bg-[var(--success)]',
+  error: 'bg-[var(--danger)]',
+};
+
 export function BatchQueue({
   items,
   onDownloadItem,
@@ -55,10 +62,10 @@ export function BatchQueue({
   return (
     <div className="surface-panel overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3">
-        <div className="flex items-center gap-2">
-          <h3 className="text-sm font-semibold text-[var(--text-primary)]">File Queue</h3>
-          <span className="mono-data rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-xs text-[var(--text-secondary)]">
-            {readyCount}/{items.length}
+        <div className="flex items-center gap-2.5">
+          <h3 className="text-sm font-semibold text-[var(--text-primary)]">Output Queue</h3>
+          <span className="mono-data text-xs text-[var(--text-muted)]">
+            {readyCount}/{items.length} ready
           </span>
         </div>
 
@@ -78,7 +85,7 @@ export function BatchQueue({
             <button
               type="button"
               onClick={onClearAll}
-              className="control-btn border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              className="control-btn border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--text-primary)]"
             >
               Clear
             </button>
@@ -96,11 +103,19 @@ export function BatchQueue({
           return (
             <li
               key={item.id}
-              className="flex flex-col justify-between gap-3 px-4 py-3 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--bg-canvas)] sm:flex-row sm:items-center"
             >
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-[var(--text-primary)]">{item.name}</p>
-                <div className="mono-data mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${STATUS_DOT[item.status]}`}
+                    aria-hidden="true"
+                  />
+                  <p className="truncate text-sm font-medium text-[var(--text-primary)]">
+                    {item.name}
+                  </p>
+                </div>
+                <div className="mono-data mt-1 flex flex-wrap items-center gap-2 pl-4 text-xs text-[var(--text-secondary)]">
                   <span>{formatByteSize(item.inputBytes)}</span>
                   {hasOutput && (
                     <>
@@ -119,10 +134,10 @@ export function BatchQueue({
                       </span>
                     </>
                   )}
-                  <span className="text-[var(--text-muted)]">• {STATUS_LABEL[item.status]}</span>
+                  <span className="text-[var(--text-muted)]">· {STATUS_LABEL[item.status]}</span>
                 </div>
                 {item.errorMessage && (
-                  <p className="mt-1 text-xs text-[var(--danger)]">{item.errorMessage}</p>
+                  <p className="mt-1 pl-4 text-xs text-[var(--danger)]">{item.errorMessage}</p>
                 )}
               </div>
 
@@ -143,7 +158,7 @@ export function BatchQueue({
                     type="button"
                     onClick={() => onRemoveItem(item.id)}
                     aria-label={`Remove ${item.name}`}
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--danger)]"
+                    className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--danger)]"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>

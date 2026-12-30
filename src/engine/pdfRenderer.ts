@@ -1,13 +1,17 @@
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import type * as pdfjsLib from 'pdfjs-dist';
 
 let workerConfigured = false;
 
-function ensurePdfWorker(): void {
+async function getPdfJs(): Promise<typeof pdfjsLib> {
+  const [lib, workerUrlMod] = await Promise.all([
+    import('pdfjs-dist'),
+    import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+  ]);
   if (!workerConfigured) {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+    lib.GlobalWorkerOptions.workerSrc = workerUrlMod.default;
     workerConfigured = true;
   }
+  return lib;
 }
 
 export interface OpenedPdfSession {
@@ -16,8 +20,8 @@ export interface OpenedPdfSession {
 }
 
 export async function openPdfForRendering(buffer: ArrayBuffer): Promise<OpenedPdfSession> {
-  ensurePdfWorker();
-  const loadingTask = pdfjsLib.getDocument({
+  const lib = await getPdfJs();
+  const loadingTask = lib.getDocument({
     data: new Uint8Array(buffer.slice(0)),
   });
   const pdf = await loadingTask.promise;

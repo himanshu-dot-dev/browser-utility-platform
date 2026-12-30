@@ -1,201 +1,216 @@
-import { useId, useMemo, useState } from 'react';
-import { ArrowRight, FileText, Image as ImageIcon, Search, Shield, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import type { CategoryMeta } from '@/config/site.config';
 import type { ToolDescriptor } from '@/registry/tools';
+import { getCategoryTone, POPULAR_TOOL_IDS, ToolBadgeIcon } from './toolVisuals';
 
 interface ToolWorkbenchFilterProps {
   categories: readonly CategoryMeta[];
   tools: readonly ToolDescriptor[];
 }
 
-function CategoryGlyph({ slug }: { slug: CategoryMeta['slug'] }) {
-  const cls = 'h-4 w-4 shrink-0 text-[var(--accent-text)]';
-  switch (slug) {
-    case 'image-tools':
-      return <ImageIcon className={cls} aria-hidden="true" />;
-    case 'privacy-tools':
-      return <Shield className={cls} aria-hidden="true" />;
-    default:
-      return <FileText className={cls} aria-hidden="true" />;
-  }
-}
+type FilterTab = 'all' | 'popular' | CategoryMeta['slug'];
 
 export function ToolWorkbenchFilter({ categories, tools }: ToolWorkbenchFilterProps) {
-  const searchId = useId();
   const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<CategoryMeta['slug'] | 'all'>('all');
+  const [selectedTab, setSelectedTab] = useState<FilterTab>('all');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qParam = params.get('q');
+    if (qParam) setQuery(qParam);
+
+    const handleSearch = (event: Event) => {
+      const detail = (event as CustomEvent<{ query?: string }>).detail;
+      if (typeof detail?.query === 'string') {
+        setQuery(detail.query);
+      }
+    };
+
+    const handleFilterCat = (event: Event) => {
+      const detail = (event as CustomEvent<{ category?: FilterTab }>).detail;
+      if (detail?.category) {
+        setSelectedTab(detail.category);
+      }
+    };
+
+    window.addEventListener('ul-tool-search', handleSearch);
+    window.addEventListener('ul-tool-category', handleFilterCat);
+    return () => {
+      window.removeEventListener('ul-tool-search', handleSearch);
+      window.removeEventListener('ul-tool-category', handleFilterCat);
+    };
+  }, []);
 
   const normalizedQuery = query.trim().toLowerCase();
 
   const filteredTools = useMemo(() => {
     return tools.filter((tool) => {
-      if (selectedCategory !== 'all' && tool.category !== selectedCategory) return false;
+      if (selectedTab === 'popular' && !POPULAR_TOOL_IDS.has(tool.id)) return false;
+      if (
+        selectedTab !== 'all' &&
+        selectedTab !== 'popular' &&
+        tool.category !== selectedTab
+      ) {
+        return false;
+      }
       if (!normalizedQuery) return true;
+      const catLabel = getCategoryTone(tool.category).label.toLowerCase();
       return (
         tool.name.toLowerCase().includes(normalizedQuery) ||
         tool.summary.toLowerCase().includes(normalizedQuery) ||
+        catLabel.includes(normalizedQuery) ||
         tool.formats.some((fmt) => fmt.toLowerCase().includes(normalizedQuery))
       );
     });
-  }, [tools, selectedCategory, normalizedQuery]);
+  }, [tools, selectedTab, normalizedQuery]);
 
-  const grouped = useMemo(() => {
-    return categories
-      .map((cat) => ({
-        category: cat,
-        tools: filteredTools.filter((t) => t.category === cat.slug),
-      }))
-      .filter((group) => group.tools.length > 0);
-  }, [categories, filteredTools]);
+  const countByCategory = useMemo(() => {
+    const map = new Map<CategoryMeta['slug'], number>();
+    for (const t of tools) {
+      map.set(t.category, (map.get(t.category) ?? 0) + 1);
+    }
+    return map;
+  }, [tools]);
+
+  function resetFilters() {
+    setQuery('');
+    setSelectedTab('all');
+    window.dispatchEvent(new CustomEvent('ul-tool-search-sync', { detail: { query: '' } }));
+  }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative w-full sm:max-w-sm">
-          <label htmlFor={searchId} className="sr-only">
-            Filter tools by name or file format
-          </label>
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
-            aria-hidden="true"
-          />
-          <input
-            id={searchId}
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by tool or format (e.g. WebP, GPS, PDF)..."
-            className="min-h-[44px] w-full rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] pl-9 pr-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="Clear filter"
-              className="absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[var(--radius-sm)] text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          )}
-        </div>
-
-        <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            onClick={() => setSelectedCategory('all')}
-            aria-pressed={selectedCategory === 'all'}
-            className={`control-btn border ${
-              selectedCategory === 'all'
-                ? 'border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent-text)]'
-                : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            All ({tools.length})
-          </button>
-          {categories.map((cat) => {
-            const active = selectedCategory === cat.slug;
-            return (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => setSelectedCategory(cat.slug)}
-                aria-pressed={active}
-                className={`control-btn border ${
-                  active
-                    ? 'border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent-text)]'
-                    : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {cat.shortLabel}
-              </button>
-            );
-          })}
-        </div>
+    <div>
+      <div className="mx-auto mb-6 max-w-2xl text-center">
+        <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-[34px]">
+          Our Most Popular Tools
+        </h2>
+        <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-[15px]">
+          Pick a utility below — everything runs inside your browser with no catch or sign-up.
+        </p>
       </div>
 
-      {grouped.length === 0 ? (
-        <div className="surface-well p-6 text-center">
-          <p className="text-sm font-medium text-[var(--text-primary)]">
+      <div
+        role="group"
+        aria-label="Filter tools by category"
+        className="mb-7 flex flex-wrap justify-center gap-2"
+      >
+        <button
+          type="button"
+          onClick={() => setSelectedTab('all')}
+          aria-pressed={selectedTab === 'all'}
+          className={`inline-flex min-h-[38px] cursor-pointer items-center rounded-full border px-4 text-xs font-bold transition-colors sm:text-[13px] ${
+            selectedTab === 'all'
+              ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]'
+              : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          All Tools ({tools.length})
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setSelectedTab('popular')}
+          aria-pressed={selectedTab === 'popular'}
+          className={`inline-flex min-h-[38px] cursor-pointer items-center rounded-full border px-4 text-xs font-bold transition-colors sm:text-[13px] ${
+            selectedTab === 'popular'
+              ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]'
+              : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          Most Popular ({POPULAR_TOOL_IDS.size})
+        </button>
+
+        {categories.map((cat) => {
+          const active = selectedTab === cat.slug;
+          const total = countByCategory.get(cat.slug) ?? 0;
+          return (
+            <button
+              key={cat.slug}
+              type="button"
+              onClick={() => setSelectedTab(cat.slug)}
+              aria-pressed={active}
+              className={`inline-flex min-h-[38px] cursor-pointer items-center rounded-full border px-4 text-xs font-bold transition-colors sm:text-[13px] ${
+                active
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {cat.label} ({total})
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+        <span className="mono-data">
+          Showing {filteredTools.length} tool{filteredTools.length === 1 ? '' : 's'}
+        </span>
+        <span>Client-side Web Worker execution</span>
+      </div>
+
+      {filteredTools.length === 0 ? (
+        <div className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-9 text-center">
+          <p className="text-sm font-bold text-[var(--text-primary)]">
             No matching tools found for "{query}".
           </p>
           <button
             type="button"
-            onClick={() => {
-              setQuery('');
-              setSelectedCategory('all');
-            }}
-            className="control-btn mt-3 border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+            onClick={resetFilters}
+            className="mt-3 inline-flex min-h-[40px] cursor-pointer items-center rounded-[10px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-6 text-xs font-bold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
           >
-            Reset filters
+            Show All {tools.length} Tools
           </button>
         </div>
       ) : (
-        <div className="space-y-8">
-          {grouped.map(({ category, tools: categoryTools }) => (
-            <section key={category.slug} aria-labelledby={`cat-${category.slug}`}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3">
-                <div className="flex items-center gap-2">
-                  <CategoryGlyph slug={category.slug} />
-                  <h2
-                    id={`cat-${category.slug}`}
-                    className="text-lg font-semibold tracking-tight text-[var(--text-primary)]"
-                  >
-                    {category.label}
-                  </h2>
-                </div>
-                <a
-                  href={`/${category.slug}/`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-text)] no-underline hover:underline"
-                >
-                  <span>Open {category.shortLabel} hub</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-
-              <div className="divide-y divide-[var(--border-subtle)] overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-                {categoryTools.map((tool) => (
-                  <div
-                    key={tool.id}
-                    className="flex flex-col justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--bg-canvas)] sm:flex-row sm:items-center sm:px-5"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {tool.status === 'live' ? (
-                          <a
-                            href={`/${tool.category}/${tool.slug}/`}
-                            className="text-sm font-semibold text-[var(--text-primary)] no-underline hover:text-[var(--accent-text)] hover:underline"
-                          >
-                            {tool.name}
-                          </a>
-                        ) : (
-                          <span className="text-sm font-semibold text-[var(--text-primary)]">
-                            {tool.name}
-                          </span>
-                        )}
-                        {tool.status === 'planned' && (
-                          <span className="mono-data rounded-[var(--radius-sm)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--text-muted)]">
-                            In build (M5)
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 text-sm text-[var(--text-secondary)]">{tool.summary}</p>
-                    </div>
-
-                    <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-                      {tool.formats.map((fmt) => (
-                        <span
-                          key={fmt}
-                          className="mono-data rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)]"
-                        >
-                          {fmt}
-                        </span>
-                      ))}
-                    </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {filteredTools.map((tool) => {
+            const tone = getCategoryTone(tool.category);
+            return (
+              <a
+                key={tool.id}
+                href={`/${tool.category}/${tool.slug}/`}
+                className="utility-tool-card group"
+              >
+                <div className="flex items-center gap-3">
+                  <ToolBadgeIcon toolId={tool.id} category={tool.category} />
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-text)]">
+                      {tool.name}
+                    </h3>
+                    <span
+                      className="mt-0.5 inline-block text-[11.5px] font-bold"
+                      style={{ color: tone.fgVar }}
+                    >
+                      {tone.label}
+                    </span>
                   </div>
-                ))}
-              </div>
-            </section>
-          ))}
+                </div>
+
+                <p className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  {tool.summary}
+                </p>
+
+                <div className="mt-auto flex items-center justify-between gap-2 pt-1 text-[11px] text-[var(--text-muted)]">
+                  <span className="mono-data truncate">{tool.formats.join(' · ')}</span>
+                  <span className="shrink-0 font-semibold group-hover:text-[var(--accent-text)]">
+                    Open →
+                  </span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      )}
+
+      {(selectedTab !== 'all' || normalizedQuery.length > 0) && filteredTools.length > 0 && (
+        <div className="mt-7 text-center">
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="inline-flex min-h-[42px] cursor-pointer items-center rounded-[10px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-7 text-[13.5px] font-bold text-[var(--accent-text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+          >
+            All Tools
+          </button>
         </div>
       )}
     </div>
