@@ -86,6 +86,62 @@ const jsonLdList = structuredData
 
     <Footer />
 
+    <script is:inline>
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.querySelectorAll('.faq-accordion details.faq-item').forEach(function (details) {
+          var summary = details.querySelector('summary');
+          var panel = details.querySelector('.faq-answer-wrap');
+          if (!summary || !panel || typeof panel.animate !== 'function') return;
+
+          var anim = null;
+          var state = '';
+
+          summary.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (anim) anim.cancel();
+
+            var easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
+            if (details.open && state !== 'opening') {
+              state = 'closing';
+              panel.style.overflow = 'hidden';
+              anim = panel.animate(
+                [
+                  { height: panel.offsetHeight + 'px', opacity: 1 },
+                  { height: '0px', opacity: 0 },
+                ],
+                { duration: 180, easing: easing },
+              );
+              anim.onfinish = function () {
+                details.open = false;
+                panel.style.overflow = '';
+                state = '';
+                anim = null;
+              };
+            } else {
+              state = 'opening';
+              var startHeight = details.open ? panel.offsetHeight : 0;
+              details.open = true;
+              var endHeight = panel.scrollHeight;
+              panel.style.overflow = 'hidden';
+              anim = panel.animate(
+                [
+                  { height: startHeight + 'px', opacity: startHeight > 0 ? 1 : 0 },
+                  { height: endHeight + 'px', opacity: 1 },
+                ],
+                { duration: 220, easing: easing },
+              );
+              anim.onfinish = function () {
+                panel.style.overflow = '';
+                state = '';
+                anim = null;
+              };
+            }
+          });
+        });
+      })();
+    </script>
+
     {
       siteConfig.analytics.cloudflareBeaconToken && !siteConfig.isPreviewDeployment && (
         <script

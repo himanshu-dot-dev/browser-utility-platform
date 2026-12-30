@@ -1,0 +1,219 @@
+<div class="relative" id="share-control-wrap">
+  <button
+    type="button"
+    id="share-toggle-btn"
+    aria-label="Share this page"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="header-share-menu"
+    class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] active:translate-y-[0.5px] sm:px-3"
+  >
+    <svg
+      class="h-4 w-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="18" cy="5" r="3"></circle>
+      <circle cx="6" cy="12" r="3"></circle>
+      <circle cx="18" cy="19" r="3"></circle>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+    </svg>
+  </button>
+
+  <div
+    id="header-share-menu"
+    role="region"
+    aria-label="Share options"
+    class="share-popover absolute right-0 top-[calc(100%+8px)] z-50 w-60 rounded-[12px] border border-[var(--border-default)] bg-[var(--bg-surface)] p-1.5 shadow-lg"
+  >
+    <button
+      type="button"
+      id="share-copy-btn"
+      class="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-[8px] px-3 text-left text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+    >
+      <span class="inline-flex items-center gap-2">
+        <svg
+          id="share-copy-icon"
+          class="h-4 w-4 text-[var(--text-muted)]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <svg
+          id="share-check-icon"
+          class="hidden h-4 w-4 text-[var(--success)]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="share-copy-label">Copy page link</span>
+      </span>
+    </button>
+
+    <button
+      type="button"
+      id="share-native-btn"
+      class="hidden min-h-[40px] w-full items-center gap-2 rounded-[8px] px-3 text-left text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+    >
+      <svg
+        class="h-4 w-4 text-[var(--text-muted)]"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+        <polyline points="16 6 12 2 8 6"></polyline>
+        <line x1="12" y1="2" x2="12" y2="15"></line>
+      </svg>
+      <span>Share via device…</span>
+    </button>
+
+    <div class="my-1 border-t border-[var(--border-subtle)]" role="separator"></div>
+
+    <a
+      id="share-x-link"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex min-h-[38px] items-center justify-between rounded-[8px] px-3 text-[13px] font-medium text-[var(--text-secondary)] no-underline transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+    >
+      <span>Share on X</span>
+      <span aria-hidden="true" class="text-xs text-[var(--text-muted)]">↗</span>
+    </a>
+    <a
+      id="share-linkedin-link"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex min-h-[38px] items-center justify-between rounded-[8px] px-3 text-[13px] font-medium text-[var(--text-secondary)] no-underline transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+    >
+      <span>Share on LinkedIn</span>
+      <span aria-hidden="true" class="text-xs text-[var(--text-muted)]">↗</span>
+    </a>
+    <a
+      id="share-whatsapp-link"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex min-h-[38px] items-center justify-between rounded-[8px] px-3 text-[13px] font-medium text-[var(--text-secondary)] no-underline transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+    >
+      <span>Share on WhatsApp</span>
+      <span aria-hidden="true" class="text-xs text-[var(--text-muted)]">↗</span>
+    </a>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var wrap = document.getElementById('share-control-wrap');
+    var btn = document.getElementById('share-toggle-btn');
+    var menu = document.getElementById('header-share-menu');
+    var copyBtn = document.getElementById('share-copy-btn');
+    var copyLabel = document.getElementById('share-copy-label');
+    var copyIcon = document.getElementById('share-copy-icon');
+    var checkIcon = document.getElementById('share-check-icon');
+    var nativeBtn = document.getElementById('share-native-btn');
+    var xLink = document.getElementById('share-x-link');
+    var liLink = document.getElementById('share-linkedin-link');
+    var waLink = document.getElementById('share-whatsapp-link');
+
+    if (!wrap || !btn || !menu) return;
+
+    var isOpen = false;
+    var copyResetTimer = null;
+
+    function syncShareUrls() {
+      var url = encodeURIComponent(window.location.href);
+      var title = encodeURIComponent(document.title);
+      if (xLink) xLink.href = 'https://x.com/intent/tweet?text=' + title + '&url=' + url;
+      if (liLink) liLink.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
+      if (waLink) waLink.href = 'https://wa.me/?text=' + title + '%20' + url;
+    }
+
+    function setOpen(next) {
+      isOpen = next;
+      menu.classList.toggle('is-open', next);
+      btn.setAttribute('aria-expanded', String(next));
+      if (next) syncShareUrls();
+    }
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && nativeBtn) {
+      nativeBtn.classList.remove('hidden');
+      nativeBtn.classList.add('flex');
+      nativeBtn.addEventListener('click', function () {
+        navigator
+          .share({ title: document.title, url: window.location.href })
+          .then(function () {
+            setOpen(false);
+          })
+          .catch(function () {});
+      });
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!isOpen);
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var pageUrl = window.location.href;
+        var markCopied = function () {
+          if (copyLabel) copyLabel.textContent = 'Link copied!';
+          if (copyIcon) copyIcon.classList.add('hidden');
+          if (checkIcon) checkIcon.classList.remove('hidden');
+          if (copyResetTimer) clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            if (copyLabel) copyLabel.textContent = 'Copy page link';
+            if (copyIcon) copyIcon.classList.remove('hidden');
+            if (checkIcon) checkIcon.classList.add('hidden');
+          }, 1800);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(pageUrl).then(markCopied).catch(function () {
+            window.prompt('Copy this link:', pageUrl);
+          });
+        } else {
+          window.prompt('Copy this link:', pageUrl);
+        }
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (isOpen && !wrap.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+  })();
+</script>

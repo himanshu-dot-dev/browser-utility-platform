@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '@/config/site.config';
+import ShareButton from '@/components/static/ShareButton.astro';
 import ThemeToggle from '@/components/static/ThemeToggle.astro';
 
 const currentPath = Astro.url.pathname;
@@ -51,7 +52,8 @@ const currentPath = Astro.url.pathname;
       }
     </nav>
 
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center gap-2">
+      <ShareButton />
       <ThemeToggle />
     </div>
   </div>

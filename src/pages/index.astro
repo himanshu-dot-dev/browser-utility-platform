@@ -158,38 +158,44 @@ const guides = (await getCollection('guides'))
     <h2 class="mx-auto mb-4 max-w-[780px] text-center text-xl font-bold tracking-tight text-[var(--text-primary)]">
       Frequently Asked Questions
     </h2>
-    <div class="mx-auto max-w-[780px] divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1">
-      <details class="group" open>
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-2 py-3.5 text-sm font-semibold text-[var(--text-primary)]">
+    <div class="faq-accordion mx-auto max-w-[780px]">
+      <details class="faq-item" open>
+        <summary>
           <span>Are my files uploaded to a server?</span>
-          <span aria-hidden="true" class="text-[var(--text-muted)]">+</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
         </summary>
-        <p class="px-2 pb-4 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
-          No. Image codecs (@jsquash), EXIF scrubbing, and PDF editing (PDF.js / @cantoo/pdf-lib)
-          execute strictly inside browser Web Workers on your device.
-        </p>
+        <div class="faq-answer-wrap">
+          <p>
+            No. Image codecs (@jsquash), EXIF scrubbing, and PDF editing (PDF.js / @cantoo/pdf-lib)
+            execute strictly inside browser Web Workers on your device.
+          </p>
+        </div>
       </details>
 
-      <details class="group">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-2 py-3.5 text-sm font-semibold text-[var(--text-primary)]">
+      <details class="faq-item">
+        <summary>
           <span>Are there daily file limits or account requirements?</span>
-          <span aria-hidden="true" class="text-[var(--text-muted)]">+</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
         </summary>
-        <p class="px-2 pb-4 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
-          No sign-ups, watermarks, or daily task quotas. Only your device’s available browser RAM
-          constrains batch size.
-        </p>
+        <div class="faq-answer-wrap">
+          <p>
+            No sign-ups, watermarks, or daily task quotas. Only your device’s available browser RAM
+            constrains batch size.
+          </p>
+        </div>
       </details>
 
-      <details class="group">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-2 py-3.5 text-sm font-semibold text-[var(--text-primary)]">
+      <details class="faq-item">
+        <summary>
           <span>Can I process multiple files and download them together?</span>
-          <span aria-hidden="true" class="text-[var(--text-muted)]">+</span>
+          <span class="faq-plus" aria-hidden="true">+</span>
         </summary>
-        <p class="px-2 pb-4 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
-          Yes. Image batch tools, metadata scrubbers, and PDF splitters support multi-file queues
-          with one-click ZIP archive export.
-        </p>
+        <div class="faq-answer-wrap">
+          <p>
+            Yes. Image batch tools, metadata scrubbers, and PDF splitters support multi-file queues
+            with one-click ZIP archive export.
+          </p>
+        </div>
       </details>
     </div>
   </section>
