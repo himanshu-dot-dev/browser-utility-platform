@@ -78,20 +78,6 @@ const jsonLdList = structuredData
       Skip to main content
     </a>
 
-    {
-      siteConfig.isPreviewDeployment && (
-        <div
-          role="status"
-          class="border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-1.5 text-center text-xs text-[var(--text-secondary)]"
-        >
-          <span class="mono-data font-medium text-[var(--text-primary)]">
-            {siteConfig.internalCodename}
-          </span>
-          {' '}internal preview ({siteConfig.cloudflarePagesSlug}) — search indexing disabled (<span class="mono-data">noindex</span>).
-        </div>
-      )
-    }
-
     <Header />
 
     <main id="main-content" class="flex-1">

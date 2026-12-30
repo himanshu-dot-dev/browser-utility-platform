@@ -22,13 +22,6 @@ import { siteConfig } from '@/config/site.config';
           Privacy-first browser utilities running locally via JavaScript, WebAssembly, and Web
           Workers. Zero files ever leave your device.
         </p>
-        {
-          siteConfig.isTemporaryCodename && (
-            <p class="mt-3 text-xs text-[var(--text-muted)]">
-              Internal project codename. Domain and final public brand are configurable centrally.
-            </p>
-          )
-        }
       </div>
 
       <div>
@@ -142,7 +135,7 @@ import { siteConfig } from '@/config/site.config';
 
     <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
       <span>{siteConfig.brandName} — Browser Utility Platform</span>
-      <span class="mono-data">100% Browser-Side Execution · Static Astro Architecture</span>
+      <span class="mono-data">100% Browser-Side Execution</span>
     </div>
   </div>
 </footer>

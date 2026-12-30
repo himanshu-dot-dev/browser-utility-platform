@@ -36,14 +36,11 @@ const isPagesDevPreview =
   resolvedSiteUrl.includes('localhost');
 
 export const siteConfig = {
-  internalCodename: 'Utility Lab',
   brandName: 'Utility Lab',
   shortName: 'Utility Lab',
-  isTemporaryCodename: true,
   tagline: 'Privacy-first browser file workshop. Zero uploads, zero sign-ups.',
   description:
     'Compress, resize, convert images, strip EXIF/GPS metadata, and organize PDFs directly inside your browser. All files stay on your device.',
-  cloudflarePagesSlug: 'browser-utility-platform',
   siteUrl: resolvedSiteUrl,
   isPreviewDeployment: forcePreviewNoindex || isPagesDevPreview,
   sitemapPath: '/sitemap-index.xml',

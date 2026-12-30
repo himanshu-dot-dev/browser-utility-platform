@@ -25,4 +25,4 @@ You do not have to take any website's word for it. You can verify local executio
 4. Drop a test image or PDF into the tool and run the conversion or merge.
 5. Watch the Network log: you may see a one-time download of the tool's local WebAssembly engine (e.g., `.wasm` or `.js`), **but you will see zero `POST` uploads containing your file name or megabytes of uploaded payload**.
 
-Once the page and its local engine have loaded, most MVP image and PDF operations continue working even if you temporarily turn off Wi-Fi.
+Once the page and its local engine have loaded, all image and PDF operations continue working even if you temporarily turn off Wi-Fi.

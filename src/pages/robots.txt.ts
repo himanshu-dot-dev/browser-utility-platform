@@ -6,7 +6,6 @@ export const prerender = true;
 export const GET: APIRoute = () => {
   const lines = siteConfig.isPreviewDeployment
     ? [
-        '# Preview / staging environment: block all search engine crawling',
         'User-agent: *',
         'Disallow: /',
       ]

@@ -26,16 +26,4 @@ import { siteConfig } from '@/config/site.config';
     <li><strong>Honest constraints:</strong> Where browser memory or codec trade-offs exist (such as large files on mobile devices), we state limits plainly rather than silently failing.</li>
     <li><strong>Batch and workflow ready:</strong> Multi-file queues, visual comparisons, and ZIP exports come standard instead of hidden behind paywalls.</li>
   </ul>
-
-  {
-    siteConfig.isTemporaryCodename && (
-      <>
-        <h2>Temporary Project Codename Notice</h2>
-        <p>
-          <strong>{siteConfig.brandName}</strong> is currently an internal development codename on a
-          preview environment while the final public brand and domain are finalized.
-        </p>
-      </>
-    )
-  }
 </InfoPageLayout>
