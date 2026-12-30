@@ -2,37 +2,46 @@
 import { siteConfig } from '@/config/site.config';
 ---
 
-<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
-  <div class="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
+<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+  <div class="mx-auto max-w-[1180px] px-4 py-11 sm:px-6">
     <div class="grid gap-8 md:grid-cols-5">
       <div class="md:col-span-2">
         <a
           href="/"
-          class="font-display inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[var(--text-primary)] no-underline"
+          class="font-display inline-flex items-center gap-2.5 text-base font-bold tracking-tight text-[var(--text-primary)] no-underline"
         >
-          <span
-            aria-hidden="true"
-            class="mono-data inline-flex h-[32px] w-[32px] items-center justify-center rounded-[9px] bg-gradient-to-br from-blue-600 to-blue-800 text-xs font-bold text-white"
-          >
-            UL
+          <span aria-hidden="true" class="inline-flex items-center justify-center text-[var(--accent)]">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="4" y="4" width="12" height="12" rx="2.5"></rect>
+              <path d="M9 20h9a2 2 0 0 0 2-2V9"></path>
+            </svg>
           </span>
           <span>{siteConfig.brandName}</span>
         </a>
-        <p class="mt-3 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
-          Privacy-first browser utilities running locally via JavaScript, WebAssembly, and Web
-          Workers. Zero files ever leave your device.
+        <p class="mt-2.5 max-w-xs text-[13px] leading-relaxed text-[var(--text-secondary)]">
+          Privacy-first browser file workshop running via JavaScript, WebAssembly, and Web Workers.
+          Zero files leave your device.
         </p>
       </div>
 
       <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-          Image &amp; Privacy
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Image Tools
         </p>
-        <ul class="mt-2 space-y-1 text-sm">
+        <ul class="mt-2.5 space-y-1 text-[13px]">
           <li>
             <a
               href="/image-tools/image-compressor/"
-              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
             >
               Image Compressor
             </a>
@@ -40,23 +49,23 @@ import { siteConfig } from '@/config/site.config';
           <li>
             <a
               href="/image-tools/image-converter/"
-              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
             >
               Image Converter
             </a>
           </li>
           <li>
             <a
-              href="/privacy-tools/exif-remover/"
-              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+              href="/image-tools/image-resizer/"
+              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
             >
-              EXIF &amp; GPS Remover
+              Image Resizer
             </a>
           </li>
           <li>
             <a
               href="/image-tools/image-web-pipeline/"
-              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
             >
               Web Prep Pipeline
             </a>
@@ -65,30 +74,30 @@ import { siteConfig } from '@/config/site.config';
       </div>
 
       <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-          PDF Tools
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Privacy &amp; PDF
         </p>
-        <ul class="mt-2 space-y-1 text-sm">
+        <ul class="mt-2.5 space-y-1 text-[13px]">
+          <li>
+            <a
+              href="/privacy-tools/exif-remover/"
+              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
+            >
+              EXIF &amp; GPS Remover
+            </a>
+          </li>
           <li>
             <a
               href="/pdf-tools/pdf-merger/"
-              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
             >
               PDF Merger
             </a>
           </li>
           <li>
             <a
-              href="/pdf-tools/pdf-splitter/"
-              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
-            >
-              PDF Splitter
-            </a>
-          </li>
-          <li>
-            <a
               href="/pdf-tools/pdf-page-organizer/"
-              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
             >
               PDF Page Organizer
             </a>
@@ -96,7 +105,7 @@ import { siteConfig } from '@/config/site.config';
           <li>
             <a
               href="/pdf-tools/pdf-password-protect/"
-              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
             >
               PDF Protect &amp; Unlock
             </a>
@@ -105,16 +114,16 @@ import { siteConfig } from '@/config/site.config';
       </div>
 
       <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-          Trust &amp; Docs
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          Information
         </p>
-        <ul class="mt-2 space-y-1 text-sm">
+        <ul class="mt-2.5 space-y-1 text-[13px]">
           {
             siteConfig.trustNav.map((item) => (
               <li>
                 <a
                   href={item.href}
-                  class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+                  class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
                 >
                   {item.label}
                 </a>
@@ -124,7 +133,7 @@ import { siteConfig } from '@/config/site.config';
           <li>
             <a
               href="/guides/"
-              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+              class="inline-block py-1 text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)]"
             >
               Guides
             </a>
@@ -133,7 +142,7 @@ import { siteConfig } from '@/config/site.config';
       </div>
     </div>
 
-    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
+    <div class="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
       <span>{siteConfig.brandName} — Browser Utility Platform</span>
       <span class="mono-data">100% Browser-Side Execution</span>
     </div>

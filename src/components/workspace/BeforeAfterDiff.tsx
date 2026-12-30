@@ -24,11 +24,11 @@ export function BeforeAfterDiff({
   return (
     <div className="surface-panel overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2.5 text-xs">
-        <span className="truncate font-medium text-[var(--text-primary)]">{originalName}</span>
+        <span className="truncate font-semibold text-[var(--text-primary)]">{originalName}</span>
         <div className="mono-data flex flex-wrap items-center gap-3 text-[var(--text-secondary)]">
           <span>Before: {formatByteSize(originalBytes)}</span>
           {typeof outputBytes === 'number' && (
-            <span className="text-[var(--text-primary)]">
+            <span className="font-semibold text-[var(--text-primary)]">
               After: {formatByteSize(outputBytes)}
             </span>
           )}
@@ -40,20 +40,13 @@ export function BeforeAfterDiff({
         </div>
       </div>
 
-      <div
-        className="relative flex min-h-[260px] items-center justify-center overflow-hidden bg-[var(--bg-stage)] p-4 sm:min-h-[340px]"
-        style={{
-          backgroundImage:
-            'radial-gradient(var(--border-default) 1px, transparent 1px)',
-          backgroundSize: '16px 16px',
-        }}
-      >
+      <div className="alpha-checker-box relative m-4 flex min-h-[260px] items-center justify-center overflow-hidden p-4 sm:min-h-[320px]">
         {outputUrl ? (
-          <div className="relative inline-block max-h-[380px] max-w-full select-none overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <div className="relative inline-block max-h-[360px] max-w-full select-none overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <img
               src={outputUrl}
               alt={`Processed ${originalName}`}
-              className="block max-h-[380px] w-auto max-w-full object-contain"
+              className="block max-h-[360px] w-auto max-w-full object-contain"
             />
             <div
               className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -68,29 +61,29 @@ export function BeforeAfterDiff({
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-[var(--accent)]"
+              className="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-white"
               style={{ left: `${splitPercent}%` }}
             />
 
-            <span className="mono-data pointer-events-none absolute left-2 top-2 rounded bg-[var(--bg-canvas)]/90 px-1.5 py-0.5 text-[11px] text-[var(--text-primary)]">
-              Original
+            <span className="mono-data pointer-events-none absolute left-2.5 top-2.5 rounded-[5px] bg-[#111827]/85 px-2.5 py-1 text-xs text-white">
+              Before
             </span>
-            <span className="mono-data pointer-events-none absolute right-2 top-2 rounded bg-[var(--bg-canvas)]/90 px-1.5 py-0.5 text-[11px] text-[var(--text-primary)]">
-              Output
+            <span className="mono-data pointer-events-none absolute right-2.5 top-2.5 rounded-[5px] bg-[#111827]/85 px-2.5 py-1 text-xs text-white">
+              After
             </span>
           </div>
         ) : (
           <img
             src={originalUrl}
             alt={`Original ${originalName}`}
-            className="max-h-[380px] w-auto max-w-full rounded-[var(--radius-sm)] border border-[var(--border-subtle)] object-contain"
+            className="max-h-[360px] w-auto max-w-full rounded-[8px] border border-[var(--border-subtle)] object-contain"
           />
         )}
       </div>
 
       {outputUrl && (
-        <div className="flex items-center gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5">
-          <label htmlFor={sliderId} className="shrink-0 text-xs font-medium text-[var(--text-secondary)]">
+        <div className="flex items-center gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
+          <label htmlFor={sliderId} className="shrink-0 text-xs font-semibold text-[var(--text-secondary)]">
             Compare split
           </label>
           <input

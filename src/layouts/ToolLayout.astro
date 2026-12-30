@@ -3,8 +3,10 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/static/Breadcrumbs.astro';
 import AdSlotReserved from '@/components/static/AdSlotReserved.astro';
+import { ToolBadgeIcon } from '@/components/workspace/toolVisuals';
 import { buildBreadcrumbJsonLd, buildWebAppJsonLd } from '@/lib/seo';
 import type { ToolDescriptor } from '@/registry/tools';
+import type { ToolStep } from '@/registry/toolDocs';
 import { siteConfig } from '@/config/site.config';
 
 interface FaqItem {
@@ -14,8 +16,10 @@ interface FaqItem {
 
 interface Props {
   tool: ToolDescriptor;
+  engineLabel: string;
   supportedInputs: readonly string[];
   supportedOutputs: readonly string[];
+  steps: readonly ToolStep[];
   limitations: readonly string[];
   faqs: readonly FaqItem[];
   relatedTools?: readonly ToolDescriptor[];
@@ -23,8 +27,10 @@ interface Props {
 
 const {
   tool,
+  engineLabel,
   supportedInputs,
   supportedOutputs,
+  steps,
   limitations,
   faqs,
   relatedTools = [],
@@ -50,70 +56,141 @@ const structuredData = [buildBreadcrumbJsonLd(breadcrumbs), buildWebAppJsonLd(to
   description={tool.summary}
   structuredData={structuredData}
 >
-  <article class="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 sm:py-8">
-    <Breadcrumbs items={breadcrumbs} />
+  <article>
+    <!-- Focused Tool Stage Band -->
+    <section class="hero-surface border-b border-[var(--border-subtle)] pb-12 pt-5 sm:pb-14">
+      <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <a
+            href="/"
+            class="inline-flex min-h-[36px] items-center text-[13px] font-medium text-[var(--text-secondary)] no-underline transition-colors hover:text-[var(--accent-text)]"
+          >
+            ← All Tools
+          </a>
+          <Breadcrumbs items={breadcrumbs} compact={true} />
+        </div>
 
-    <header class="max-w-3xl">
-      <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-        {tool.name}
-      </h1>
-      <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-        {tool.summary}{' '}
-        <span class="font-medium text-[var(--text-primary)]">
-          Processed locally in your browser — files never leave your device.
-        </span>
-      </p>
-    </header>
+        <header class="mx-auto mb-6 max-w-[700px] text-center">
+          <h1 class="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.025em] text-[var(--text-primary)] sm:text-[34px]">
+            {tool.name}
+          </h1>
+          <p class="mt-2.5 text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            {tool.summary}
+          </p>
+          <div class="mt-3 inline-flex items-center gap-2 text-[12.5px] font-medium text-[var(--text-muted)]">
+            <span class="h-[7px] w-[7px] rounded-full bg-[var(--success)]" aria-hidden="true"></span>
+            <span>Processed inside your browser · Zero file uploads</span>
+          </div>
+        </header>
 
-    <section aria-label={`${tool.name} workspace`} class="mt-6">
-      <slot name="workspace" />
+        <section aria-label={`${tool.name} workspace`} class="mx-auto max-w-[1100px]">
+          <slot name="workspace" />
+        </section>
+
+        <AdSlotReserved slotId="below-tool" enabled={false} />
+      </div>
     </section>
 
-    <AdSlotReserved slotId="below-tool" enabled={false} />
+    <!-- 3-Step Horizontal Flow -->
+    {
+      steps.length > 0 && (
+        <section class="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-11">
+          <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+            <h2 class="font-display text-[21px] font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+              How {tool.name} works locally
+            </h2>
+            <div class="mt-5 grid gap-5 md:grid-cols-3">
+              {steps.map((step, idx) => (
+                <div class="flex items-start gap-3.5">
+                  <span class="mono-data flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--accent-tint)] text-[13px] font-bold text-[var(--accent-text)]">
+                    {idx + 1}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-[14.5px] font-semibold text-[var(--text-primary)]">
+                      {step.title}
+                    </h3>
+                    <p class="mt-1 text-[13.5px] leading-[1.55] text-[var(--text-secondary)]">
+                      {step.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
 
-    <div class="mt-12 grid gap-8 border-t border-[var(--border-subtle)] pt-10 lg:grid-cols-12">
-      <div class="min-w-0 space-y-8 lg:col-span-8">
-        <section>
-          <h2 class="text-lg font-semibold text-[var(--text-primary)]">
-            Supported Formats & Technical Limits
+    <!-- Formats, Limits & Practical Guidance (2-Column Editorial Split) -->
+    <section class="border-b border-[var(--border-subtle)] py-12">
+      <div class="mx-auto grid max-w-[1180px] gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-11">
+        <div class="min-w-0">
+          <h2 class="font-display text-xl font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+            Supported Formats &amp; Limits
           </h2>
-          <div class="mt-4 overflow-x-auto">
-            <table class="w-full border-collapse text-left text-sm">
-              <thead>
-                <tr class="border-b border-[var(--border-default)] text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                  <th class="py-2 pr-4 font-semibold">Aspect</th>
-                  <th class="py-2 font-semibold">Specification</th>
-                </tr>
-              </thead>
+          <div class="mt-3.5 overflow-x-auto">
+            <table class="w-full border-collapse text-left text-[13.5px]">
               <tbody class="divide-y divide-[var(--border-subtle)]">
                 <tr>
-                  <td class="py-2.5 pr-4 font-medium text-[var(--text-primary)]">Input formats</td>
-                  <td class="mono-data py-2.5 text-xs text-[var(--text-secondary)]">
+                  <th
+                    scope="row"
+                    class="w-[155px] py-2.5 pr-4 font-semibold text-[var(--text-primary)]"
+                  >
+                    Input formats
+                  </th>
+                  <td class="mono-data py-2.5 text-[12.5px] text-[var(--text-secondary)]">
                     {supportedInputs.join(', ')}
                   </td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 font-medium text-[var(--text-primary)]">Output formats</td>
-                  <td class="mono-data py-2.5 text-xs text-[var(--text-secondary)]">
+                  <th
+                    scope="row"
+                    class="w-[155px] py-2.5 pr-4 font-semibold text-[var(--text-primary)]"
+                  >
+                    Output formats
+                  </th>
+                  <td class="mono-data py-2.5 text-[12.5px] text-[var(--text-secondary)]">
                     {supportedOutputs.join(', ')}
                   </td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 font-medium text-[var(--text-primary)]">Processing location</td>
+                  <th
+                    scope="row"
+                    class="w-[155px] py-2.5 pr-4 font-semibold text-[var(--text-primary)]"
+                  >
+                    Processing engine
+                  </th>
+                  <td class="py-2.5 text-[var(--text-secondary)]">{engineLabel}</td>
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                    class="w-[155px] py-2.5 pr-4 font-semibold text-[var(--text-primary)]"
+                  >
+                    Network uploads
+                  </th>
                   <td class="py-2.5 text-[var(--text-secondary)]">
-                    100% client-side (Web Workers & WebAssembly; zero server uploads)
+                    0 bytes uploaded (
+                    <a
+                      href="/guides/verify-zero-upload-browser-tools/"
+                      class="font-medium text-[var(--accent-text)] no-underline hover:underline"
+                    >
+                      verify in DevTools →
+                    </a>
+                    )
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
+
           {
             limitations.length > 0 && (
-              <div class="surface-well mt-4 p-4">
-                <h3 class="text-sm font-semibold text-[var(--text-primary)]">
-                  Browser Limitations to Know
+              <div class="mt-4 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
+                <h3 class="text-[13.5px] font-semibold text-[var(--text-primary)]">
+                  Browser limitations to know
                 </h3>
-                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-secondary)]">
+                <ul class="mt-2 list-disc space-y-1 pl-4 text-[13px] leading-[1.55] text-[var(--text-secondary)]">
                   {limitations.map((item) => (
                     <li>{item}</li>
                   ))}
@@ -121,98 +198,103 @@ const structuredData = [buildBreadcrumbJsonLd(breadcrumbs), buildWebAppJsonLd(to
               </div>
             )
           }
-        </section>
-
-        <section class="prose-measure">
-          <slot name="documentation" />
-        </section>
-
-        {
-          faqs.length > 0 && (
-            <section>
-              <h2 class="text-lg font-semibold text-[var(--text-primary)]">
-                Frequently Asked Questions
-              </h2>
-              <dl class="mt-4 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
-                {faqs.map((faq) => (
-                  <div class="py-4">
-                    <dt class="text-sm font-semibold text-[var(--text-primary)]">{faq.question}</dt>
-                    <dd class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                      {faq.answer}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )
-        }
-      </div>
-
-      <aside class="space-y-6 lg:col-span-4">
-        <div class="surface-panel p-5">
-          <h2 class="text-sm font-semibold text-[var(--text-primary)]">Verify Zero Uploads</h2>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Open your browser DevTools Network tab while running this tool—you will see zero file
-            payload requests leave your device.
-          </p>
-          <a
-            href="/guides/verify-zero-upload-browser-tools/"
-            class="mt-3 inline-block text-sm font-medium text-[var(--accent-text)] no-underline hover:underline"
-          >
-            Read verification guide →
-          </a>
         </div>
 
-        {
-          relatedTools.length > 0 && (
-            <div class="surface-panel p-5">
-              <h2 class="text-sm font-semibold text-[var(--text-primary)]">Related Tools</h2>
-              <ul class="mt-3 divide-y divide-[var(--border-subtle)]">
-                {relatedTools.map((rel) => (
-                  <li class="py-2.5 first:pt-0 last:pb-0">
-                    {rel.status === 'live' ? (
-                      <a
-                        href={`/${rel.category}/${rel.slug}/`}
-                        class="block text-sm font-medium text-[var(--accent-text)] no-underline hover:underline"
-                      >
-                        {rel.name}
-                      </a>
-                    ) : (
-                      <span class="block text-sm font-medium text-[var(--text-secondary)]">
-                        {rel.name}
-                      </span>
-                    )}
-                    <p class="mt-0.5 text-xs text-[var(--text-muted)]">{rel.summary}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
+        <section class="prose-measure [&>h2:first-child]:mt-0">
+          <slot name="documentation" />
 
-        {
-          relatedGuides.length > 0 && (
-            <div class="surface-panel p-5">
-              <h2 class="text-sm font-semibold text-[var(--text-primary)]">Related Guides</h2>
-              <ul class="mt-3 divide-y divide-[var(--border-subtle)]">
-                {relatedGuides.map((guide) => (
-                  <li class="py-2.5 first:pt-0 last:pb-0">
-                    <a
-                      href={`/guides/${guide.id}/`}
-                      class="block text-sm font-medium text-[var(--accent-text)] no-underline hover:underline"
-                    >
-                      {guide.data.title}
-                    </a>
-                    <p class="mt-0.5 text-xs text-[var(--text-muted)]">
-                      {guide.data.readingMinutes} min read
-                    </p>
-                  </li>
-                ))}
-              </ul>
+          {
+            relatedGuides.length > 0 && (
+              <div class="mt-6 border-t border-[var(--border-subtle)] pt-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                  Related Guides
+                </p>
+                <ul class="mt-2 !list-none space-y-1.5 !pl-0 text-sm">
+                  {relatedGuides.map((guide) => (
+                    <li>
+                      <a
+                        href={`/guides/${guide.id}/`}
+                        class="font-medium text-[var(--accent-text)] no-underline hover:underline"
+                      >
+                        {guide.data.title} →
+                      </a>
+                      <span class="mono-data ml-2 text-xs text-[var(--text-muted)]">
+                        {guide.data.readingMinutes} min read
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </section>
+      </div>
+    </section>
+
+    <!-- Related Tools (Consistent bare domain-colored icons) -->
+    {
+      relatedTools.length > 0 && (
+        <section class="border-b border-[var(--border-subtle)] py-11">
+          <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+            <h2 class="font-display text-xl font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+              Related Tools
+            </h2>
+            <div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedTools.map((rel) =>
+                rel.status === 'live' ? (
+                  <a href={`/${rel.category}/${rel.slug}/`} class="tool-row-card group">
+                    <ToolBadgeIcon toolId={rel.id} category={rel.category} />
+                    <div class="min-w-0">
+                      <h3 class="text-[14.5px] font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-text)]">
+                        {rel.name}
+                      </h3>
+                      <p class="mt-0.5 text-[12.5px] leading-[1.45] text-[var(--text-secondary)]">
+                        {rel.summary}
+                      </p>
+                    </div>
+                  </a>
+                ) : (
+                  <div class="tool-row-card opacity-75">
+                    <ToolBadgeIcon toolId={rel.id} category={rel.category} />
+                    <div class="min-w-0">
+                      <h3 class="text-[14.5px] font-semibold text-[var(--text-secondary)]">
+                        {rel.name}
+                      </h3>
+                      <p class="mt-0.5 text-[12.5px] leading-[1.45] text-[var(--text-muted)]">
+                        {rel.summary}
+                      </p>
+                    </div>
+                  </div>
+                ),
+              )}
             </div>
-          )
-        }
-      </aside>
-    </div>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- Centered Collapsible Frequently Asked Questions -->
+    {
+      faqs.length > 0 && (
+        <section class="mx-auto max-w-[1180px] px-4 py-12 sm:px-6">
+          <h2 class="font-display mx-auto mb-4 max-w-[780px] text-center text-xl font-bold tracking-[-0.015em] text-[var(--text-primary)]">
+            Frequently Asked Questions
+          </h2>
+          <div class="faq-accordion mx-auto max-w-[780px]">
+            {faqs.map((faq, idx) => (
+              <details class="faq-item" open={idx === 0}>
+                <summary>
+                  <span>{faq.question}</span>
+                  <span class="faq-plus" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
   </article>
 </BaseLayout>

@@ -6,86 +6,59 @@ const currentPath = Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-  <div class="mx-auto flex min-h-[68px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6">
-    <div class="flex items-center gap-7">
-      <a
-        href="/"
-        class="font-display inline-flex min-h-[44px] items-center gap-2.5 text-lg font-extrabold tracking-tight text-[var(--text-primary)] no-underline"
-      >
-        <span
-          aria-hidden="true"
-          class="mono-data inline-flex h-[34px] w-[34px] items-center justify-center rounded-[10px] bg-gradient-to-br from-blue-600 to-blue-800 text-xs font-bold text-white"
-        >
-          UL
-        </span>
-        <span>{siteConfig.brandName}</span>
-      </a>
-
-      <nav aria-label="Primary categories" class="hidden items-center gap-1 lg:flex">
-        {
-          siteConfig.primaryNav.map((item) => {
-            const isActive = currentPath.startsWith(item.href);
-            return (
-              <a
-                href={item.href}
-                aria-current={isActive ? 'page' : undefined}
-                class:list={[
-                  'inline-flex min-h-[40px] items-center rounded-lg px-3 text-sm font-semibold no-underline transition-colors',
-                  isActive
-                    ? 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
-                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--text-primary)]',
-                ]}
-              >
-                {item.label}
-              </a>
-            );
-          })
-        }
-      </nav>
-    </div>
-
-    <div class="flex items-center gap-2.5">
-      <form
-        id="header-search-form"
-        action="/#catalog-band"
-        method="get"
-        class="relative hidden w-[210px] sm:block"
-      >
-        <label for="header-tool-search" class="sr-only">Search tools</label>
+  <div class="mx-auto flex min-h-[62px] max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-6">
+    <a
+      href="/"
+      class="font-display inline-flex min-h-[44px] items-center gap-2.5 text-[17px] font-bold tracking-tight text-[var(--text-primary)] no-underline"
+    >
+      <span aria-hidden="true" class="inline-flex items-center justify-center text-[var(--accent)]">
         <svg
-          class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+          width="24"
+          height="24"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2.2"
-          aria-hidden="true"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         >
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
+          <rect x="4" y="4" width="12" height="12" rx="2.5"></rect>
+          <path d="M9 20h9a2 2 0 0 0 2-2V9"></path>
         </svg>
-        <input
-          id="header-tool-search"
-          name="q"
-          type="search"
-          placeholder="Search tools…"
-          class="h-[38px] w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] pl-8 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
-        />
-      </form>
+      </span>
+      <span>{siteConfig.brandName}</span>
+    </a>
 
+    <nav aria-label="Primary categories" class="hidden items-center gap-1.5 md:flex">
+      {
+        siteConfig.primaryNav.map((item) => {
+          const isActive = currentPath.startsWith(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-[38px] items-center rounded-[7px] px-3 text-[13.5px] font-medium no-underline transition-colors',
+                isActive
+                  ? 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2.5">
       <ThemeToggle />
-
-      <a
-        href="/image-tools/image-web-pipeline/"
-        class="hidden min-h-[38px] items-center rounded-[9px] bg-[var(--accent)] px-4 text-xs font-bold text-[var(--accent-contrast)] no-underline transition-colors hover:bg-[var(--accent-hover)] md:inline-flex"
-      >
-        Web Pipeline
-      </a>
     </div>
   </div>
 
   <nav
     aria-label="Mobile categories"
-    class="flex flex-wrap items-center gap-1 border-t border-[var(--border-subtle)] px-4 py-1.5 lg:hidden"
+    class="flex flex-wrap items-center gap-1 border-t border-[var(--border-subtle)] px-4 py-1.5 md:hidden"
   >
     {
       siteConfig.primaryNav.map((item) => {
@@ -98,7 +71,7 @@ const currentPath = Astro.url.pathname;
               'inline-flex min-h-[44px] items-center rounded-md px-2.5 text-xs font-semibold no-underline sm:text-sm',
               isActive
                 ? 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
-                : 'text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]',
+                : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]',
             ]}
           >
             {item.label}
@@ -108,36 +81,3 @@ const currentPath = Astro.url.pathname;
     }
   </nav>
 </header>
-
-<script is:inline>
-  (function () {
-    var headerInput = document.getElementById('header-tool-search');
-    var headerForm = document.getElementById('header-search-form');
-    if (!headerInput || !headerForm) return;
-
-    var params = new URLSearchParams(window.location.search);
-    var initialQ = params.get('q') || '';
-    if (initialQ) headerInput.value = initialQ;
-
-    headerInput.addEventListener('input', function () {
-      if (window.location.pathname === '/') {
-        window.dispatchEvent(new CustomEvent('ul-tool-search', { detail: { query: headerInput.value } }));
-      }
-    });
-
-    window.addEventListener('ul-tool-search-sync', function (ev) {
-      if (ev && ev.detail && typeof ev.detail.query === 'string' && headerInput.value !== ev.detail.query) {
-        headerInput.value = ev.detail.query;
-      }
-    });
-
-    headerForm.addEventListener('submit', function (ev) {
-      if (window.location.pathname === '/') {
-        ev.preventDefault();
-        window.dispatchEvent(new CustomEvent('ul-tool-search', { detail: { query: headerInput.value } }));
-        var catalog = document.getElementById('catalog-band');
-        if (catalog) catalog.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  })();
-</script>

@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
-import { ShieldCheck, Upload } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import { NoticeBanner } from './NoticeBanner';
 
 interface FileDropzoneProps {
@@ -65,12 +65,12 @@ export function FileDropzone({
   }
 
   return (
-    <div className="space-y-3">
+    <div className="mx-auto max-w-[780px] space-y-3">
       <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`rounded-[var(--radius-md)] border border-dashed px-6 py-8 text-center transition-colors sm:py-10 ${
+        className={`rounded-[14px] border-[1.5px] border-dashed px-5 py-11 text-center transition-colors sm:px-6 sm:py-12 ${
           isDragging
             ? 'border-[var(--accent)] bg-[var(--accent-tint)]'
             : 'border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--accent)]'
@@ -87,34 +87,31 @@ export function FileDropzone({
           className="sr-only"
         />
 
-        <div className="mx-auto flex max-w-lg flex-col items-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--accent-text)]">
-            <Upload className="h-5 w-5" aria-hidden="true" />
-          </div>
+        <div className="mx-auto flex max-w-md flex-col items-center">
+          <Upload
+            className="h-7 w-7 text-[var(--accent-text)]"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
 
-          <p className="mt-3.5 text-base font-semibold tracking-tight text-[var(--text-primary)]">
+          <p className="mt-3 text-base font-semibold tracking-tight text-[var(--text-primary)]">
             Drop {multiple ? 'files' : 'a file'} here to process locally
           </p>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            {helperText ?? 'Runs inside browser Web Workers. Zero server uploads.'}
+          <p className="mt-1 text-[13.5px] text-[var(--text-secondary)]">
+            {helperText ?? 'Runs inside browser Web Workers · Zero server uploads'}
           </p>
 
           <button
             type="button"
             disabled={disabled}
             onClick={() => inputRef.current?.click()}
-            className="control-btn mt-5 bg-[var(--accent)] px-5 text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
+            className="control-btn mt-5 rounded-[9px] bg-[var(--accent)] px-5 font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
           >
             Select {multiple ? 'Files' : 'File'}
           </button>
 
           <p className="mono-data mt-4 text-xs text-[var(--text-muted)]">
             {acceptedLabels.join(' · ')} — up to {maxRecommendedMB} MB recommended
-          </p>
-
-          <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
-            <span>Processed strictly on your device</span>
           </p>
         </div>
       </div>

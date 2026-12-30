@@ -3,12 +3,13 @@ import type { BreadcrumbItem } from '@/lib/seo';
 
 interface Props {
   items: readonly BreadcrumbItem[];
+  compact?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, compact = false } = Astro.props;
 ---
 
-<nav aria-label="Breadcrumb" class="mb-4">
+<nav aria-label="Breadcrumb" class={compact ? '' : 'mb-4'}>
   <ol class="flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-muted)]">
     {
       items.map((item, idx) => {

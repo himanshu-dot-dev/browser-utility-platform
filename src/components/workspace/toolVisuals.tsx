@@ -18,35 +18,22 @@ import {
 } from 'lucide-react';
 import type { CategoryMeta } from '@/config/site.config';
 
-export const POPULAR_TOOL_IDS = new Set([
-  'image-compressor',
-  'pdf-merger',
-  'exif-remover',
-  'image-converter',
-  'pdf-page-organizer',
-  'image-to-pdf',
-]);
-
 export interface CategoryTone {
   readonly label: string;
-  readonly bgVar: string;
   readonly fgVar: string;
 }
 
 const CATEGORY_TONES: Record<CategoryMeta['slug'], CategoryTone> = {
   'image-tools': {
     label: 'Image Tools',
-    bgVar: 'var(--cat-img-bg)',
     fgVar: 'var(--cat-img-fg)',
   },
   'privacy-tools': {
-    label: 'Privacy & EXIF',
-    bgVar: 'var(--cat-priv-bg)',
+    label: 'Privacy & Metadata',
     fgVar: 'var(--cat-priv-fg)',
   },
   'pdf-tools': {
     label: 'PDF Tools',
-    bgVar: 'var(--cat-pdf-bg)',
     fgVar: 'var(--cat-pdf-fg)',
   },
 };
@@ -57,7 +44,7 @@ export function getCategoryTone(category: CategoryMeta['slug']): CategoryTone {
 
 function renderGlyph(toolId: string) {
   const cls = 'h-5 w-5';
-  const strokeWidth = 2;
+  const strokeWidth = 1.75;
 
   switch (toolId) {
     case 'image-compressor':
@@ -105,12 +92,13 @@ export function ToolBadgeIcon({
   category: CategoryMeta['slug'];
 }) {
   const tone = getCategoryTone(category);
+  const color = toolId === 'image-web-pipeline' ? 'var(--cat-pipe-fg)' : tone.fgVar;
   return (
-    <div
-      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[11px]"
-      style={{ backgroundColor: tone.bgVar, color: tone.fgVar }}
+    <span
+      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center transition-transform duration-150 group-hover:-translate-y-0.5"
+      style={{ color }}
     >
       {renderGlyph(toolId)}
-    </div>
+    </span>
   );
 }

@@ -33,8 +33,10 @@ const relatedTools = mvpTools.filter((item) => docs.relatedToolIds.includes(item
 
 <ToolLayout
   tool={tool}
+  engineLabel={docs.engineLabel}
   supportedInputs={docs.supportedInputs}
   supportedOutputs={docs.supportedOutputs}
+  steps={docs.steps}
   limitations={docs.limitations}
   faqs={docs.faqs}
   relatedTools={relatedTools}
