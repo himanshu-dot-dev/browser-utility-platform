@@ -1,0 +1,19 @@
+---
+import CategoryLayout from '@/layouts/CategoryLayout.astro';
+import { siteConfig, type CategoryMeta } from '@/config/site.config';
+
+export function getStaticPaths() {
+  return siteConfig.categories.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategoryMeta;
+}
+
+const { category } = Astro.props;
+---
+
+<CategoryLayout category={category} />

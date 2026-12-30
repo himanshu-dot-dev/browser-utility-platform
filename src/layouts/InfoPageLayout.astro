@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/static/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { siteConfig } from '@/config/site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  pathname: string;
+}
+
+const { title, description, heading, pathname } = Astro.props;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: heading, href: pathname },
+];
+---
+
+<BaseLayout
+  title={`${title} | ${siteConfig.brandName}`}
+  description={description}
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <article class="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="max-w-3xl border-b border-[var(--border-subtle)] pb-6">
+      <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        {heading}
+      </h1>
+      <p class="mt-2.5 text-base leading-relaxed text-[var(--text-secondary)]">
+        {description}
+      </p>
+    </header>
+
+    <div class="prose-measure mt-8">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

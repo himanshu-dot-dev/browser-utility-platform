@@ -1,0 +1,32 @@
+---
+import InfoPageLayout from '@/layouts/InfoPageLayout.astro';
+import { siteConfig } from '@/config/site.config';
+---
+
+<InfoPageLayout
+  title="Terms of Use"
+  heading="Terms of Use"
+  description="Practical terms governing use of our browser-based utilities."
+  pathname="/terms/"
+>
+  <h2>1. Browser-Based Utilities Provided "As Is"</h2>
+  <p>
+    All tools on {siteConfig.brandName} are provided free of charge on an "as is" and "as available"
+    basis. Always keep backups of irreplaceable original photos or legal documents before modifying,
+    converting, or stripping metadata.
+  </p>
+
+  <h2>2. User Responsibility & Lawful Use</h2>
+  <ul>
+    <li>You retain full ownership and responsibility for any files you process locally in your browser.</li>
+    <li>Password unlocking tools are intended strictly for documents whose password you already own or are authorized to access.</li>
+    <li>Verify output PDFs and images visually before submitting them to official, legal, or archival systems.</li>
+  </ul>
+
+  <h2>3. Limitation of Liability</h2>
+  <p>
+    Because processing executes inside your browser environment and depends on your device hardware and
+    browser engine, we cannot guarantee uninterrupted execution or assume liability for data loss
+    caused by browser crashes, device memory limits, or user-side modifications.
+  </p>
+</InfoPageLayout>

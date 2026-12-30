@@ -114,3 +114,90 @@
   font-weight: 500;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
+
+.prose-measure {
+  min-width: 0;
+  max-width: 70ch;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.prose-measure h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.prose-measure h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.prose-measure p + p,
+.prose-measure ul + p,
+.prose-measure ol + p {
+  margin-top: 1rem;
+}
+
+.prose-measure ul,
+.prose-measure ol {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.prose-measure ul {
+  list-style: disc;
+}
+
+.prose-measure ol {
+  list-style: decimal;
+}
+
+.prose-measure li + li {
+  margin-top: 0.375rem;
+}
+
+.prose-measure code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  color: var(--text-primary);
+}
+
+.prose-measure table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-top: 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.prose-measure th,
+.prose-measure td {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+}
+
+.prose-measure th {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.prose-measure a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,46 @@
+---
+import InfoPageLayout from '@/layouts/InfoPageLayout.astro';
+import { siteConfig } from '@/config/site.config';
+---
+
+<InfoPageLayout
+  title="Privacy Policy"
+  heading="Privacy Policy & Local Processing Architecture"
+  description="How your files stay on your device—and a clear distinction between local file processing and standard website infrastructure."
+  pathname="/privacy/"
+>
+  <h2>1. Your Files and Document Contents</h2>
+  <p>
+    All file utilities on {siteConfig.brandName} run strictly inside your web browser using local
+    JavaScript, WebAssembly, and Web Workers. We do not operate a file-upload server endpoint, we do
+    not transmit your selected images or PDFs to remote servers, and we do not log filenames, EXIF
+    metadata, GPS coordinates, or document text.
+  </p>
+  <p>
+    Temporary preview URLs (<code>blob:</code> URLs) exist solely in your browser memory during your
+    active session and are released when you clear the queue or close the tab.
+  </p>
+
+  <h2>2. Website Delivery & Infrastructure</h2>
+  <p>
+    Even when files never leave your device, loading static web pages involves standard HTTP network
+    requests handled by our static hosting and CDN provider (Cloudflare). Cloudflare processes
+    standard connection metadata such as IP address, browser user-agent, and requested page paths
+    for routing, security, and DDoS protection.
+  </p>
+
+  <h2>3. Typography & Third-Party Assets</h2>
+  <p>
+    Interface fonts are self-hosted directly from this origin so page loads do not send third-party
+    font tracking requests.
+  </p>
+
+  <h2>4. Analytics & Future Advertising</h2>
+  <p>
+    The initial launch does not run third-party advertising scripts. When optional privacy-friendly
+    analytics (such as cookieless Cloudflare Web Analytics) or future advertising (such as Google
+    AdSense) are enabled on the public production domain, this policy and applicable regional consent
+    controls (including EEA/UK/Switzerland CMP and India DPDP notices) will be updated before
+    activation.
+  </p>
+</InfoPageLayout>

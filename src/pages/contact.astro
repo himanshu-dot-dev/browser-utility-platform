@@ -1,0 +1,34 @@
+---
+import InfoPageLayout from '@/layouts/InfoPageLayout.astro';
+import { siteConfig } from '@/config/site.config';
+---
+
+<InfoPageLayout
+  title="Contact"
+  heading="Contact"
+  description="How to report bugs, browser compatibility issues, or privacy questions."
+  pathname="/contact/"
+>
+  <h2>Support & Bug Reports</h2>
+  {
+    siteConfig.contactEmail ? (
+      <p>
+        For bug reports, browser compatibility feedback, or privacy inquiries, email{' '}
+        <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+      </p>
+    ) : (
+      <p>
+        This project is currently in preview setup under the temporary codename{' '}
+        <strong>{siteConfig.internalCodename}</strong>. A dedicated domain contact email will be
+        published here via <code>site.config.ts</code> once the production domain is finalized.
+      </p>
+    )
+  }
+
+  <h2>Helpful Details When Reporting a Tool Bug</h2>
+  <ul>
+    <li>Browser name and version (e.g., Chrome Android, Safari iOS, Firefox Desktop).</li>
+    <li>Tool name and file format involved (no need to send confidential files—describe size and format).</li>
+    <li>Any error message displayed in the workspace banner.</li>
+  </ul>
+</InfoPageLayout>

@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/static/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { siteConfig } from '@/config/site.config';
+
+const guides = (await getCollection('guides')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Guides', href: '/guides/' },
+];
+---
+
+<BaseLayout
+  title={`Technical Guides — Formats, Privacy & Browser Processing | ${siteConfig.brandName}`}
+  description="Practical guides on image formats, EXIF/GPS privacy hygiene, PDF workflows, and verifying browser-only file processing."
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="max-w-3xl border-b border-[var(--border-subtle)] pb-6">
+      <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        Practical Guides & Format Documentation
+      </h1>
+      <p class="mt-2.5 text-base leading-relaxed text-[var(--text-secondary)]">
+        Technical explanations behind image codecs, metadata privacy, PDF structure, and how
+        browser-side processing works without server uploads.
+      </p>
+    </header>
+
+    <div class="mt-8 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      {
+        guides.map((guide) => (
+          <article class="flex flex-col justify-between gap-3 px-4 py-5 sm:flex-row sm:items-center sm:px-5">
+            <div class="max-w-2xl">
+              <h2 class="text-base font-semibold text-[var(--text-primary)]">
+                <a
+                  href={`/guides/${guide.id}/`}
+                  class="no-underline hover:text-[var(--accent-text)] hover:underline"
+                >
+                  {guide.data.title}
+                </a>
+              </h2>
+              <p class="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {guide.data.description}
+              </p>
+            </div>
+            <div class="mono-data flex shrink-0 items-center gap-3 text-xs text-[var(--text-muted)]">
+              <span>{guide.data.readingMinutes} min read</span>
+              <span>•</span>
+              <time datetime={guide.data.publishedAt.toISOString()}>
+                {guide.data.publishedAt.toISOString().slice(0, 10)}
+              </time>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

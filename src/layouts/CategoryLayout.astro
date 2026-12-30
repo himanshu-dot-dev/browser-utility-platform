@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/static/Breadcrumbs.astro';
+import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { siteConfig, type CategoryMeta } from '@/config/site.config';
+import { getToolsByCategory } from '@/registry/tools';
+
+interface Props {
+  category: CategoryMeta;
+}
+
+const { category } = Astro.props;
+const tools = getToolsByCategory(category.slug);
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: category.label, href: `/${category.slug}/` },
+];
+---
+
+<BaseLayout
+  title={`${category.label} — On-Device Browser Utilities | ${siteConfig.brandName}`}
+  description={category.description}
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="max-w-3xl border-b border-[var(--border-subtle)] pb-6">
+      <h1 class="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        {category.label}
+      </h1>
+      <p class="mt-2.5 text-base leading-relaxed text-[var(--text-secondary)]">
+        {category.description}
+      </p>
+    </header>
+
+    <div class="mt-8 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      {
+        tools.map((tool) => (
+          <div class="flex flex-col justify-between gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                {tool.status === 'live' ? (
+                  <a
+                    href={`/${tool.category}/${tool.slug}/`}
+                    class="text-base font-semibold text-[var(--text-primary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+                  >
+                    {tool.name}
+                  </a>
+                ) : (
+                  <span class="text-base font-semibold text-[var(--text-primary)]">
+                    {tool.name}
+                  </span>
+                )}
+                <span class="mono-data rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--text-muted)]">
+                  {tool.status === 'live' ? 'Ready' : 'Scheduled (Milestone 5)'}
+                </span>
+              </div>
+              <p class="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">{tool.summary}</p>
+            </div>
+
+            <div class="flex shrink-0 flex-wrap items-center gap-1.5">
+              {tool.formats.map((fmt) => (
+                <span class="mono-data rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5 text-xs text-[var(--text-secondary)]">
+                  {fmt}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import InfoPageLayout from '@/layouts/InfoPageLayout.astro';
+import { siteConfig } from '@/config/site.config';
+---
+
+<InfoPageLayout
+  title="About"
+  heading={`About ${siteConfig.brandName}`}
+  description="A privacy-first, static web file workshop built to process images, metadata, and PDFs directly inside your browser."
+  pathname="/about/"
+>
+  <h2>Why This Platform Exists</h2>
+  <p>
+    Everyday file tasks—compressing photos, stripping GPS coordinates, or merging sensitive PDFs—still
+    force most users to upload personal documents onto remote servers or hit strict daily task limits.
+  </p>
+  <p>
+    {siteConfig.brandName} runs file processing inside your own browser using JavaScript,
+    WebAssembly, and Web Workers. Because there is no remote file-processing backend, your documents
+    stay in local browser memory from start to download.
+  </p>
+
+  <h2>Engineering Principles</h2>
+  <ul>
+    <li><strong>No file uploads:</strong> Tools operate locally on your device without user accounts.</li>
+    <li><strong>Honest constraints:</strong> Where browser memory or codec trade-offs exist (such as large files on mobile devices), we state limits plainly rather than silently failing.</li>
+    <li><strong>Batch and workflow ready:</strong> Multi-file queues, visual comparisons, and ZIP exports come standard instead of hidden behind paywalls.</li>
+  </ul>
+
+  {
+    siteConfig.isTemporaryCodename && (
+      <>
+        <h2>Temporary Project Codename Notice</h2>
+        <p>
+          <strong>{siteConfig.brandName}</strong> is currently an internal development codename on a
+          preview environment while the final public brand and domain are finalized.
+        </p>
+      </>
+    )
+  }
+</InfoPageLayout>

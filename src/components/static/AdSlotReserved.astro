@@ -1,0 +1,32 @@
+---
+/**
+ * Reserved structural slot for future post-MVP AdSense integration.
+ * Renders nothing while `enabled` is false (MVP launch is ad-free).
+ * When enabled later, enforces explicit min-height (CLS <= 0.1) and clear visual separation
+ * away from file dropzones and download controls.
+ */
+interface Props {
+  slotId: 'below-tool' | 'sidebar' | 'in-guide';
+  enabled?: boolean;
+}
+
+const { slotId, enabled = false } = Astro.props;
+const heightClass = slotId === 'sidebar' ? 'min-h-[250px]' : 'min-h-[100px]';
+---
+
+{
+  enabled && (
+    <aside
+      aria-label="Advertisement"
+      data-ad-slot={slotId}
+      class:list={[
+        'my-8 flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 text-center',
+        heightClass,
+      ]}
+    >
+      <span class="mono-data text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+        Advertisement
+      </span>
+    </aside>
+  )
+}

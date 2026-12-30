@@ -1,75 +1,117 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ToolWorkbenchFilter } from '@/components/workspace/ToolWorkbenchFilter';
 import { siteConfig } from '@/config/site.config';
-import { getToolsByCategory } from '@/registry/tools';
+import { mvpTools } from '@/registry/tools';
+
+const guides = (await getCollection('guides'))
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout>
   <section class="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-    <div class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 sm:py-12">
-      <div class="max-w-3xl">
-        <p class="mono-data text-xs font-medium uppercase tracking-wider text-[var(--accent-text)]">
-          Browser File Workshop • Milestone 1 Foundation
-        </p>
-        <h1 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-          Process images, metadata, and PDFs directly in your browser.
-        </h1>
-        <p class="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
-          {siteConfig.description}
-        </p>
+    <div class="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <h1 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Browser file tools that never upload your files.
+          </h1>
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+            Compress and convert images, strip hidden GPS and EXIF metadata, and organize PDFs
+            directly inside browser Web Workers—with batch queues and ZIP export.
+          </p>
+        </div>
+
+        <div class="surface-well p-4 lg:col-span-4">
+          <p class="text-xs font-semibold text-[var(--text-primary)]">
+            Chained Workflow (Milestone 5)
+          </p>
+          <p class="mono-data mt-1 text-xs text-[var(--text-secondary)]">
+            EXIF Strip → Resize → WebP → Compress → ZIP
+          </p>
+          <p class="mt-1.5 text-xs text-[var(--text-muted)]">
+            Pass outputs between tools in memory without saving intermediate files.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1320px] px-4 py-10 sm:px-6">
-    <div class="space-y-10">
-      {
-        siteConfig.categories.map((category) => {
-          const tools = getToolsByCategory(category.slug);
-          return (
-            <div>
-              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-                <div>
-                  <h2 class="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
-                    {category.label}
-                  </h2>
-                  <p class="mt-1 text-sm text-[var(--text-secondary)]">{category.description}</p>
-                </div>
-                <span class="mono-data text-xs text-[var(--text-muted)]">
-                  {tools.length} MVP tools planned
-                </span>
-              </div>
+  <section aria-label="Tool directory" class="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10">
+    <ToolWorkbenchFilter
+      client:load
+      categories={siteConfig.categories}
+      tools={mvpTools}
+    />
+  </section>
 
-              <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {tools.map((tool) => (
-                  <article class="surface-panel flex flex-col justify-between p-4">
-                    <div>
-                      <div class="flex items-start justify-between gap-3">
-                        <h3 class="text-sm font-semibold text-[var(--text-primary)]">
-                          {tool.name}
-                        </h3>
-                        <span class="mono-data shrink-0 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--text-muted)]">
-                          {tool.status}
-                        </span>
-                      </div>
-                      <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                        {tool.summary}
-                      </p>
-                    </div>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
-                      {tool.formats.map((fmt) => (
-                        <span class="mono-data rounded-[var(--radius-sm)] bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
-                          {fmt}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          );
-        })
-      }
+  <section class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="mx-auto grid max-w-[1320px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-5">
+        <h2 class="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+          How to verify zero-upload processing
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+          Every utility executes inside isolated browser Web Workers and WebAssembly codecs. You can
+          open your browser DevTools Network tab while dropping a file and confirm zero file bytes
+          leave your machine.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3 text-sm">
+          <a
+            href="/guides/verify-zero-upload-browser-tools/"
+            class="font-medium text-[var(--accent-text)] no-underline hover:underline"
+          >
+            Verification steps →
+          </a>
+          <a
+            href="/privacy/"
+            class="font-medium text-[var(--text-secondary)] no-underline hover:text-[var(--text-primary)] hover:underline"
+          >
+            Read full privacy architecture
+          </a>
+        </div>
+      </div>
+
+      <div class="min-w-0 lg:col-span-7">
+        <div class="flex items-baseline justify-between gap-2 pb-3">
+          <h2 class="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+            Technical Guides
+          </h2>
+          <a
+            href="/guides/"
+            class="text-xs font-medium text-[var(--accent-text)] no-underline hover:underline"
+          >
+            All guides →
+          </a>
+        </div>
+
+        <div class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
+          {
+            guides.map((guide) => (
+              <article class="flex flex-col justify-between gap-2 py-3.5 sm:flex-row sm:items-center">
+                <div class="min-w-0">
+                  <h3 class="text-sm font-semibold text-[var(--text-primary)]">
+                    <a
+                      href={`/guides/${guide.id}/`}
+                      class="no-underline hover:text-[var(--accent-text)] hover:underline"
+                    >
+                      {guide.data.title}
+                    </a>
+                  </h3>
+                  <p class="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {guide.data.description}
+                  </p>
+                </div>
+                <span class="mono-data shrink-0 text-xs text-[var(--text-muted)]">
+                  {guide.data.readingMinutes} min
+                </span>
+              </article>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>
