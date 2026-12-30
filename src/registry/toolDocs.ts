@@ -44,7 +44,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
           'EXIF & GPS stripping is enabled by default for privacy. Uncheck the metadata option in the settings panel if you want standard JPEG output.',
       },
     ],
-    relatedToolIds: ['image-converter', 'image-resizer', 'exif-remover'],
+    relatedToolIds: ['image-converter', 'image-resizer', 'image-web-pipeline'],
   },
   'image-resizer': {
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
@@ -96,7 +96,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
           'JPEG does not support alpha transparency, so transparent areas are filled cleanly with the background color you pick (white by default).',
       },
     ],
-    relatedToolIds: ['image-compressor', 'svg-to-png', 'image-to-pdf'],
+    relatedToolIds: ['image-compressor', 'exif-remover', 'image-web-pipeline'],
   },
   'image-metadata-viewer': {
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'TIFF', 'HEIC'],
@@ -148,7 +148,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
           'The Before & After Metadata Audit table re-parses the output file locally and shows 0 remaining tags and GPS clean status.',
       },
     ],
-    relatedToolIds: ['image-metadata-viewer', 'image-compressor', 'pdf-metadata-remover'],
+    relatedToolIds: ['image-metadata-viewer', 'image-compressor', 'image-web-pipeline'],
   },
   'image-cropper': {
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
@@ -166,6 +166,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         question: 'Does cropping strip old EXIF preview thumbnails?',
         answer:
           'Yes. Cropped exports scrub EXIF headers so an uncropped camera thumbnail cannot leak outside the cropped frame.',
+      },
+      {
+        question: 'Can I keep exact social or video ratios while dragging?',
+        answer:
+          'Yes. Pick 1:1, 16:9, 4:3, or 4:5 presets and drag the bottom-right corner handle—the crop frame locks to that ratio automatically.',
       },
     ],
     relatedToolIds: ['image-rotator-flipper', 'image-resizer', 'image-compressor'],
@@ -185,6 +190,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         question: 'Can I rotate or flip multiple images at once?',
         answer:
           'Yes. Drop a batch, preview the rotation/flip angle live, and export all files as a ZIP archive.',
+      },
+      {
+        question: 'Why do phone photos look upright here but sideways elsewhere?',
+        answer:
+          'Some viewers ignore the EXIF Orientation tag. This tool rotates the actual pixels so the image stays upright across every app and portal.',
       },
     ],
     relatedToolIds: ['image-cropper', 'image-resizer', 'image-compressor'],
@@ -206,6 +216,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         answer:
           'Yes, transparency is preserved by default. Uncheck "Transparent background" if you want a solid fill color behind the icon.',
       },
+      {
+        question: 'Why does SVG output scale sharply at 2x or 4x?',
+        answer:
+          'SVG graphics are mathematical vectors rather than fixed pixels, so scaling before rasterizing renders crisp edges for high-DPI displays.',
+      },
     ],
     relatedToolIds: ['image-converter', 'image-resizer', 'image-compressor'],
   },
@@ -225,6 +240,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         answer:
           'Yes. Use the Up/Down controls on the page list to arrange images in exact order before exporting.',
       },
+      {
+        question: 'Which paper size should I choose?',
+        answer:
+          'Use A4 or US Letter for standard printable documents, or Fit to Image when merging receipts or design slides without margins.',
+      },
     ],
     relatedToolIds: ['pdf-merger', 'pdf-to-image', 'image-compressor'],
   },
@@ -243,6 +263,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         question: 'Are intermediate files uploaded or saved anywhere?',
         answer:
           'No. Intermediate buffers stay in browser worker memory and are released immediately after packing the final download.',
+      },
+      {
+        question: 'Does the pipeline preserve aspect ratios when capping width?',
+        answer:
+          'Yes. Smaller images stay unstretched while oversized photos scale down cleanly before converting to WebP or AVIF.',
       },
     ],
     relatedToolIds: ['exif-remover', 'image-compressor', 'image-converter'],
@@ -264,6 +289,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         answer:
           'No. Metadata cleaning clears hidden document properties (Author, Producer, dates). It does not black out or remove visible content on pages.',
       },
+      {
+        question: 'Does wiping PDF metadata alter layout or text?',
+        answer:
+          'No. Document pages, vector text, and fonts remain untouched; only the document Info dictionary and XML metadata stream are cleared.',
+      },
     ],
     relatedToolIds: ['exif-remover', 'pdf-password-protect', 'pdf-merger'],
   },
@@ -284,6 +314,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         answer:
           'No daily quota or account is required. Only your device’s available browser memory limits batch size.',
       },
+      {
+        question: 'Can I reorder documents before merging?',
+        answer:
+          'Yes. Each uploaded PDF displays a first-page thumbnail and Up/Down ordering controls so you can verify the exact sequence first.',
+      },
     ],
     relatedToolIds: ['pdf-page-organizer', 'pdf-splitter', 'image-to-pdf'],
   },
@@ -302,6 +337,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         question: 'How does the page range input work?',
         answer:
           'Enter comma-separated page numbers and ranges like "1-3, 5, 8-10" and click Apply to highlight matching pages.',
+      },
+      {
+        question: 'Can I save every page as a separate PDF at once?',
+        answer:
+          'Yes. Switch to "Split All (ZIP)" to generate individual single-page PDFs packed into one ZIP download.',
       },
     ],
     relatedToolIds: ['pdf-page-organizer', 'pdf-merger', 'pdf-to-image'],
@@ -323,6 +363,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         answer:
           'No. Pages are copied structurally with @cantoo/pdf-lib, preserving original vector text and embedded fonts.',
       },
+      {
+        question: 'Will a large 50-page PDF slow down my phone?',
+        answer:
+          'Page thumbnails render lazily as you scroll into view so browser memory stays predictable even on longer documents.',
+      },
     ],
     relatedToolIds: ['pdf-splitter', 'pdf-merger', 'pdf-metadata-remover'],
   },
@@ -343,6 +388,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         answer:
           'Single-page PDFs download directly as an image; multi-page PDFs pack sequentially numbered images into one ZIP archive.',
       },
+      {
+        question: 'Which scale (1x, 2x, 3x) should I pick?',
+        answer:
+          '2x balances sharp readable text with fast memory-safe exports; choose 3x for printing or zooming into dense schematics.',
+      },
     ],
     relatedToolIds: ['image-to-pdf', 'pdf-splitter', 'image-compressor'],
   },
@@ -361,6 +411,11 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
         question: 'Does anyone see the password I type?',
         answer:
           'No. Passwords stay strictly inside your browser tab memory and are never transmitted or logged.',
+      },
+      {
+        question: 'Can this tool recover a forgotten PDF password?',
+        answer:
+          'No. Unlock mode decrypts documents only when you enter the valid owner or user password.',
       },
     ],
     relatedToolIds: ['pdf-metadata-remover', 'pdf-merger', 'pdf-page-organizer'],

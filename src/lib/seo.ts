@@ -1,9 +1,46 @@
-import { buildCanonicalUrl, siteConfig } from '@/config/site.config';
+import { buildCanonicalUrl, siteConfig, type CategoryMeta } from '@/config/site.config';
 import type { ToolDescriptor } from '@/registry/tools';
 
 export interface BreadcrumbItem {
   readonly label: string;
   readonly href: string;
+}
+
+export function buildWebSiteJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.brandName,
+    description: siteConfig.description,
+    url: `${siteConfig.siteUrl}/`,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteConfig.siteUrl}/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
+export function buildCategoryCollectionJsonLd(
+  category: CategoryMeta,
+  tools: readonly ToolDescriptor[],
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: category.label,
+    description: category.description,
+    url: buildCanonicalUrl(`/${category.slug}/`),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: tools.map((tool, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: tool.name,
+        url: buildCanonicalUrl(`/${tool.category}/${tool.slug}/`),
+      })),
+    },
+  };
 }
 
 export function buildBreadcrumbJsonLd(items: readonly BreadcrumbItem[]): Record<string, unknown> {

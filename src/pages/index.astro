@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { QuickStartRouter } from '@/components/workspace/QuickStartRouter';
 import { ToolWorkbenchFilter } from '@/components/workspace/ToolWorkbenchFilter';
 import { siteConfig } from '@/config/site.config';
+import { buildWebSiteJsonLd } from '@/lib/seo';
 import { mvpTools } from '@/registry/tools';
 
 const guides = (await getCollection('guides'))
@@ -11,7 +12,7 @@ const guides = (await getCollection('guides'))
   .slice(0, 3);
 ---
 
-<BaseLayout>
+<BaseLayout structuredData={buildWebSiteJsonLd()}>
   <!-- Hero Section + Pill Search + Color-Blocked Category Deck + Capability Proof Strip -->
   <section class="home-hero px-4 pb-10 pt-12 text-center sm:px-6 sm:pt-14">
     <div class="hero-dot-grid" aria-hidden="true"></div>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/static/Breadcrumbs.astro';
-import { buildBreadcrumbJsonLd } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, buildCategoryCollectionJsonLd } from '@/lib/seo';
 import { siteConfig, type CategoryMeta } from '@/config/site.config';
 import { getToolsByCategory } from '@/registry/tools';
 
@@ -20,7 +20,10 @@ const breadcrumbs = [
 <BaseLayout
   title={`${category.label} — On-Device Browser Utilities | ${siteConfig.brandName}`}
   description={category.description}
-  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+  structuredData={[
+    buildBreadcrumbJsonLd(breadcrumbs),
+    buildCategoryCollectionJsonLd(category, tools),
+  ]}
 >
   <section class="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10">
     <Breadcrumbs items={breadcrumbs} />

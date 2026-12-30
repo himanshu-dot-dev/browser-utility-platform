@@ -11,7 +11,8 @@
     "astro": "astro",
     "check": "astro check",
     "audit:licenses": "node scripts/audit-licenses.mjs",
-    "test:engine": "node scripts/test-engine.mjs"
+    "test:engine": "node scripts/test-engine.mjs",
+    "test:seo": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
