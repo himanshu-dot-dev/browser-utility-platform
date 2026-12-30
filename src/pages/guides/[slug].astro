@@ -36,10 +36,14 @@ const structuredData = [
     updatedAt: entry.data.updatedAt,
   }),
 ];
+const guideTitle =
+  entry.data.title.length <= 46
+    ? `${entry.data.title} | ${siteConfig.brandName}`
+    : entry.data.title;
 ---
 
 <BaseLayout
-  title={`${entry.data.title} | ${siteConfig.brandName}`}
+  title={guideTitle}
   description={entry.data.description}
   ogType="article"
   structuredData={structuredData}

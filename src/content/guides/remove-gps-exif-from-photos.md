@@ -1,6 +1,6 @@
 ---
-title: "How to Remove GPS Location and EXIF Metadata From Photos Before Sharing"
-description: "What smartphones embed inside photo headers (GPS coordinates, camera serial numbers, timestamps) and how browser-side EXIF stripping removes it without uploading your originals."
+title: "How to Remove GPS Location & EXIF Data From Photos"
+description: "See what smartphones embed in photo headers (GPS coordinates, camera specs, timestamps) and how browser-side EXIF stripping removes it without uploads."
 publishedAt: 2026-12-30
 category: "privacy-tools"
 readingMinutes: 4

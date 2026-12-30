@@ -16,6 +16,7 @@ interface FaqItem {
 
 interface Props {
   tool: ToolDescriptor;
+  metaDescription: string;
   engineLabel: string;
   supportedInputs: readonly string[];
   supportedOutputs: readonly string[];
@@ -27,6 +28,7 @@ interface Props {
 
 const {
   tool,
+  metaDescription,
   engineLabel,
   supportedInputs,
   supportedOutputs,
@@ -49,11 +51,20 @@ const breadcrumbs = [
 ];
 
 const structuredData = [buildBreadcrumbJsonLd(breadcrumbs), buildWebAppJsonLd(tool)];
+
+const fullBrandTitle = `${tool.name} — Browser Tool | ${siteConfig.brandName}`;
+const shortBrandTitle = `${tool.name} | ${siteConfig.brandName}`;
+const seoTitle =
+  fullBrandTitle.length <= 60
+    ? fullBrandTitle
+    : shortBrandTitle.length <= 60
+      ? shortBrandTitle
+      : `${tool.name} — Browser Tool`;
 ---
 
 <BaseLayout
-  title={`${tool.name} — Free On-Device Tool | ${siteConfig.brandName}`}
-  description={tool.summary}
+  title={seoTitle}
+  description={metaDescription}
   structuredData={structuredData}
 >
   <article>

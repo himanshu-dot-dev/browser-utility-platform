@@ -9,15 +9,25 @@ export interface BreadcrumbItem {
 export function buildWebSiteJsonLd(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: siteConfig.brandName,
-    description: siteConfig.description,
-    url: `${siteConfig.siteUrl}/`,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${siteConfig.siteUrl}/?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${siteConfig.siteUrl}/#organization`,
+        name: siteConfig.brandName,
+        url: `${siteConfig.siteUrl}/`,
+        logo: buildCanonicalUrl('/favicon.svg'),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteConfig.siteUrl}/#website`,
+        name: siteConfig.brandName,
+        description: siteConfig.description,
+        url: `${siteConfig.siteUrl}/`,
+        publisher: {
+          '@id': `${siteConfig.siteUrl}/#organization`,
+        },
+      },
+    ],
   };
 }
 
@@ -66,6 +76,8 @@ export function buildWebAppJsonLd(tool: ToolDescriptor): Record<string, unknown>
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Any (Modern Web Browser)',
     browserRequirements: 'Requires JavaScript and WebAssembly',
+    isAccessibleForFree: true,
+    featureList: tool.formats.join(', '),
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -91,9 +103,15 @@ export function buildArticleJsonLd(params: {
     '@type': 'Article',
     headline: params.title,
     description: params.description,
+    image: buildCanonicalUrl('/og-card.png'),
     mainEntityOfPage: buildCanonicalUrl(params.pathname),
     datePublished: params.publishedAt.toISOString(),
     dateModified: (params.updatedAt ?? params.publishedAt).toISOString(),
+    author: {
+      '@type': 'Organization',
+      name: siteConfig.brandName,
+      url: `${siteConfig.siteUrl}/`,
+    },
     publisher: {
       '@type': 'Organization',
       name: siteConfig.brandName,

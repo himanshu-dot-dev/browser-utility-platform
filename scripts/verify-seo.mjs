@@ -55,14 +55,17 @@ function run() {
     assert.ok(canonical.startsWith('https://') && canonical.endsWith('/'), `${rel}: bad canonical "${canonical}"`);
 
     assert.ok(html.includes('property="og:title"'), `${rel}: missing og:title`);
+    assert.ok(html.includes('property="og:image"'), `${rel}: missing og:image`);
     assert.ok(html.includes('name="twitter:card"'), `${rel}: missing twitter:card`);
+    assert.ok(html.includes('name="twitter:image"'), `${rel}: missing twitter:image`);
 
     // 3. Valid JSON-LD parsing
     const ldMatches = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
     for (const m of ldMatches) {
       const parsed = JSON.parse(m[1]);
       assert.ok(parsed['@context'] === 'https://schema.org', `${rel}: JSON-LD missing schema.org context`);
-      assert.ok(Boolean(parsed['@type']), `${rel}: JSON-LD missing @type`);
+      const hasGraph = Array.isArray(parsed['@graph']) && parsed['@graph'].every((node) => Boolean(node['@type']));
+      assert.ok(Boolean(parsed['@type']) || hasGraph, `${rel}: JSON-LD missing @type or valid @graph`);
       jsonLdCount += 1;
     }
 
@@ -86,8 +89,13 @@ function run() {
   assert.ok(sitemapXml.includes('/image-tools/image-compressor/'), 'sitemap missing live tool route');
   assert.ok(sitemapXml.includes('/guides/jpeg-vs-webp-vs-avif/'), 'sitemap missing guide route');
 
+  const llmsPath = path.join(distDir, 'llms.txt');
+  assert.ok(fs.existsSync(llmsPath), 'dist/llms.txt missing');
+  const llmsText = fs.readFileSync(llmsPath, 'utf8');
+  assert.ok(llmsText.includes('/image-tools/image-compressor/'), 'llms.txt missing tool routes');
+
   console.log(
-    `SEO audit PASSED: ${htmlFiles.length} pages checked, ${titles.size} unique titles, ${jsonLdCount} valid JSON-LD blocks, sitemap & robots.txt verified.`,
+    `SEO audit PASSED: ${htmlFiles.length} pages checked, ${titles.size} unique titles, ${jsonLdCount} valid JSON-LD blocks, sitemap, robots.txt & llms.txt verified.`,
   );
 }
 

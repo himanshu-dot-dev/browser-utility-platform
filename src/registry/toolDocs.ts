@@ -9,6 +9,7 @@ export interface ToolStep {
 }
 
 export interface ToolDocSpec {
+  readonly metaDescription: string;
   readonly engineLabel: string;
   readonly supportedInputs: readonly string[];
   readonly supportedOutputs: readonly string[];
@@ -22,6 +23,8 @@ export interface ToolDocSpec {
 
 export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-compressor': {
+    metaDescription:
+      'Compress JPG, PNG, WebP, and AVIF images locally in your browser with live split comparison, EXIF privacy stripping, and batch ZIP export. Zero uploads.',
     engineLabel: 'Web Worker + @jsquash WebAssembly codecs',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['JPG', 'PNG', 'WebP', 'AVIF', 'ZIP (batch)'],
@@ -69,6 +72,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-converter', 'image-resizer', 'image-web-pipeline'],
   },
   'image-resizer': {
+    metaDescription:
+      'Resize JPG, PNG, WebP, and AVIF photos in batches by exact pixels, percentage, or web presets with aspect-ratio lock directly in your browser.',
     engineLabel: 'Web Worker + OffscreenCanvas & @jsquash encoders',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['JPG', 'PNG', 'WebP', 'AVIF', 'ZIP (batch)'],
@@ -110,6 +115,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-compressor', 'image-cropper', 'image-converter'],
   },
   'image-converter': {
+    metaDescription:
+      'Convert JPG, PNG, WebP, and AVIF image batches locally using WebAssembly codecs with custom JPEG background fill and ZIP download. Zero uploads.',
     engineLabel: 'Web Worker + @jsquash codecs (WebP / MozJPEG / AVIF / PNG)',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['WebP', 'JPG', 'PNG', 'AVIF', 'ZIP (batch)'],
@@ -151,6 +158,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-compressor', 'exif-remover', 'image-web-pipeline'],
   },
   'image-metadata-viewer': {
+    metaDescription:
+      'Inspect hidden EXIF camera details, capture timestamps, IPTC/XMP headers, and embedded GPS coordinates in photos locally without uploading files.',
     engineLabel: 'Web Worker + exifr header parser (read-only)',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'TIFF', 'HEIC'],
     supportedOutputs: ['On-screen grouped table', 'JSON metadata report'],
@@ -192,6 +201,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['exif-remover', 'pdf-metadata-remover', 'image-compressor'],
   },
   'exif-remover': {
+    metaDescription:
+      'Remove GPS coordinates and EXIF/XMP/IPTC metadata from JPG, PNG, and WebP photos locally. Lossless JPEG marker stripping with Before/After tag audit.',
     engineLabel: 'Binary JPEG marker stripper & Canvas re-encoder + exifr audit',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP'],
     supportedOutputs: ['Cleaned JPG (lossless)', 'Cleaned PNG/WebP', 'ZIP (batch)'],
@@ -233,6 +244,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-metadata-viewer', 'image-compressor', 'image-web-pipeline'],
   },
   'image-cropper': {
+    metaDescription:
+      'Crop JPG, PNG, WebP, and AVIF images in your browser with 1:1, 16:9, 4:3, and 4:5 aspect presets, exact pixel readout, and automatic EXIF cleanup.',
     engineLabel: 'Browser Canvas 2D + Web Worker encoder',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['JPG', 'PNG', 'WebP'],
@@ -273,6 +286,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-rotator-flipper', 'image-resizer', 'image-compressor'],
   },
   'image-rotator-flipper': {
+    metaDescription:
+      'Rotate photos 90°, 180°, or 270° and mirror horizontally or vertically in batches directly inside your browser. Permanent pixel transform with ZIP download.',
     engineLabel: 'Web Worker + OffscreenCanvas pixel transform',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['JPG', 'PNG', 'WebP', 'ZIP (batch)'],
@@ -312,6 +327,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-cropper', 'image-resizer', 'image-compressor'],
   },
   'svg-to-png': {
+    metaDescription:
+      'Convert vector SVG files into crisp 1x–4x high-DPI PNG images with optional transparency locally in your browser. Supports batch rasterization and ZIP.',
     engineLabel: 'Browser SVG rasterizer + Canvas HiDPI exporter',
     supportedInputs: ['SVG'],
     supportedOutputs: ['PNG', 'ZIP (batch)'],
@@ -352,6 +369,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-converter', 'image-resizer', 'image-compressor'],
   },
   'image-to-pdf': {
+    metaDescription:
+      'Combine ordered JPG, PNG, and WebP photos into compact A4, US Letter, or fit-to-image PDF files in your browser with optional optimization and EXIF strip.',
     engineLabel: 'Web Worker image optimizer + @cantoo/pdf-lib assembler',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP'],
     supportedOutputs: ['PDF'],
@@ -391,6 +410,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-merger', 'pdf-to-image', 'image-compressor'],
   },
   'image-web-pipeline': {
+    metaDescription:
+      'Strip EXIF/GPS metadata, cap max width, convert to WebP or AVIF, compress, and download one ZIP archive in a single local browser worker pipeline.',
     engineLabel: 'Chained Web Workers (Metadata Strip → Resize → @jsquash → JSZip)',
     supportedInputs: ['JPG / JPEG', 'PNG', 'WebP', 'AVIF'],
     supportedOutputs: ['WebP', 'AVIF', 'JPG', 'PNG', 'ZIP (batch)'],
@@ -430,6 +451,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['exif-remover', 'image-compressor', 'image-converter'],
   },
   'pdf-metadata-remover': {
+    metaDescription:
+      'Inspect and wipe hidden Author, Producer, Creator, Title, and XMP XML metadata from PDF documents strictly inside your browser with zero file uploads.',
     engineLabel: 'Web Worker + @cantoo/pdf-lib Info & XMP scrubber',
     supportedInputs: ['PDF'],
     supportedOutputs: ['Cleaned PDF'],
@@ -470,6 +493,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['exif-remover', 'pdf-password-protect', 'pdf-merger'],
   },
   'pdf-merger': {
+    metaDescription:
+      'Merge multiple PDF documents in custom order directly in your browser with first-page thumbnails, page count checks, and zero server uploads.',
     engineLabel: 'PDF.js thumbnail renderer + @cantoo/pdf-lib Web Worker',
     supportedInputs: ['PDF (2 or more)'],
     supportedOutputs: ['Combined PDF'],
@@ -510,6 +535,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-page-organizer', 'pdf-splitter', 'image-to-pdf'],
   },
   'pdf-splitter': {
+    metaDescription:
+      'Extract specific page ranges (1-3, 5) or split every page into individual PDFs packed in a ZIP archive locally inside your browser without uploading.',
     engineLabel: 'PDF.js lazy thumbnails + @cantoo/pdf-lib Web Worker',
     supportedInputs: ['PDF'],
     supportedOutputs: ['Extracted PDF', 'Individual Page PDFs (ZIP)'],
@@ -549,6 +576,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-page-organizer', 'pdf-merger', 'pdf-to-image'],
   },
   'pdf-page-organizer': {
+    metaDescription:
+      'Reorder pages, rotate sideways scans 90°, and delete unwanted PDF pages in a visual thumbnail grid locally in your browser with zero quality loss.',
     engineLabel: 'PDF.js lazy thumbnails + @cantoo/pdf-lib page copier',
     supportedInputs: ['PDF'],
     supportedOutputs: ['Reordered / Rotated PDF'],
@@ -589,6 +618,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-splitter', 'pdf-merger', 'pdf-metadata-remover'],
   },
   'pdf-to-image': {
+    metaDescription:
+      'Render PDF pages to crisp PNG, JPG, or WebP images at 1x–3x resolution locally in your browser, with automatic ZIP export for multi-page documents.',
     engineLabel: 'PDF.js canvas renderer + OffscreenCanvas / @jsquash + JSZip',
     supportedInputs: ['PDF'],
     supportedOutputs: ['PNG', 'JPG', 'WebP', 'ZIP (multi-page)'],
@@ -629,6 +660,8 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-to-pdf', 'pdf-splitter', 'image-compressor'],
   },
   'pdf-password-protect': {
+    metaDescription:
+      'Encrypt PDF files with local AES-256 protection or unlock password-protected PDFs you own directly inside your browser tab memory. Zero uploads.',
     engineLabel: '@cantoo/pdf-lib AES-256 (/V 5 /R 6) + Web Crypto API',
     supportedInputs: ['PDF'],
     supportedOutputs: ['AES-256 Protected PDF', 'Unlocked PDF'],
