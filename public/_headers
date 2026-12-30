@@ -1,11 +1,15 @@
 # Prevent search engines from indexing Cloudflare temporary preview hosts
+# Cloudflare _headers allows only ONE splat (*) per pattern, so use named :placeholders for host segments.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
-https://*.pages.dev/*
+https://:sub.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
-https://*.workers.dev/*
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:worker.workers.dev/*
   X-Robots-Tag: noindex, nofollow
 
 # Immutable long-lived caching for hashed static bundles & self-hosted WASM
