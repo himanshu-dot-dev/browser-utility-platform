@@ -78,7 +78,7 @@ export function BatchQueue({
               className="control-btn bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
             >
               <Archive className="h-4 w-4" aria-hidden="true" />
-              <span>{zipBusy ? 'Packing ZIP...' : 'Download All (ZIP)'}</span>
+              <span>{zipBusy ? 'Packing ZIP…' : 'Download All (ZIP)'}</span>
             </button>
           )}
           {onClearAll && (

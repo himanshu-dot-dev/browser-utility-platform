@@ -309,6 +309,7 @@ export function ImageCanvasEditorWorkbench({ mode }: ImageCanvasEditorWorkbenchP
                   onPointerMove={onStagePointerMove}
                   onPointerUp={onStagePointerUp}
                   onPointerCancel={onStagePointerUp}
+                  onLostPointerCapture={onStagePointerUp}
                   className="relative inline-block max-h-[460px] max-w-full select-none touch-none"
                 >
                   <img

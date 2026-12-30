@@ -132,7 +132,7 @@ export function QuickStartRouter() {
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[30px] items-center gap-1 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-bold text-[var(--accent-text)] no-underline transition-colors hover:border-[var(--accent)]"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 text-xs font-bold text-[var(--accent-text)] no-underline transition-colors hover:border-[var(--accent)]"
               >
                 <span>{item.label}</span>
                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -152,7 +152,7 @@ export function QuickStartRouter() {
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="min-h-[32px] cursor-pointer rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
+            className="min-h-[40px] cursor-pointer rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-text)]"
           >
             Detect File
           </button>

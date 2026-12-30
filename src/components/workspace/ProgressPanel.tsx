@@ -37,7 +37,7 @@ export function ProgressPanel({
             className="control-btn border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-50"
           >
             <X className="h-4 w-4" aria-hidden="true" />
-            <span>{cancelling ? 'Cancelling...' : 'Cancel'}</span>
+            <span>{cancelling ? 'Cancelling…' : 'Cancel'}</span>
           </button>
         )}
       </div>

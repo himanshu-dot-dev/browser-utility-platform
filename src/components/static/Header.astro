@@ -67,7 +67,7 @@ const currentPath = Astro.url.pathname;
           id="header-tool-search"
           name="q"
           type="search"
-          placeholder="Search tools..."
+          placeholder="Search tools…"
           class="h-[38px] w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] pl-8 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
         />
       </form>
@@ -95,7 +95,7 @@ const currentPath = Astro.url.pathname;
             href={item.href}
             aria-current={isActive ? 'page' : undefined}
             class:list={[
-              'inline-flex min-h-[40px] items-center rounded-md px-2.5 text-xs font-semibold no-underline sm:text-sm',
+              'inline-flex min-h-[44px] items-center rounded-md px-2.5 text-xs font-semibold no-underline sm:text-sm',
               isActive
                 ? 'bg-[var(--accent-tint)] text-[var(--accent-text)]'
                 : 'text-[var(--text-secondary)] hover:bg-[var(--bg-muted)]',

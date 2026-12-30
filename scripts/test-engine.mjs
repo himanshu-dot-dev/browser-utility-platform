@@ -6,7 +6,7 @@ import encodeJpeg, { init as initJpegEncode } from '@jsquash/jpeg/encode.js';
 import decodeJpeg, { init as initJpegDecode } from '@jsquash/jpeg/decode.js';
 import encodeWebp, { init as initWebpEncode } from '@jsquash/webp/encode.js';
 import exifr from 'exifr';
-import { PDFDocument } from '@cantoo/pdf-lib';
+import { degrees, PDFDocument } from '@cantoo/pdf-lib';
 
 async function initNodeWasmCodecs() {
   const loadWasm = (relPath) =>
@@ -123,10 +123,23 @@ async function runTests() {
   assert.equal(unlocked.getPageCount(), 2);
   unlocked.setAuthor('');
   unlocked.setCreator('');
+  unlocked.setTitle('');
   const cleanSaved = await unlocked.save();
   const reloadedClean = await PDFDocument.load(cleanSaved);
   assert.equal(reloadedClean.getAuthor(), '');
+  assert.equal(reloadedClean.getTitle(), '');
   console.log('✓ @cantoo/pdf-lib merge, AES-256 encrypt/decrypt & metadata wipe verified');
+
+  // 5. PDF page extract, reverse reorder, and 90-degree rotation
+  const reordered = await PDFDocument.create();
+  const copied = await reordered.copyPages(reloadedClean, [1, 0]);
+  copied[0].setRotation(degrees(90));
+  copied.forEach((p) => reordered.addPage(p));
+  const reorderedBytes = await reordered.save();
+  const reloadedReordered = await PDFDocument.load(reorderedBytes);
+  assert.equal(reloadedReordered.getPageCount(), 2);
+  assert.equal(reloadedReordered.getPage(0).getRotation().angle, 90);
+  console.log('✓ @cantoo/pdf-lib page extract, reorder & 90° rotation verified');
 }
 
 runTests().catch((err) => {
