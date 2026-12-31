@@ -43,7 +43,11 @@ export const siteConfig = {
   get sitemapUrl(): string {
     return `${this.siteUrl}${this.sitemapPath}`;
   },
-  contactEmail: null as string | null,
+  contactEmail: 'himanshudotdev2003@gmail.com' as string | null,
+  creator: {
+    name: 'Himanshu Sharma',
+    url: 'https://himanshu-dot-dev-portfolio.vercel.app/',
+  },
   analytics: {
     cloudflareBeaconToken:
       ((typeof import.meta !== 'undefined' &&

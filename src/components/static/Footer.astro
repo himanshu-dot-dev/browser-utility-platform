@@ -132,7 +132,17 @@ import BrandMark from '@/components/static/BrandMark.astro';
     </div>
 
     <div class="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
-      <span>{siteConfig.brandName} — Browser Utility Platform</span>
+      <span>
+        {siteConfig.brandName} — Browser Utility Platform · Made by{' '}
+        <a
+          href={siteConfig.creator.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[var(--text-secondary)] no-underline hover:text-[var(--accent-text)] hover:underline"
+        >
+          {siteConfig.creator.name}
+        </a>
+      </span>
       <span class="mono-data">100% Browser-Side Execution</span>
     </div>
   </div>
