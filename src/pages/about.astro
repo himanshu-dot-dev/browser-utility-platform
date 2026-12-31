@@ -30,8 +30,12 @@ import { siteConfig } from '@/config/site.config';
 
   <h2 id="architecture">How Processing Works Under the Hood</h2>
   <p>
-    For visitors, developers, and security reviewers who want full technical transparency, every
-    tool executes inside isolated browser Web Workers using vetted open-source libraries:
+    For visitors, developers, and security reviewers who want full technical transparency,
+    computationally heavy file tools (image compression/conversion, metadata stripping, ZIP archiving,
+    and PDF editing) execute inside isolated browser Web Workers using WebAssembly and vetted
+    open-source libraries, while lightweight utilities (such as JSON/XML formatting, regex testing,
+    Base64/URL encoding, and Web Crypto hashing) run locally in your browser using native
+    JavaScript and browser APIs:
   </p>
   <ul>
     <li>
