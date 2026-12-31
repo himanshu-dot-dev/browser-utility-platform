@@ -26,3 +26,5 @@ Not every metadata cleaner works the same way:
 ## Why Clean Metadata Locally Instead of Uploading?
 
 Uploading a private photo containing your home GPS coordinates to an unknown third-party server just to delete those coordinates defeats the purpose of privacy hygiene. Stripping EXIF inside a browser Web Worker removes the metadata before the file ever leaves your device.
+
+You can check what is stored inside any photo with [Image Metadata & EXIF Viewer](/privacy-tools/image-metadata-viewer/), strip tags losslessly in [Image EXIF & GPS Remover](/privacy-tools/exif-remover/), or browse all [Privacy & Metadata Tools](/privacy-tools/).

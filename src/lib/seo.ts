@@ -14,6 +14,7 @@ export function buildWebSiteJsonLd(): Record<string, unknown> {
         '@type': 'Organization',
         '@id': `${siteConfig.siteUrl}/#organization`,
         name: siteConfig.brandName,
+        description: siteConfig.description,
         url: `${siteConfig.siteUrl}/`,
         logo: buildCanonicalUrl('/favicon.svg'),
       },
@@ -66,6 +67,13 @@ export function buildBreadcrumbJsonLd(items: readonly BreadcrumbItem[]): Record<
   };
 }
 
+const APP_CATEGORY_BY_SLUG: Record<CategoryMeta['slug'], string> = {
+  'image-tools': 'MultimediaApplication',
+  'privacy-tools': 'SecurityApplication',
+  'pdf-tools': 'BusinessApplication',
+  'developer-tools': 'DeveloperApplication',
+};
+
 export function buildWebAppJsonLd(tool: ToolDescriptor): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -73,10 +81,11 @@ export function buildWebAppJsonLd(tool: ToolDescriptor): Record<string, unknown>
     name: tool.name,
     description: tool.summary,
     url: buildCanonicalUrl(`/${tool.category}/${tool.slug}/`),
-    applicationCategory: 'UtilitiesApplication',
+    applicationCategory: APP_CATEGORY_BY_SLUG[tool.category] ?? 'UtilitiesApplication',
     operatingSystem: 'Any (Modern Web Browser)',
     browserRequirements: 'Requires JavaScript and WebAssembly',
     isAccessibleForFree: true,
+    screenshot: buildCanonicalUrl('/og-card.png'),
     featureList: tool.formats.join(', '),
     offers: {
       '@type': 'Offer',

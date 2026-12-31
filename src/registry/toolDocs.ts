@@ -9,6 +9,10 @@ export interface ToolStep {
 }
 
 export interface ToolDocSpec {
+  readonly seoTitle: string;
+  readonly primaryKeyword: string;
+  readonly secondaryKeywords: readonly string[];
+  readonly searchIntent: 'transactional-tool' | 'informational-tool';
   readonly metaDescription: string;
   readonly engineLabel: string;
   readonly supportedInputs: readonly string[];
@@ -23,6 +27,10 @@ export interface ToolDocSpec {
 
 export const toolDocsById: Record<string, ToolDocSpec> = {
   'image-compressor': {
+    seoTitle: 'Compress Images Online Free — JPG, PNG, WebP | TabTinker',
+    primaryKeyword: 'compress image online',
+    secondaryKeywords: ['image compressor', 'reduce image file size', 'compress jpg png webp'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Compress JPG, PNG, WebP, and AVIF images locally in your browser with live split comparison, EXIF privacy stripping, and batch ZIP export. Zero uploads.',
     engineLabel: 'In-browser WebAssembly image engine',
@@ -72,6 +80,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-converter', 'image-resizer', 'image-web-pipeline'],
   },
   'image-resizer': {
+    seoTitle: 'Resize Images Online Free — Pixels & Presets | TabTinker',
+    primaryKeyword: 'resize image online',
+    secondaryKeywords: ['bulk image resizer', 'resize photo by pixels', 'aspect ratio resizer'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Resize JPG, PNG, WebP, and AVIF photos in batches by exact pixels, percentage, or web presets with aspect-ratio lock directly in your browser.',
     engineLabel: 'In-browser canvas scaling & WebAssembly encoders',
@@ -115,6 +127,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-compressor', 'image-cropper', 'image-converter'],
   },
   'image-converter': {
+    seoTitle: 'Image Converter Online — JPG, PNG, WebP, AVIF | TabTinker',
+    primaryKeyword: 'convert image online',
+    secondaryKeywords: ['webp to jpg', 'png to webp converter', 'avif image converter'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Convert JPG, PNG, WebP, and AVIF image batches locally using WebAssembly codecs with custom JPEG background fill and ZIP download. Zero uploads.',
     engineLabel: 'In-browser WebAssembly format converters',
@@ -158,6 +174,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-compressor', 'exif-remover', 'image-web-pipeline'],
   },
   'image-metadata-viewer': {
+    seoTitle: 'EXIF & Photo Metadata Viewer Online | TabTinker',
+    primaryKeyword: 'exif viewer online',
+    secondaryKeywords: ['image metadata viewer', 'check gps in photo', 'view camera exif'],
+    searchIntent: 'informational-tool',
     metaDescription:
       'Inspect hidden EXIF camera details, capture timestamps, IPTC/XMP headers, and embedded GPS coordinates in photos locally without uploading files.',
     engineLabel: 'Read-only browser header inspector',
@@ -201,6 +221,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['exif-remover', 'pdf-metadata-remover', 'image-compressor'],
   },
   'exif-remover': {
+    seoTitle: 'Remove EXIF & GPS Data From Photos Online | TabTinker',
+    primaryKeyword: 'remove exif data online',
+    secondaryKeywords: ['strip gps from photo', 'exif remover', 'delete photo metadata'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Remove GPS coordinates and EXIF/XMP/IPTC metadata from JPG, PNG, and WebP photos locally. Lossless JPEG marker stripping with Before/After tag audit.',
     engineLabel: 'Lossless JPEG cleaner & browser re-encoder',
@@ -244,6 +268,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-metadata-viewer', 'image-compressor', 'image-web-pipeline'],
   },
   'image-cropper': {
+    seoTitle: 'Crop Images Online Free — Aspect Presets | TabTinker',
+    primaryKeyword: 'crop image online',
+    secondaryKeywords: ['photo cropper', '16:9 image crop', 'square 1:1 image cropper'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Crop JPG, PNG, WebP, and AVIF images in your browser with 1:1, 16:9, 4:3, and 4:5 aspect presets, exact pixel readout, and automatic EXIF cleanup.',
     engineLabel: 'In-browser interactive crop editor',
@@ -270,6 +298,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Framing With Aspect Presets',
     guidanceParagraphs: [
       'Pick 1:1 for square avatars, 16:9 for video thumbnails, 4:5 for portrait feeds, or Free to drag any custom rectangle. The live pixel readout above the stage shows exact output dimensions before export.',
+      'Because some cameras save an uncropped preview thumbnail inside EXIF headers, cropped exports strip EXIF metadata automatically so trimmed regions never remain hidden inside the file.',
     ],
     faqs: [
       {
@@ -286,6 +315,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-rotator-flipper', 'image-resizer', 'image-compressor'],
   },
   'image-rotator-flipper': {
+    seoTitle: 'Rotate & Flip Images Online — Batch Tool | TabTinker',
+    primaryKeyword: 'rotate image online',
+    secondaryKeywords: ['flip photo horizontally', 'mirror image online', 'fix sideways photo'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Rotate photos 90°, 180°, or 270° and mirror horizontally or vertically in batches directly inside your browser. Permanent pixel transform with ZIP download.',
     engineLabel: 'In-browser pixel rotation & mirror engine',
@@ -311,6 +344,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Fixing Sideways Phone Photos Permanently',
     guidanceParagraphs: [
       'Many portals and viewers ignore phone orientation tags and display vertical photos sideways. Saving the actual rotation permanently into the image prevents that everywhere.',
+      'Batch mode applies the same 90°, 180°, 270°, or horizontal/vertical mirror transform across every queued image and lets you export everything in one ZIP archive.',
     ],
     faqs: [
       {
@@ -327,6 +361,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-cropper', 'image-resizer', 'image-compressor'],
   },
   'svg-to-png': {
+    seoTitle: 'SVG to PNG Converter Online — 1x to 4x DPI | TabTinker',
+    primaryKeyword: 'svg to png converter',
+    secondaryKeywords: ['convert svg to png online', 'high dpi svg export', 'batch svg to png'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Convert vector SVG files into crisp 1x–4x high-DPI PNG images with optional transparency locally in your browser. Supports batch rasterization and ZIP.',
     engineLabel: 'In-browser SVG-to-PNG high-DPI exporter',
@@ -353,6 +391,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Exporting Sharp PNGs From Vector SVGs',
     guidanceParagraphs: [
       'Choose 2x or 4x scale multipliers for crisp high-resolution logos and icons, or type an exact pixel width while keeping proportions locked.',
+      'Alpha transparency stays intact by default. If your SVG references custom web fonts, convert text to paths beforehand so every system renders identical letterforms.',
     ],
     faqs: [
       {
@@ -369,6 +408,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-converter', 'image-resizer', 'image-compressor'],
   },
   'image-to-pdf': {
+    seoTitle: 'Image to PDF Converter Online — JPG & PNG | TabTinker',
+    primaryKeyword: 'image to pdf converter',
+    secondaryKeywords: ['jpg to pdf online', 'png to pdf', 'combine photos into pdf'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Combine ordered JPG, PNG, and WebP photos into compact A4, US Letter, or fit-to-image PDF files in your browser with optional optimization and EXIF strip.',
     engineLabel: 'In-browser image optimizer & PDF builder',
@@ -394,6 +437,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Avoiding 50 MB Photo PDFs',
     guidanceParagraphs: [
       'Smartphone photos often exceed 4000px wide. Keeping "Optimize & strip EXIF before embedding" enabled caps oversized photos cleanly and creates compact, shareable A4 or US Letter PDFs.',
+      'Use Fit to Image when merging receipts or slide decks without white page margins, or choose A4/US Letter for standardized printable forms.',
     ],
     faqs: [
       {
@@ -410,6 +454,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-merger', 'pdf-to-image', 'image-compressor'],
   },
   'image-web-pipeline': {
+    seoTitle: 'Image Web Prep Pipeline — Strip EXIF & WebP | TabTinker',
+    primaryKeyword: 'batch image optimizer pipeline',
+    secondaryKeywords: ['strip exif and convert to webp', 'bulk web image prep', 'resize convert compress zip'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Strip EXIF/GPS metadata, cap max width, convert to WebP or AVIF, compress, and download one ZIP archive in a single local browser worker pipeline.',
     engineLabel: 'Multi-step in-browser workflow engine',
@@ -435,6 +483,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'One-Pass Privacy & Web Publishing Workflow',
     guidanceParagraphs: [
       'Instead of opening four separate tools to clean GPS location tags, resize wide camera photos, convert to WebP, and shrink file sizes, this pipeline handles every step at once and packs the results into one ZIP.',
+      'Choose WebP when speed across mobile and desktop batches matters most, or switch to AVIF for hero photography where smallest byte size outweighs slower encoding.',
     ],
     faqs: [
       {
@@ -451,6 +500,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['exif-remover', 'image-compressor', 'image-converter'],
   },
   'pdf-metadata-remover': {
+    seoTitle: 'Remove PDF Metadata Online — Clear Author | TabTinker',
+    primaryKeyword: 'remove pdf metadata online',
+    secondaryKeywords: ['pdf metadata viewer', 'clear pdf author properties', 'strip pdf xmp'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Inspect and wipe hidden Author, Producer, Creator, Title, and XMP XML metadata from PDF documents strictly inside your browser with zero file uploads.',
     engineLabel: 'In-browser PDF property inspector & cleaner',
@@ -477,6 +530,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'What Hidden Data Lives Inside PDFs',
     guidanceParagraphs: [
       'Office apps and PDF writers often save Author names, software details, titles, and timestamps inside document properties. Clearing them locally protects your privacy before sharing PDFs publicly.',
+      'This tool clears both standard Info dictionary fields and XMP XML metadata streams while keeping all visible text, vector graphics, and page formatting intact.',
     ],
     faqs: [
       {
@@ -493,6 +547,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['exif-remover', 'pdf-password-protect', 'pdf-merger'],
   },
   'pdf-merger': {
+    seoTitle: 'Merge PDF Files Online Free — Browser Tool | TabTinker',
+    primaryKeyword: 'merge pdf online',
+    secondaryKeywords: ['combine pdf files', 'join pdfs in browser', 'pdf merger no upload'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Merge multiple PDF documents in custom order directly in your browser with first-page thumbnails, page count checks, and zero server uploads.',
     engineLabel: 'In-browser PDF thumbnail preview & merger',
@@ -519,6 +577,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Combining Confidential PDFs Locally',
     guidanceParagraphs: [
       'Drop multiple contracts, invoices, or application packets, confirm page counts and first-page thumbnails, arrange their sequence, and combine them into one PDF directly in browser memory.',
+      'Pages are copied structurally rather than flattened to images, so sharp fonts, selectable text, and clickable links inside each document stay crisp.',
     ],
     faqs: [
       {
@@ -535,6 +594,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-page-organizer', 'pdf-splitter', 'image-to-pdf'],
   },
   'pdf-splitter': {
+    seoTitle: 'Split PDF Online — Extract Pages to PDF/ZIP | TabTinker',
+    primaryKeyword: 'split pdf online',
+    secondaryKeywords: ['extract pdf pages', 'pdf page splitter', 'split pdf into single pages'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Extract specific page ranges (1-3, 5) or split every page into individual PDFs packed in a ZIP archive locally inside your browser without uploading.',
     engineLabel: 'In-browser PDF page viewer & splitter',
@@ -560,6 +623,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Range Extraction vs. Full Page Split',
     guidanceParagraphs: [
       'Use "Extract Selected" with range syntax like 1-3, 5, 8-10 (or click page thumbnails) to pull specific sections into one clean PDF, or choose "Split All (ZIP)" to turn every page into its own PDF file.',
+      'Page previews render on demand as you scroll, keeping memory usage predictable on multi-page documents.',
     ],
     faqs: [
       {
@@ -576,6 +640,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-page-organizer', 'pdf-merger', 'pdf-to-image'],
   },
   'pdf-page-organizer': {
+    seoTitle: 'Organize PDF Pages Online — Reorder & Rotate | TabTinker',
+    primaryKeyword: 'organize pdf pages online',
+    secondaryKeywords: ['reorder pdf pages', 'rotate pdf pages', 'delete pages from pdf'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Reorder pages, rotate sideways scans 90°, and delete unwanted PDF pages in a visual thumbnail grid locally in your browser with zero quality loss.',
     engineLabel: 'In-browser PDF page viewer & organizer',
@@ -602,6 +670,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Visual Page Management Without Cloud Uploads',
     guidanceParagraphs: [
       'Inspect every page thumbnail in one grid to move pages left or right, rotate sideways scans 90 degrees, and delete blank or unwanted cover sheets in a single export.',
+      'Rotations update the PDF page rotation flag cleanly without re-compressing scans or degrading sharp text.',
     ],
     faqs: [
       {
@@ -618,6 +687,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-splitter', 'pdf-merger', 'pdf-metadata-remover'],
   },
   'pdf-to-image': {
+    seoTitle: 'PDF to Image Converter — Export PNG & JPG | TabTinker',
+    primaryKeyword: 'pdf to image converter',
+    secondaryKeywords: ['pdf to png online', 'pdf to jpg converter', 'convert pdf pages to webp'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Render PDF pages to crisp PNG, JPG, or WebP images at 1x–3x resolution locally in your browser, with automatic ZIP export for multi-page documents.',
     engineLabel: 'In-browser PDF renderer & image exporter',
@@ -644,6 +717,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Choosing Scale and Image Format',
     guidanceParagraphs: [
       'Use PNG at 2x scale for crisp slides, receipts, or architectural diagrams, or WebP/JPEG when converting photo-heavy brochures where smaller file sizes matter.',
+      'Multi-page PDFs automatically export numbered images inside one ZIP archive for quick downloading.',
     ],
     faqs: [
       {
@@ -660,6 +734,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-to-pdf', 'pdf-splitter', 'image-compressor'],
   },
   'pdf-password-protect': {
+    seoTitle: 'Password Protect or Unlock PDF Online | TabTinker',
+    primaryKeyword: 'password protect pdf online',
+    secondaryKeywords: ['encrypt pdf with aes-256', 'unlock pdf with password', 'lock pdf browser'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Encrypt PDF files with local AES-256 protection or unlock password-protected PDFs you own directly inside your browser tab memory. Zero uploads.',
     engineLabel: 'In-browser AES-256 encryption engine',
@@ -685,6 +763,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Strong Browser PDF Encryption',
     guidanceParagraphs: [
       'Protect mode locks your PDF locally using industry-standard AES-256 encryption. Unlock mode decrypts a protected PDF right in your browser when you enter the valid password and saves an unprotected copy.',
+      'Because passwords stay inside your browser tab memory, sensitive credentials are never logged or transmitted across the network.',
     ],
     faqs: [
       {
@@ -701,6 +780,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-metadata-remover', 'pdf-merger', 'pdf-page-organizer'],
   },
   'image-watermark': {
+    seoTitle: 'Add Watermark to Photos Online — Batch Tool | TabTinker',
+    primaryKeyword: 'add watermark to image online',
+    secondaryKeywords: ['batch photo watermark', 'tiled watermark generator', 'text watermark png'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Add custom text watermarks to JPG, PNG, and WebP photos in single or batch mode right inside your browser, with corner or tiled layouts and ZIP export.',
     engineLabel: 'In-browser canvas overlay & WebAssembly encoders',
@@ -727,6 +810,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Practical Watermark Placement Tips',
     guidanceParagraphs: [
       'Use 25%–45% opacity with a bottom-right corner mark for subtle attribution, or switch to Tiled mode when protecting client proofs before final delivery.',
+      'Test contrast on both light and dark photos in the live preview before exporting your batch ZIP.',
     ],
     faqs: [
       {
@@ -743,6 +827,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-compressor', 'image-cropper', 'pdf-watermark'],
   },
   'favicon-generator': {
+    seoTitle: 'Favicon Generator Online — ICO & PNG Icons | TabTinker',
+    primaryKeyword: 'favicon generator online',
+    secondaryKeywords: ['create favicon.ico', 'png to ico generator', 'apple touch icon generator'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Generate a multi-size favicon.ico and 16px–512px PNG app icons from any logo or image directly inside your browser, ready to download in one ZIP kit.',
     engineLabel: 'In-browser icon scaler & ICO binary builder',
@@ -768,6 +856,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Building Crisp Tiny Icons',
     guidanceParagraphs: [
       'Keep your favicon mark bold and simple—thin hairlines disappear at 16×16 pixels. Check the small 16px preview before downloading to confirm edges stay clear.',
+      'The generated ZIP kit includes multi-frame favicon.ico (16/32/48px), 180×180 Apple Touch icon, 192×192 / 512×512 PNGs, and copy-ready HTML link tags.',
     ],
     faqs: [
       {
@@ -784,6 +873,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['svg-to-png', 'image-resizer', 'image-color-extractor'],
   },
   'image-color-extractor': {
+    seoTitle: 'Image Color Palette Extractor — HEX & RGB | TabTinker',
+    primaryKeyword: 'extract colors from image',
+    secondaryKeywords: ['image color palette generator', 'get hex code from photo', 'css palette extractor'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Extract dominant HEX and RGB color palettes from any JPG, PNG, WebP, or SVG image right inside your browser with one-click copy and CSS variables export.',
     engineLabel: 'In-browser pixel color sampler',
@@ -809,6 +902,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Using Extracted Palettes in Design',
     guidanceParagraphs: [
       'Upload product photos, brand moodboards, or illustrations to pull clean starting colors and verify contrast before applying them in stylesheets or design decks.',
+      'Click any swatch to copy its HEX value, or export the full set of dominant colors as CSS custom properties in one click.',
     ],
     faqs: [
       {
@@ -825,6 +919,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['favicon-generator', 'image-cropper', 'image-compressor'],
   },
   'image-base64': {
+    seoTitle: 'Image to Base64 Encoder & Decoder Online | TabTinker',
+    primaryKeyword: 'image to base64 converter',
+    secondaryKeywords: ['base64 to image decoder', 'image data uri generator', 'css background base64'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Encode PNG, JPG, WebP, or SVG images into Base64 Data URIs and CSS strings—or decode Base64 text back to downloadable image files locally in your browser.',
     engineLabel: 'Native browser FileReader & Base64 decoder',
@@ -850,6 +948,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'When Base64 Images Help (and When They Don’t)',
     guidanceParagraphs: [
       'Embedding tiny icons or email assets as Base64 removes extra network requests, whereas normal website photos should stay external WebP or AVIF files so browsers can cache them efficiently.',
+      'Decode mode accepts both full Data URIs (data:image/png;base64,...) and raw Base64 strings so you can inspect and save embedded assets safely.',
     ],
     faqs: [
       {
@@ -866,6 +965,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['svg-to-png', 'image-converter', 'favicon-generator'],
   },
   'file-hash-generator': {
+    seoTitle: 'File Hash Generator — SHA-256 Checksum Tool | TabTinker',
+    primaryKeyword: 'sha256 file hash generator',
+    secondaryKeywords: ['verify file checksum online', 'sha256 checksum checker', 'local file hash'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Compute SHA-256, SHA-384, and SHA-1 file checksums locally in your browser and compare against an expected hash to verify downloads with zero file uploads.',
     engineLabel: 'Built-in browser Web Crypto API (SHA-256 / SHA-384 / SHA-1)',
@@ -891,6 +994,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Verifying Software & Document Integrity',
     guidanceParagraphs: [
       'SHA-256 produces a unique digital fingerprint for any file—even changing a single character creates a completely different hash. Comparing hashes lets you confirm a download wasn’t corrupted or altered.',
+      'Paste the expected checksum published alongside an installer or backup archive to see an instant Match or Mismatch badge.',
     ],
     faqs: [
       {
@@ -907,6 +1011,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['zip-creator-extractor', 'pdf-metadata-remover', 'exif-remover'],
   },
   'zip-creator-extractor': {
+    seoTitle: 'ZIP Creator & Extractor Online — No Upload | TabTinker',
+    primaryKeyword: 'zip creator and extractor online',
+    secondaryKeywords: ['unzip files in browser', 'create zip online free', 'inspect zip without downloading all'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Create compressed ZIP archives from multiple files or open and extract individual files from any .zip inside your browser with zero uploads or size quotas.',
     engineLabel: 'In-browser ZIP packer & extractor',
@@ -932,6 +1040,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Bundling & Inspecting Archives Without Cloud Uploads',
     guidanceParagraphs: [
       'Need to peek inside an unfamiliar .zip attachment safely before downloading every file, or bundle receipts and photos into one compact archive? Everything runs straight inside browser memory.',
+      'Inspect mode displays file paths and uncompressed sizes so you can extract a single needed file instead of unpacking an entire archive.',
     ],
     faqs: [
       {
@@ -948,6 +1057,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['file-hash-generator', 'image-web-pipeline', 'pdf-splitter'],
   },
   'pdf-watermark': {
+    seoTitle: 'Add Watermark to PDF Online — Custom Text | TabTinker',
+    primaryKeyword: 'add watermark to pdf online',
+    secondaryKeywords: ['pdf watermark tool', 'stamp confidential on pdf', 'browser pdf watermark'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Add diagonal or horizontal text watermarks (CONFIDENTIAL, DRAFT, or custom text) across every page of a PDF locally in your browser with zero uploads.',
     engineLabel: 'In-browser PDF stamping engine',
@@ -974,6 +1087,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Adding Readable Yet Unobtrusive Watermarks',
     guidanceParagraphs: [
       'For shared proposals or drafts, setting opacity between 15% and 25% at a 45° diagonal keeps underlying contract clauses completely legible while marking document status clearly.',
+      'Watermarks are drawn as crisp vector text directly onto each PDF page without rasterizing or blurring existing document text.',
     ],
     faqs: [
       {
@@ -990,6 +1104,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-page-numbers', 'pdf-password-protect', 'pdf-metadata-remover'],
   },
   'pdf-page-numbers': {
+    seoTitle: 'Add Page Numbers to PDF Online Free | TabTinker',
+    primaryKeyword: 'add page numbers to pdf',
+    secondaryKeywords: ['pdf page numbering online', 'number pdf pages', 'skip cover page numbering'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Add custom page numbers (1, 1 / N, Page 1 of N) in top or bottom corners of any PDF locally in your browser, with optional cover-page skip and start offset.',
     engineLabel: 'In-browser PDF pagination engine',
@@ -1015,6 +1133,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Clean Pagination for Reports & Submissions',
     guidanceParagraphs: [
       'Turn on "Skip page 1" when numbering reports with a title cover so page numbering starts cleanly as "1" on the second page.',
+      'Pick top or bottom corner alignment and format styles such as "1", "1 / 10", or "Page 1 of 10" stamped as crisp vector text.',
     ],
     faqs: [
       {
@@ -1031,6 +1150,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-merger', 'pdf-watermark', 'pdf-page-organizer'],
   },
   'pdf-text-extractor': {
+    seoTitle: 'Extract Text From PDF Online — Copy or TXT | TabTinker',
+    primaryKeyword: 'extract text from pdf online',
+    secondaryKeywords: ['pdf to txt converter', 'copy text from pdf', 'pdf text reader browser'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Extract selectable text page by page from PDF documents directly inside your browser, with word counts, one-click clipboard copy, and .txt export.',
     engineLabel: 'In-browser PDF text reader',
@@ -1057,6 +1180,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Checking Text-Based vs. Scanned PDFs',
     guidanceParagraphs: [
       'If you can highlight words inside your PDF reader, this tool extracts them instantaneously. If a PDF is a flat camera scan with zero selectable text, extracted output will appear empty.',
+      'Extracted content is organized page by page with live word counts so you can copy sections or download a single .txt file.',
     ],
     faqs: [
       {
@@ -1073,6 +1197,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-splitter', 'pdf-metadata-remover', 'pdf-to-image'],
   },
   'pdf-grayscale': {
+    seoTitle: 'Convert PDF to Grayscale Online Free | TabTinker',
+    primaryKeyword: 'convert pdf to grayscale',
+    secondaryKeywords: ['pdf to black and white', 'grayscale pdf printer tool', 'remove color from pdf'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Convert color PDFs into clean black-and-white / grayscale PDFs inside your browser for ink-saving printing and smaller visual proofs. Zero file uploads.',
     engineLabel: 'In-browser PDF grayscale renderer',
@@ -1099,6 +1227,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Preparing Color PDFs for Black-and-White Printing',
     guidanceParagraphs: [
       'Converting colorful slides or charts to true grayscale beforehand lets you preview contrast cleanly and avoid washed-out prints when printing on monochrome office printers.',
+      'Choose 2x scale for crisp charts and small text on standard reports, or 1x scale when processing longer 30+ page decks on mobile devices.',
     ],
     faqs: [
       {
@@ -1115,6 +1244,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['pdf-to-image', 'pdf-page-organizer', 'pdf-merger'],
   },
   'json-formatter': {
+    seoTitle: 'JSON Formatter & Validator Online Free | TabTinker',
+    primaryKeyword: 'json formatter online',
+    secondaryKeywords: ['json validator', 'json beautifier minifier', 'escape unescape json'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Format, minify, validate syntax, and escape or unescape JSON strings directly in your browser with instant copy, download, and zero server uploads.',
     engineLabel: 'Built-in browser JSON parser',
@@ -1140,6 +1273,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Keeping Sensitive JSON Payloads Local',
     guidanceParagraphs: [
       'API responses and app configs often contain user records or internal URLs. Formatting and validating JSON directly inside your browser keeps payloads off external paste sites.',
+      'Switch between 2-space beautify, 4-space beautify, compact minify, and JSON string escape/unescape without re-pasting your input.',
     ],
     faqs: [
       {
@@ -1156,6 +1290,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['json-csv-converter', 'xml-formatter', 'jwt-decoder'],
   },
   'json-csv-converter': {
+    seoTitle: 'JSON to CSV & CSV to JSON Converter Online | TabTinker',
+    primaryKeyword: 'json to csv converter',
+    secondaryKeywords: ['csv to json online', 'convert json array to csv', 'tsv to json parser'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Convert JSON arrays to CSV spreadsheets or parse CSV text back into clean JSON objects directly inside your browser with comma, semicolon, or tab support.',
     engineLabel: 'In-browser RFC-4180 CSV & JSON converter',
@@ -1181,6 +1319,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Converting Tables Cleanly Without Server Uploads',
     guidanceParagraphs: [
       'Handles quoted cells containing commas or line breaks cleanly according to RFC-4180 rules without sending company exports to remote conversion websites.',
+      'Pick Comma (,), Semicolon (;), or Tab separation to match Excel, Google Sheets, or European regional CSV exports.',
     ],
     faqs: [
       {
@@ -1197,6 +1336,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['json-formatter', 'xml-formatter', 'file-hash-generator'],
   },
   'xml-formatter': {
+    seoTitle: 'XML Formatter & Validator Online Free | TabTinker',
+    primaryKeyword: 'xml formatter online',
+    secondaryKeywords: ['xml beautifier', 'xml syntax validator', 'minify xml online'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Format, indent, minify, and validate XML syntax right inside your browser using the built-in XML parser, with instant error checks and zero uploads.',
     engineLabel: 'Built-in browser XML DOMParser',
@@ -1222,6 +1365,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Checking Feeds, Sitemaps & Config XMLs',
     guidanceParagraphs: [
       'Quickly spot mismatched closing tags or missing quotes inside sitemaps, Maven/Android configs, and SVG markup without uploading internal files.',
+      'Choose 2-space or 4-space indentation for readable diffs, or Minify to strip inter-tag whitespace before deployment.',
     ],
     faqs: [
       {
@@ -1233,6 +1377,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['json-formatter', 'html-entity-converter', 'svg-to-png'],
   },
   'text-base64': {
+    seoTitle: 'Base64 Text Encoder & Decoder Online | TabTinker',
+    primaryKeyword: 'base64 encode decode online',
+    secondaryKeywords: ['base64 decoder', 'utf8 base64 encoder', 'url safe base64 tool'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Encode plain text or UTF-8 strings into standard or URL-safe Base64 and decode Base64 strings back into readable text locally inside your browser.',
     engineLabel: 'Native browser UTF-8 TextEncoder & Base64 API',
@@ -1258,6 +1406,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'UTF-8 Safe Encoding vs. Basic btoa()',
     guidanceParagraphs: [
       'Standard JavaScript btoa() fails on emojis and accented characters. Encoding via UTF-8 bytes first prevents character corruption across international languages.',
+      'Enable URL-safe mode when preparing tokens or query parameters that replace + and / with - and _.',
     ],
     faqs: [
       {
@@ -1269,6 +1418,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['image-base64', 'jwt-decoder', 'url-encoder-parser'],
   },
   'url-encoder-parser': {
+    seoTitle: 'URL Encoder, Decoder & Query Parser Online | TabTinker',
+    primaryKeyword: 'url encoder decoder online',
+    secondaryKeywords: ['url query string parser', 'decode url parameters', 'edit query string live'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Encode and decode URL components, break URLs into protocol/host/path parts, and edit query string parameters interactively in your browser.',
     engineLabel: 'Built-in browser URL & URLSearchParams API',
@@ -1294,6 +1447,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Clean Query Parameter Debugging',
     guidanceParagraphs: [
       'Long tracking or redirect URLs become readable in seconds when split into individual key-value parameter rows you can toggle or edit directly.',
+      'Use the lower quick encode/decode panel for raw query fragments or percent-encoded strings without a full https:// scheme.',
     ],
     faqs: [
       {
@@ -1305,8 +1459,12 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['text-base64', 'html-entity-converter', 'jwt-decoder'],
   },
   'html-entity-converter': {
+    seoTitle: 'HTML Entity Encoder & Decoder Online | TabTinker',
+    primaryKeyword: 'html entity encoder decoder',
+    secondaryKeywords: ['escape html characters', 'unescape html entities', 'html special chars converter'],
+    searchIntent: 'transactional-tool',
     metaDescription:
-      'Escape HTML tags into safe entities (&lt;, &gt;, &amp;, &quot;) or decode escaped HTML entities back to readable characters locally in your browser.',
+      'Escape special characters (<, >, &, quotes) into HTML entities or decode escaped HTML entities back to plain text locally inside your browser.',
     engineLabel: 'In-browser HTML entity mapper',
     supportedInputs: ['HTML markup', 'Escaped HTML entities (&lt;, &#39;, &amp;)'],
     supportedOutputs: ['Escaped text', 'Decoded readable text'],
@@ -1330,6 +1488,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Displaying Code Snippets Safely in HTML',
     guidanceParagraphs: [
       'Escaping <, >, &, and quotes prevents browsers from treating tutorial code examples or user text as active HTML tags.',
+      'Turn on "Encode non-ASCII" when exporting legacy templates or email snippets that require numeric character references (&#123;).',
     ],
     faqs: [
       {
@@ -1341,6 +1500,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['url-encoder-parser', 'xml-formatter', 'text-base64'],
   },
   'jwt-decoder': {
+    seoTitle: 'JWT Decoder Online — Inspect Claims Locally | TabTinker',
+    primaryKeyword: 'jwt decoder online',
+    secondaryKeywords: ['decode json web token', 'inspect jwt payload exp', 'client side jwt debugger'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Inspect JWT headers, payload claims, and expiration timestamps directly inside your browser without pasting auth tokens onto third-party servers.',
     engineLabel: 'In-browser Base64URL JWT claim inspector',
@@ -1366,6 +1529,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Why You Should Never Paste Real JWTs Into Online Cloud Tools',
     guidanceParagraphs: [
       'Live session JWTs often grant access to real APIs or accounts. Decoding tokens locally in your browser eliminates the risk of third-party access logs capturing active credentials.',
+      'Header and payload Base64URL segments are decoded strictly in memory alongside human-readable ISO timestamps for iat and exp claims.',
     ],
     faqs: [
       {
@@ -1382,6 +1546,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['text-base64', 'json-formatter', 'uuid-password-generator'],
   },
   'uuid-password-generator': {
+    seoTitle: 'UUID v4 & Password Generator Online | TabTinker',
+    primaryKeyword: 'uuid v4 and password generator',
+    secondaryKeywords: ['bulk uuid generator', 'random password generator online', 'web crypto password tool'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Generate bulk v4 UUIDs and strong customizable random passwords locally inside your browser using the built-in Web Crypto API with zero network requests.',
     engineLabel: 'Built-in browser Web Crypto API (randomUUID & getRandomValues)',
@@ -1407,6 +1575,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Cryptographic Randomness Inside the Browser',
     guidanceParagraphs: [
       'Uses crypto.randomUUID() and rejection-sampled crypto.getRandomValues() rather than weak Math.random(), ensuring unbiased random passwords and compliant v4 UUIDs.',
+      'Generate up to 50 UUIDs at once with uppercase or hyphen-free formatting, and customize password length from 8 to 64 characters.',
     ],
     faqs: [
       {
@@ -1418,6 +1587,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['file-hash-generator', 'jwt-decoder', 'text-base64'],
   },
   'regex-tester': {
+    seoTitle: 'Regex Tester Online — Live Match & Groups | TabTinker',
+    primaryKeyword: 'regex tester online',
+    secondaryKeywords: ['javascript regex debugger', 'test regular expression groups', 'live regex matcher'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Test JavaScript regular expressions with live match highlights, capture groups, and flags (g, i, m, s, u) directly inside your browser.',
     engineLabel: 'Built-in browser RegExp engine',
@@ -1444,6 +1617,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Debugging Patterns Without Guesswork',
     guidanceParagraphs: [
       'Live inline highlights paired with numbered capture groups make it easy to verify whether parentheses capture exact substrings before deploying patterns to production code.',
+      'Toggle JavaScript RegExp flags (g, i, m, s, u) individually to inspect global matches, multiline anchors, and Unicode character handling.',
     ],
     faqs: [
       {
@@ -1455,6 +1629,10 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     relatedToolIds: ['json-formatter', 'url-encoder-parser', 'number-ascii-converter'],
   },
   'number-ascii-converter': {
+    seoTitle: 'Number Base & ASCII Converter Online | TabTinker',
+    primaryKeyword: 'binary hex decimal converter',
+    secondaryKeywords: ['ascii to text converter', 'unicode escape converter', 'octal hex binary sync'],
+    searchIntent: 'transactional-tool',
     metaDescription:
       'Convert numbers live between Binary, Octal, Decimal, and Hexadecimal—and convert text to ASCII decimal codes or Unicode \\uXXXX escapes in your browser.',
     engineLabel: 'Pure browser integer radix & UTF code-point converter',
@@ -1480,6 +1658,7 @@ export const toolDocsById: Record<string, ToolDocSpec> = {
     guidanceTitle: 'Instant Radix & Character Inspection',
     guidanceParagraphs: [
       'Useful when inspecting permission bitmasks, color channel hex values, Unicode emoji code points, or ASCII byte sequences.',
+      'Edit any of the Decimal, Hexadecimal, Binary, or Octal fields to sync all four bases live, or switch between Text, ASCII decimal codes, and Unicode \\uXXXX escapes.',
     ],
     faqs: [
       {

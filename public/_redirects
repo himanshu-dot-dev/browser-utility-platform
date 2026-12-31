@@ -1,0 +1,5 @@
+# Cloudflare Workers Static Assets path-level redirects
+# Note: Hostname-level canonical redirect (www.tabtinker.com -> https://tabtinker.com) must be configured via Cloudflare Redirect Rules in the dashboard.
+/tools/ / 301
+/tools / 301
+/guides/verify-zero-uploads/ /guides/verify-zero-upload-browser-tools/ 301

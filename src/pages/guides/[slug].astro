@@ -64,6 +64,16 @@ const guideTitle =
         <time datetime={entry.data.publishedAt.toISOString()}>
           Published {entry.data.publishedAt.toISOString().slice(0, 10)}
         </time>
+        {
+          entry.data.updatedAt && (
+            <>
+              <span>•</span>
+              <time datetime={entry.data.updatedAt.toISOString()}>
+                Updated {entry.data.updatedAt.toISOString().slice(0, 10)}
+              </time>
+            </>
+          )
+        }
       </div>
     </header>
 

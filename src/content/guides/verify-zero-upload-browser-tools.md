@@ -1,10 +1,11 @@
 ---
-title: "How Browser-Only File Tools Work (And How to Verify Zero Uploads Yourself)"
+title: "How Browser-Only File Tools Work Without Uploads"
 description: "Learn how Web Workers, WebAssembly, and local Object URLs process files inside your browser—and how to verify in DevTools that no files are uploaded."
 publishedAt: 2026-12-30
+updatedAt: 2026-12-31
 category: "architecture"
 readingMinutes: 4
-relatedToolIds: ["image-compressor", "pdf-merger", "exif-remover"]
+relatedToolIds: ["image-compressor", "pdf-merger", "exif-remover", "jwt-decoder"]
 ---
 
 Many online file tools say "your files are safe," then upload your documents to remote cloud servers and delete them 1 to 24 hours later. Browser-only utilities take a fundamentally different approach: **there is no processing server to upload to**.
@@ -26,3 +27,5 @@ You do not have to take any website's word for it. You can verify local executio
 5. Watch the Network log: you may see a one-time download of the tool's local WebAssembly engine (e.g., `.wasm` or `.js`), **but you will see zero `POST` uploads containing your file name or megabytes of uploaded payload**.
 
 Once the page and its local engine have loaded, all image and PDF operations continue working even if you temporarily turn off Wi-Fi.
+
+You can test this directly with [Image Compressor](/image-tools/image-compressor/), [EXIF & GPS Remover](/privacy-tools/exif-remover/), [PDF Merger](/pdf-tools/pdf-merger/), or [JWT Decoder](/developer-tools/jwt-decoder/), or review the full architecture summary on our [About page](/about/#architecture).

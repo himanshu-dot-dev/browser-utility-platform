@@ -16,6 +16,7 @@ interface FaqItem {
 
 interface Props {
   tool: ToolDescriptor;
+  seoTitle?: string;
   metaDescription: string;
   engineLabel: string;
   supportedInputs: readonly string[];
@@ -28,6 +29,7 @@ interface Props {
 
 const {
   tool,
+  seoTitle: customSeoTitle,
   metaDescription,
   engineLabel,
   supportedInputs,
@@ -55,11 +57,12 @@ const structuredData = [buildBreadcrumbJsonLd(breadcrumbs), buildWebAppJsonLd(to
 const fullBrandTitle = `${tool.name} — Browser Tool | ${siteConfig.brandName}`;
 const shortBrandTitle = `${tool.name} | ${siteConfig.brandName}`;
 const seoTitle =
-  fullBrandTitle.length <= 60
+  customSeoTitle ||
+  (fullBrandTitle.length <= 60
     ? fullBrandTitle
     : shortBrandTitle.length <= 60
       ? shortBrandTitle
-      : `${tool.name} — Browser Tool`;
+      : `${tool.name} — Browser Tool`);
 ---
 
 <BaseLayout
@@ -88,9 +91,21 @@ const seoTitle =
           <p class="mt-2.5 text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {tool.summary}
           </p>
-          <div class="mt-3 inline-flex items-center gap-2 text-[12.5px] font-medium text-[var(--text-muted)]">
-            <span class="h-[7px] w-[7px] rounded-full bg-[var(--success)]" aria-hidden="true"></span>
-            <span>Processed inside your browser · Zero file uploads</span>
+          <div class="mt-3 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12.5px] font-medium text-[var(--text-muted)]">
+            <span class="inline-flex items-center gap-2">
+              <span class="h-[7px] w-[7px] rounded-full bg-[var(--success)]" aria-hidden="true"></span>
+              <span>Processed inside your browser · Zero file uploads</span>
+            </span>
+            {
+              categoryMeta && (
+                <a
+                  href={`/${categoryMeta.slug}/`}
+                  class="text-[var(--accent-text)] no-underline hover:underline"
+                >
+                  All {categoryMeta.label} →
+                </a>
+              )
+            }
           </div>
         </header>
 

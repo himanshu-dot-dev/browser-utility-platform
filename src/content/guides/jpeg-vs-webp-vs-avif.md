@@ -36,3 +36,5 @@ The main trade-off is **encoding time**: software AVIF encoding in WebAssembly t
 
 - Keep **PNG** for crisp pixel-art, icons, or technical UI screenshots where any lossy edge ringing around text is unacceptable (or optimize with lossless WebP).
 - Keep **JPEG** when emailing attachments or submitting files to older portals that explicitly reject `.webp` or `.avif` uploads.
+
+To test format trade-offs on your own files locally, use [Image Converter](/image-tools/image-converter/), compare visual sharpness side by side in [Image Compressor](/image-tools/image-compressor/), or browse all [Image Tools](/image-tools/).

@@ -80,6 +80,7 @@ export function FileDropzone({
           ref={inputRef}
           id={inputId}
           type="file"
+          aria-label={`Select ${multiple ? 'files' : 'a file'} (${acceptedLabels.join(', ')})`}
           accept={accept}
           multiple={multiple}
           disabled={disabled}

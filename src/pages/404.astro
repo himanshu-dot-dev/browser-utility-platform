@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site.config';
+---
+
+<BaseLayout
+  title={`Page Not Found (404) | ${siteConfig.brandName}`}
+  description="The page you requested could not be found on TabTinker. Browse Image, Privacy, PDF, or Developer browser tools from here."
+  robotsDirective="noindex, nofollow"
+  includeCanonical={false}
+>
+  <section class="mx-auto max-w-[780px] px-4 py-16 text-center sm:px-6 sm:py-24">
+    <p class="mono-data text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+      HTTP 404
+    </p>
+    <h1 class="font-display mt-3 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+      Page not found
+    </h1>
+    <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-[var(--text-secondary)]">
+      The URL may have moved or been mistyped. Jump back to all tools or open one of our four
+      utility hubs below.
+    </p>
+
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex min-h-[44px] items-center rounded-[9px] bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-contrast)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
+      >
+        Browse All Tools
+      </a>
+      <a
+        href="/guides/"
+        class="inline-flex min-h-[44px] items-center rounded-[9px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-5 text-sm font-semibold text-[var(--text-primary)] no-underline transition-colors hover:border-[var(--accent)]"
+      >
+        Read Guides
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-3 text-left sm:grid-cols-2">
+      {
+        siteConfig.categories.map((cat) => (
+          <a
+            href={`/${cat.slug}/`}
+            class="surface-panel block p-4 no-underline transition-colors hover:border-[var(--accent)]"
+          >
+            <p class="text-sm font-semibold text-[var(--text-primary)]">{cat.label}</p>
+            <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+              {cat.description}
+            </p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -4,10 +4,12 @@ import { siteConfig } from '@/config/site.config';
 export const prerender = true;
 
 export const GET: APIRoute = () => {
+  // On preview/staging hosts, allow crawling so Googlebot can observe X-Robots-Tag and meta noindex, follow,
+  // while omitting the Sitemap directive so staging URLs are never advertised for indexing.
   const lines = siteConfig.isPreviewDeployment
     ? [
         'User-agent: *',
-        'Disallow: /',
+        'Allow: /',
       ]
     : [
         'User-agent: *',

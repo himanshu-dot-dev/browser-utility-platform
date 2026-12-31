@@ -9,17 +9,19 @@ interface Props {
   description: string;
   heading: string;
   pathname: string;
+  useRawTitle?: boolean;
 }
 
-const { title, description, heading, pathname } = Astro.props;
+const { title, description, heading, pathname, useRawTitle = false } = Astro.props;
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: heading, href: pathname },
 ];
+const resolvedTitle = useRawTitle ? title : `${title} | ${siteConfig.brandName}`;
 ---
 
 <BaseLayout
-  title={`${title} | ${siteConfig.brandName}`}
+  title={resolvedTitle}
   description={description}
   structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
 >

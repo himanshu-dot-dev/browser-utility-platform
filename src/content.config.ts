@@ -9,7 +9,7 @@ const guides = defineCollection({
     description: z.string(),
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
-    category: z.enum(['image-tools', 'privacy-tools', 'pdf-tools', 'architecture']),
+    category: z.enum(['image-tools', 'privacy-tools', 'pdf-tools', 'developer-tools', 'architecture']),
     readingMinutes: z.number().int().positive(),
     relatedToolIds: z.array(z.string()).default([]),
   }),

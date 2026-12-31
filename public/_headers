@@ -1,22 +1,25 @@
-# Prevent search engines from indexing Cloudflare temporary preview hosts
+# Prevent search engines from indexing Cloudflare temporary preview hosts while allowing crawlers to observe noindex, follow.
 # Cloudflare _headers allows only ONE splat (*) per pattern, so use named :placeholders for host segments.
 https://:project.pages.dev/*
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: noindex, follow
 
 https://:sub.:project.pages.dev/*
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: noindex, follow
 
 https://:worker.:account.workers.dev/*
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: noindex, follow
 
 https://:worker.workers.dev/*
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: noindex, follow
 
-# Immutable long-lived caching for hashed static bundles & self-hosted WASM
+# Immutable long-lived caching for hashed static bundles, self-hosted fonts & WASM
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
 /wasm/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Baseline security headers (deliberately no COOP/COEP to preserve future AdSense compatibility)

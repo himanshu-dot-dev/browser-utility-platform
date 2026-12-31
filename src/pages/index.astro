@@ -12,7 +12,11 @@ const guides = (await getCollection('guides'))
   .slice(0, 3);
 ---
 
-<BaseLayout structuredData={buildWebSiteJsonLd()}>
+<BaseLayout
+  title={`TabTinker — Free Online Image, PDF, Privacy & Dev Tools`}
+  description="Compress and convert images, strip EXIF/GPS metadata, edit PDFs, and run developer utilities directly inside your browser. Zero uploads."
+  structuredData={buildWebSiteJsonLd()}
+>
   <!-- Seamless Editorial Hero + Single Unified Command Bar -->
   <section class="hero-surface px-4 pb-8 pt-12 text-center sm:px-6 sm:pt-14">
     <div class="mx-auto max-w-[1180px]">
@@ -22,9 +26,9 @@ const guides = (await getCollection('guides'))
           running strictly in your browser.
         </span>
       </h1>
-      <p class="mx-auto mt-4 max-w-[560px] text-[15.5px] leading-relaxed text-[var(--text-secondary)]">
-        Shrink photos, remove hidden GPS location data, and merge or edit PDFs directly in your
-        browser — fast, free, and without uploading files to any server.
+      <p class="mx-auto mt-4 max-w-[580px] text-[15.5px] leading-relaxed text-[var(--text-secondary)]">
+        Shrink photos, strip hidden GPS data, merge or edit PDFs, and run developer utilities
+        directly in your browser — fast, free, and without uploading files to any server.
       </p>
 
       <QuickStartRouter client:load />

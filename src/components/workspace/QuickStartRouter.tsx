@@ -183,7 +183,7 @@ export function QuickStartRouter() {
           type="search"
           value={query}
           onChange={(e) => updateSearch(e.target.value)}
-          placeholder="Search tools by task or format (Compress, EXIF, Merge PDF)…"
+          placeholder="Search tools by task or format (Compress, EXIF, Merge PDF, JSON)…"
           className="min-w-0 flex-1 border-0 bg-transparent px-1.5 py-2 text-[14.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
         />
         {query && (
@@ -206,6 +206,7 @@ export function QuickStartRouter() {
           ref={fileInputRef}
           id={fileInputId}
           type="file"
+          aria-label="Choose a local file to match with a browser tool"
           accept="image/*,.svg,application/pdf,.pdf,.zip"
           onChange={handleChange}
           className="sr-only"
