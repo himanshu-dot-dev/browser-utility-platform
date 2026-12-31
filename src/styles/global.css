@@ -449,6 +449,28 @@
   animation: ulPanelIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes heroFloatY {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(calc(var(--float-rot, 0deg) + 3deg));
+  }
+}
+
+.hero-float-slow {
+  animation: heroFloatY 6.5s ease-in-out infinite;
+}
+
+.hero-float-med {
+  animation: heroFloatY 5.2s ease-in-out infinite 0.7s;
+}
+
+.hero-float-alt {
+  animation: heroFloatY 5.8s ease-in-out infinite 1.4s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -462,7 +484,11 @@
   .control-btn {
     transition: none !important;
   }
-  .ws-panel-enter {
+  .ws-panel-enter,
+  .hero-float-slow,
+  .hero-float-med,
+  .hero-float-alt {
     animation: none !important;
+    transform: rotate(var(--float-rot, 0deg));
   }
 }

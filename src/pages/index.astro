@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroFloatingIcons from '@/components/static/HeroFloatingIcons.astro';
 import { QuickStartRouter } from '@/components/workspace/QuickStartRouter';
 import { ToolWorkbenchFilter } from '@/components/workspace/ToolWorkbenchFilter';
 import { siteConfig } from '@/config/site.config';
@@ -18,8 +19,9 @@ const guides = (await getCollection('guides'))
   structuredData={buildWebSiteJsonLd()}
 >
   <!-- Seamless Editorial Hero + Single Unified Command Bar -->
-  <section class="hero-surface px-4 pb-8 pt-12 text-center sm:px-6 sm:pt-14">
-    <div class="mx-auto max-w-[1180px]">
+  <section class="hero-surface relative overflow-hidden px-4 pb-8 pt-12 text-center sm:px-6 sm:pt-14">
+    <HeroFloatingIcons />
+    <div class="relative z-10 mx-auto max-w-[1180px]">
       <h1 class="mx-auto max-w-[740px] text-[32px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[var(--text-primary)] sm:text-[50px]">
         File tools built for speed,
         <span class="block font-bold text-[var(--text-secondary)]">

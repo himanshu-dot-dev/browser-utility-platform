@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from '@/config/site.config';
+import BrandMark from '@/components/static/BrandMark.astro';
 import ShareButton from '@/components/static/ShareButton.astro';
 import ThemeToggle from '@/components/static/ThemeToggle.astro';
 
@@ -12,20 +13,8 @@ const currentPath = Astro.url.pathname;
       href="/"
       class="font-display inline-flex min-h-[44px] items-center gap-2.5 text-[17px] font-bold tracking-tight text-[var(--text-primary)] no-underline"
     >
-      <span aria-hidden="true" class="inline-flex items-center justify-center text-[var(--accent)]">
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <rect x="4" y="4" width="12" height="12" rx="2.5"></rect>
-          <path d="M9 20h9a2 2 0 0 0 2-2V9"></path>
-        </svg>
+      <span aria-hidden="true" class="inline-flex items-center justify-center">
+        <BrandMark size={26} uid="header" />
       </span>
       <span>{siteConfig.brandName}</span>
     </a>
