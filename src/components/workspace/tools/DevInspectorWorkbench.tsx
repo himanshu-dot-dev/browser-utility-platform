@@ -6,7 +6,7 @@ import { NoticeBanner } from '../NoticeBanner';
 export type DevInspectorMode = 'url' | 'jwt' | 'regex';
 
 const SAMPLE_JWT =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlV0aWxpdHkgTGFiIiwicm9sZSI6ImRldmVsb3BlciIsImlhdCI6MTc5ODYyMDAwMCwiZXhwIjoxODMwMTU2MDAwfQ.demo_signature_only';
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlRhYlRpbmtlciIsInJvbGUiOiJkZXZlbG9wZXIiLCJpYXQiOjE3OTg2MjAwMDAsImV4cCI6MTgzMDE1NjAwMH0.demo_signature_only';
 
 export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
   const mainInputId = useId();

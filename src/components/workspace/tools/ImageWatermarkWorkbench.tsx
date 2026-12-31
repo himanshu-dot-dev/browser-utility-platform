@@ -38,7 +38,7 @@ export function ImageWatermarkWorkbench() {
 
   const batch = useBatchProcessor<{ width: number; height: number }>('watermarked-images.zip');
 
-  const [text, setText] = useState('© Utility Lab');
+  const [text, setText] = useState('© TabTinker');
   const [position, setPosition] = useState<WatermarkPosition>('bottom-right');
   const [opacityPct, setOpacityPct] = useState(40);
   const [fontScale, setFontScale] = useState(4);

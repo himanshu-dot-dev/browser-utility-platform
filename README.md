@@ -1,10 +1,10 @@
-# Utility Lab (`browser-utility-platform`)
+# TabTinker (`https://tabtinker.com/`)
 
-> **Note:** **Utility Lab** is an internal codename only, not the final public brand. Branding, site name, canonical URLs, sitemap URLs, and domain settings will remain centralized and configurable until the final public brand and domain are selected.
+Privacy-first browser file & developer utility workshop running via JavaScript, WebAssembly, and Web Workers with zero file uploads.
 
-## Temporary Project Identifiers
+## Project Configuration
 
-- **Internal project name:** Utility Lab
-- **Project folder / GitHub repository:** `browser-utility-platform`
-- **Cloudflare Pages project slug:** `browser-utility-platform`
-- **Production domain:** Undecided
+- **Brand name:** TabTinker
+- **Production domain:** `https://tabtinker.com/`
+- **Repository / Cloudflare Worker:** `browser-utility-platform`
+- **Central config:** `src/config/site.config.ts` & `astro.config.mjs`

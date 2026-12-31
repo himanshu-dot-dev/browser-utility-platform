@@ -1,9 +1,5 @@
 /**
- * Central site, brand, domain, and deployment configuration.
- *
- * IMPORTANT: "Utility Lab" is an internal codename only, not the final public brand.
- * Swap `brandName`, `shortName`, `tagline`, `contactEmail`, and `PUBLIC_SITE_URL`
- * here when the final .com brand and domain are selected.
+ * Central site, brand, domain, and deployment configuration for TabTinker.
  */
 
 export interface CategoryMeta {
@@ -14,10 +10,10 @@ export interface CategoryMeta {
   readonly order: number;
 }
 
-const DEFAULT_PREVIEW_URL = 'https://browser-utility-platform.pages.dev';
+const DEFAULT_SITE_URL = 'https://tabtinker.com';
 
 function normalizeOrigin(rawUrl: string | undefined): string {
-  const value = (rawUrl ?? '').trim() || DEFAULT_PREVIEW_URL;
+  const value = (rawUrl ?? '').trim() || DEFAULT_SITE_URL;
   return value.replace(/\/+$/, '');
 }
 
@@ -36,11 +32,11 @@ const isPagesDevPreview =
   resolvedSiteUrl.includes('localhost');
 
 export const siteConfig = {
-  brandName: 'Utility Lab',
-  shortName: 'Utility Lab',
-  tagline: 'Privacy-first browser file workshop. Zero uploads, zero sign-ups.',
+  brandName: 'TabTinker',
+  shortName: 'TabTinker',
+  tagline: 'Privacy-first browser file & dev workshop. Zero uploads, zero sign-ups.',
   description:
-    'Compress, resize, convert images, strip EXIF/GPS metadata, and organize PDFs directly inside your browser. All files stay on your device.',
+    'Compress, resize, and convert images, strip EXIF/GPS metadata, edit PDFs, and run developer utilities directly inside your browser. Zero uploads.',
   siteUrl: resolvedSiteUrl,
   isPreviewDeployment: forcePreviewNoindex || isPagesDevPreview,
   sitemapPath: '/sitemap-index.xml',

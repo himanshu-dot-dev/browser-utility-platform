@@ -179,8 +179,8 @@ async function runTests() {
   assert.ok(csvOut.includes('"hello, world"'));
   assert.equal(JSON.parse(csvToJson(csvOut))[0].a, 'hello, world');
   assert.ok(formatXmlString('<a><b>hi</b></a>', 2).includes('\n  <b>hi</b>'));
-  const b64 = utf8ToBase64('Utility Lab 🚀', true);
-  assert.equal(base64ToUtf8(b64), 'Utility Lab 🚀');
+  const b64 = utf8ToBase64('TabTinker 🚀', true);
+  assert.equal(base64ToUtf8(b64), 'TabTinker 🚀');
   assert.equal(decodeHtmlEntities(encodeHtmlEntities('<script>"&\'')), '<script>"&\'');
   const jwt = decodeJwtToken(
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJpYXQiOjE3OTg2MjAwMDB9.sig',

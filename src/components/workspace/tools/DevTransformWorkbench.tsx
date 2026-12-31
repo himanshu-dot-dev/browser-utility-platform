@@ -15,10 +15,10 @@ import { NoticeBanner } from '../NoticeBanner';
 export type DevTransformMode = 'json' | 'json-csv' | 'xml' | 'base64' | 'html-entity';
 
 const SAMPLE_BY_MODE: Record<DevTransformMode, string> = {
-  json: '{"project":"Utility Lab","browserOnly":true,"categories":["image","privacy","pdf","dev"],"limits":{"maxMB":30}}',
+  json: '{"project":"TabTinker","domain":"tabtinker.com","browserOnly":true,"categories":["image","privacy","pdf","dev"],"limits":{"maxMB":30}}',
   'json-csv': '[{"name":"Image Compressor","category":"image-tools","offline":true},{"name":"PDF Merger","category":"pdf-tools","offline":true}]',
   xml: '<tools><tool id="1" category="image"><name>Image Compressor</name><local>true</local></tool></tools>',
-  base64: 'Hello from Utility Lab — 100% browser processing!',
+  base64: 'Hello from TabTinker — 100% browser processing!',
   'html-entity': '<a href="https://example.com/?q=1&b=2">Click "Here"</a>',
 };
 
