@@ -44,10 +44,14 @@ export function ToolWorkbenchFilter({ categories, tools }: ToolWorkbenchFilterPr
     });
   }, [tools, selectedTab, normalizedQuery]);
 
+  const liveCount = useMemo(() => tools.filter((t) => t.status === 'live').length, [tools]);
+
   const countByCategory = useMemo(() => {
     const map = new Map<CategoryMeta['slug'], number>();
     for (const t of tools) {
-      map.set(t.category, (map.get(t.category) ?? 0) + 1);
+      if (t.status === 'live') {
+        map.set(t.category, (map.get(t.category) ?? 0) + 1);
+      }
     }
     return map;
   }, [tools]);
@@ -82,7 +86,7 @@ export function ToolWorkbenchFilter({ categories, tools }: ToolWorkbenchFilterPr
                 : 'border-transparent bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
             }`}
           >
-            All Tools ({tools.length})
+            All Tools ({liveCount})
           </button>
 
           {categories.map((cat) => {
@@ -121,7 +125,7 @@ export function ToolWorkbenchFilter({ categories, tools }: ToolWorkbenchFilterPr
             onClick={resetFilters}
             className="control-btn mt-3 border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[var(--accent-text)] hover:border-[var(--accent)]"
           >
-            Show All {tools.length} Tools
+            Show All {liveCount} Live Tools
           </button>
         </div>
       ) : (
@@ -144,23 +148,46 @@ export function ToolWorkbenchFilter({ categories, tools }: ToolWorkbenchFilterPr
               </div>
 
               <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
-                {items.map((tool) => (
-                  <a
-                    key={tool.id}
-                    href={`/${tool.category}/${tool.slug}/`}
-                    className="tool-row-card group"
-                  >
-                    <ToolBadgeIcon toolId={tool.id} category={tool.category} />
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-text)]">
-                        {tool.name}
-                      </h3>
-                      <p className="mt-1 text-[12.5px] leading-snug text-[var(--text-secondary)]">
-                        {tool.summary}
-                      </p>
+                {items.map((tool) =>
+                  tool.status === 'live' ? (
+                    <a
+                      key={tool.id}
+                      href={`/${tool.category}/${tool.slug}/`}
+                      className="tool-row-card group"
+                    >
+                      <ToolBadgeIcon toolId={tool.id} category={tool.category} />
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-text)]">
+                          {tool.name}
+                        </h3>
+                        <p className="mt-1 text-[12.5px] leading-snug text-[var(--text-secondary)]">
+                          {tool.summary}
+                        </p>
+                      </div>
+                    </a>
+                  ) : (
+                    <div
+                      key={tool.id}
+                      className="tool-row-card opacity-75"
+                      aria-label={`${tool.name} — Coming soon`}
+                    >
+                      <ToolBadgeIcon toolId={tool.id} category={tool.category} />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <h3 className="text-sm font-bold text-[var(--text-secondary)]">
+                            {tool.name}
+                          </h3>
+                          <span className="mono-data rounded-full border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--text-muted)]">
+                            Coming Soon
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[12.5px] leading-snug text-[var(--text-muted)]">
+                          {tool.summary}
+                        </p>
+                      </div>
                     </div>
-                  </a>
-                ))}
+                  ),
+                )}
               </div>
             </section>
           ))}

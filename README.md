@@ -6,5 +6,5 @@ Privacy-first browser file & developer utility workshop running via JavaScript, 
 
 - **Brand name:** TabTinker
 - **Production domain:** `https://tabtinker.com/`
-- **Repository / Cloudflare Worker:** `browser-utility-platform`
+- **Repository / Cloudflare Worker:** `tabtinker`
 - **Central config:** `src/config/site.config.ts` & `astro.config.mjs`

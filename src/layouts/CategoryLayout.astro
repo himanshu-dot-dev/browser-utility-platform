@@ -13,7 +13,9 @@ interface Props {
 }
 
 const { category } = Astro.props;
-const tools = getToolsByCategory(category.slug);
+const allCategoryTools = getToolsByCategory(category.slug);
+const tools = allCategoryTools.filter((t) => t.status === 'live');
+const plannedTools = allCategoryTools.filter((t) => t.status === 'planned');
 const toolById = new Map<string, ToolDescriptor>(tools.map((t) => [t.id, t]));
 const doc = categoryDocsBySlug[category.slug];
 
@@ -111,6 +113,52 @@ const breadcrumbs = [
               </section>
             );
           })
+        }
+        {
+          plannedTools.length > 0 && (
+            <section aria-labelledby="coming-soon-heading">
+              <div class="mb-3.5">
+                <h2
+                  id="coming-soon-heading"
+                  class="font-display text-lg font-bold tracking-tight text-[var(--text-primary)]"
+                >
+                  Coming Soon
+                </h2>
+                <p class="mt-1 text-sm text-[var(--text-secondary)]">
+                  Planned browser-side utilities currently in development for this category.
+                </p>
+              </div>
+
+              <div class="divide-y divide-[var(--border-subtle)] overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] opacity-85">
+                {plannedTools.map((tool) => (
+                  <div class="flex flex-col justify-between gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
+                    <div class="flex min-w-0 items-start gap-3">
+                      <ToolBadgeIcon toolId={tool.id} category={tool.category} />
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <h3 class="text-base font-semibold text-[var(--text-secondary)]">
+                            {tool.name}
+                          </h3>
+                          <span class="mono-data rounded-full border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+                            Coming Soon
+                          </span>
+                        </div>
+                        <p class="mt-1 max-w-2xl text-sm text-[var(--text-muted)]">
+                          {tool.summary}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex shrink-0 items-center gap-3 pl-8 sm:pl-0">
+                      <span class="mono-data text-xs text-[var(--text-muted)]">
+                        {tool.formats.join(' · ')}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
         }
       </div>
     </section>
@@ -212,6 +260,52 @@ const breadcrumbs = [
               </div>
             </details>
           ))
+        }
+        {
+          plannedTools.length > 0 && (
+            <section aria-labelledby="coming-soon-heading">
+              <div class="mb-3.5">
+                <h2
+                  id="coming-soon-heading"
+                  class="font-display text-lg font-bold tracking-tight text-[var(--text-primary)]"
+                >
+                  Coming Soon
+                </h2>
+                <p class="mt-1 text-sm text-[var(--text-secondary)]">
+                  Planned browser-side utilities currently in development for this category.
+                </p>
+              </div>
+
+              <div class="divide-y divide-[var(--border-subtle)] overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] opacity-85">
+                {plannedTools.map((tool) => (
+                  <div class="flex flex-col justify-between gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
+                    <div class="flex min-w-0 items-start gap-3">
+                      <ToolBadgeIcon toolId={tool.id} category={tool.category} />
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <h3 class="text-base font-semibold text-[var(--text-secondary)]">
+                            {tool.name}
+                          </h3>
+                          <span class="mono-data rounded-full border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+                            Coming Soon
+                          </span>
+                        </div>
+                        <p class="mt-1 max-w-2xl text-sm text-[var(--text-muted)]">
+                          {tool.summary}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex shrink-0 items-center gap-3 pl-8 sm:pl-0">
+                      <span class="mono-data text-xs text-[var(--text-muted)]">
+                        {tool.formats.join(' · ')}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
         }
       </div>
     </section>
