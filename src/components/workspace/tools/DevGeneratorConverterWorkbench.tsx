@@ -109,8 +109,8 @@ export function DevGeneratorConverterWorkbench({
     const formattedList = uuids.map(formatUuid).join('\n');
     return (
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="surface-panel space-y-4 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div className="surface-panel flex min-w-0 flex-col space-y-4 p-5">
+          <div className="flex min-h-[36px] flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
             <h2 className="text-sm font-semibold text-[var(--text-primary)]">
               UUID v4 Generator
             </h2>
@@ -158,7 +158,7 @@ export function DevGeneratorConverterWorkbench({
               />
             </div>
 
-            <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+            <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 text-xs text-[var(--text-secondary)]">
               <input
                 type="checkbox"
                 checked={uuidUpper}
@@ -168,7 +168,7 @@ export function DevGeneratorConverterWorkbench({
               <span>Uppercase</span>
             </label>
 
-            <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+            <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 text-xs text-[var(--text-secondary)]">
               <input
                 type="checkbox"
                 checked={uuidNoHyphens}
@@ -184,12 +184,12 @@ export function DevGeneratorConverterWorkbench({
             readOnly
             rows={8}
             value={formattedList}
-            className="mono-data w-full rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--text-primary)]"
+            className="mono-data block w-full flex-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--text-primary)]"
           />
         </div>
 
-        <div className="surface-panel space-y-4 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <div className="surface-panel min-w-0 space-y-4 p-5">
+          <div className="flex min-h-[36px] flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
             <h2 className="text-sm font-semibold text-[var(--text-primary)]">
               Strong Password Generator
             </h2>
@@ -250,7 +250,7 @@ export function DevGeneratorConverterWorkbench({
               ['digits', 'Numbers (0-9)'],
               ['symbols', 'Symbols (!@#$...)'],
             ] as const).map(([key, label]) => (
-              <label key={key} className="flex items-center gap-2">
+              <label key={key} className="flex min-h-[28px] cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
                   checked={pwdOpts[key]}
@@ -306,8 +306,8 @@ export function DevGeneratorConverterWorkbench({
             ['Binary (Base 2)', binStr, 2],
             ['Octal (Base 8)', octStr, 8],
           ] as const).map(([label, val, radix]) => (
-            <div key={radix}>
-              <div className="mb-1 flex items-center justify-between">
+            <div key={radix} className="min-w-0">
+              <div className="mb-1 flex min-h-[20px] items-center justify-between gap-2">
                 <span className="text-xs font-medium text-[var(--text-secondary)]">{label}</span>
                 <button
                   type="button"
@@ -382,10 +382,10 @@ export function DevGeneratorConverterWorkbench({
           </NoticeBanner>
         )}
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className={`grid gap-3 ${charDir === 'to-codes' ? 'sm:grid-cols-2' : 'grid-cols-1'}`}>
           {(charDir === 'to-codes' || charDir === 'from-ascii') && (
-            <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
-              <div className="mb-1 flex justify-between text-xs">
+            <div className="min-w-0 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
+              <div className="mb-1 flex min-h-[20px] items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-[var(--text-muted)]">
                   {charDir === 'to-codes' ? 'ASCII / UTF Code Points' : 'Decoded Text'}
                 </span>
@@ -402,8 +402,8 @@ export function DevGeneratorConverterWorkbench({
           )}
 
           {(charDir === 'to-codes' || charDir === 'from-unicode') && (
-            <div className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
-              <div className="mb-1 flex justify-between text-xs">
+            <div className="min-w-0 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
+              <div className="mb-1 flex min-h-[20px] items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-[var(--text-muted)]">
                   {charDir === 'to-codes' ? 'Unicode Escapes' : 'Decoded Text'}
                 </span>

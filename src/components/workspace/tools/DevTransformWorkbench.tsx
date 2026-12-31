@@ -135,7 +135,7 @@ export function DevTransformWorkbench({ mode }: { mode: DevTransformMode }) {
   return (
     <div className="surface-panel space-y-4 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3.5">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {mode === 'json' &&
             ([
               ['format2', 'Beautify (2sp)'],
@@ -246,7 +246,7 @@ export function DevTransformWorkbench({ mode }: { mode: DevTransformMode }) {
                 Decode ← Base64
               </button>
               {b64Direction === 'encode' && (
-                <label className="flex items-center gap-1.5 px-2 text-xs text-[var(--text-secondary)]">
+                <label className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 px-2 text-xs text-[var(--text-secondary)]">
                   <input
                     type="checkbox"
                     checked={b64UrlSafe}
@@ -286,7 +286,7 @@ export function DevTransformWorkbench({ mode }: { mode: DevTransformMode }) {
                 Unescape HTML
               </button>
               {htmlDirection === 'escape' && (
-                <label className="flex items-center gap-1.5 px-2 text-xs text-[var(--text-secondary)]">
+                <label className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 px-2 text-xs text-[var(--text-secondary)]">
                   <input
                     type="checkbox"
                     checked={htmlNonAscii}
@@ -326,8 +326,8 @@ export function DevTransformWorkbench({ mode }: { mode: DevTransformMode }) {
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div>
-          <div className="mb-1.5 flex items-center justify-between">
+        <div className="flex min-w-0 flex-col">
+          <div className="mb-2 flex min-h-[30px] items-center justify-between gap-2">
             <label htmlFor={inputId} className="text-xs font-semibold text-[var(--text-primary)]">
               Input
             </label>
@@ -342,12 +342,12 @@ export function DevTransformWorkbench({ mode }: { mode: DevTransformMode }) {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Paste text or code here..."
             spellCheck={false}
-            className="mono-data w-full rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--text-primary)]"
+            className="mono-data block min-h-[260px] w-full flex-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--text-primary)]"
           />
         </div>
 
-        <div>
-          <div className="mb-1.5 flex items-center justify-between">
+        <div className="flex min-w-0 flex-col">
+          <div className="mb-2 flex min-h-[30px] items-center justify-between gap-2">
             <label htmlFor={outputId} className="text-xs font-semibold text-[var(--text-primary)]">
               Output
             </label>
@@ -360,7 +360,7 @@ export function DevTransformWorkbench({ mode }: { mode: DevTransformMode }) {
                   setCopied(true);
                   setTimeout(() => setCopied(false), 1600);
                 }}
-                className="inline-flex min-h-[28px] cursor-pointer items-center gap-1 rounded-[5px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] disabled:opacity-50"
+                className="inline-flex h-[30px] cursor-pointer items-center gap-1 rounded-[5px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] disabled:opacity-50"
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-[var(--success)]" aria-hidden="true" />
@@ -378,7 +378,7 @@ export function DevTransformWorkbench({ mode }: { mode: DevTransformMode }) {
                     downloadMeta.name,
                   )
                 }
-                className="inline-flex min-h-[28px] cursor-pointer items-center gap-1 rounded-[5px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] disabled:opacity-50"
+                className="inline-flex h-[30px] cursor-pointer items-center gap-1 rounded-[5px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent)] disabled:opacity-50"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Save</span>
@@ -392,7 +392,7 @@ export function DevTransformWorkbench({ mode }: { mode: DevTransformMode }) {
             value={computed.output}
             placeholder="Formatted output appears here..."
             spellCheck={false}
-            className="mono-data w-full rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--text-primary)]"
+            className="mono-data block min-h-[260px] w-full flex-1 rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--text-primary)]"
           />
         </div>
       </div>

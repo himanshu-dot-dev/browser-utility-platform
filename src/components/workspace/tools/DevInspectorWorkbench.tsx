@@ -194,7 +194,7 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
                 ].map(([label, val]) => (
                   <div
                     key={label}
-                    className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-2.5"
+                    className="min-w-0 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-2.5"
                   >
                     <p className="text-xs font-semibold text-[var(--text-muted)]">{label}</p>
                     <p className="mono-data mt-0.5 truncate text-xs text-[var(--text-primary)]">
@@ -226,20 +226,20 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
                       type="text"
                       value={k}
                       onChange={(e) => updateQueryParam(idx, e.target.value, v)}
-                      className="mono-data min-h-[38px] flex-1 rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 text-xs text-[var(--text-primary)]"
+                      className="mono-data min-h-[38px] min-w-[130px] flex-1 rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 text-xs text-[var(--text-primary)]"
                     />
                     <input
                       aria-label={`Query value ${idx + 1}`}
                       type="text"
                       value={v}
                       onChange={(e) => updateQueryParam(idx, k, e.target.value)}
-                      className="mono-data min-h-[38px] flex-1 rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 text-xs text-[var(--text-primary)]"
+                      className="mono-data min-h-[38px] min-w-[130px] flex-1 rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-subtle)] px-2.5 text-xs text-[var(--text-primary)]"
                     />
                     <button
                       type="button"
                       aria-label={`Remove parameter ${k}`}
                       onClick={() => removeQueryParam(idx)}
-                      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] text-[var(--text-muted)] hover:text-[var(--danger)]"
+                      className="inline-flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-[var(--text-muted)] hover:text-[var(--danger)]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -272,9 +272,9 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
             ].map(([key, title, val]) => (
               <div
                 key={key}
-                className="rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3"
+                className="min-w-0 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3"
               >
-                <div className="mb-1 flex items-center justify-between gap-2">
+                <div className="mb-1 flex min-h-[24px] items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[var(--text-muted)]">{title}</span>
                   <button
                     type="button"
@@ -316,7 +316,7 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
             onChange={(e) => setJwtInput(e.target.value)}
             placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
             spellCheck={false}
-            className="mono-data w-full rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs text-[var(--text-primary)]"
+            className="mono-data block w-full rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs text-[var(--text-primary)]"
           />
           <p className="text-xs text-[var(--text-muted)]">
             Decoded strictly inside your browser tab memory. Cryptographic signatures are not verified without your signing key.
@@ -331,8 +331,8 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
 
         {jwtResult && jwtResult.ok && (
           <div className="grid gap-5 lg:grid-cols-2">
-            <div className="surface-panel space-y-2.5 p-5">
-              <div className="flex items-center justify-between">
+            <div className="surface-panel min-w-0 space-y-2.5 p-5">
+              <div className="flex min-h-[28px] items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[var(--text-primary)]">Header</h2>
                 <button
                   type="button"
@@ -349,8 +349,8 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
               </pre>
             </div>
 
-            <div className="surface-panel space-y-2.5 p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="surface-panel min-w-0 space-y-2.5 p-5">
+              <div className="flex min-h-[28px] flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[var(--text-primary)]">Payload Claims</h2>
                 <div className="flex items-center gap-3">
                   {jwtResult.data.isExpired !== null && (
@@ -393,7 +393,7 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
   return (
     <div className="space-y-5">
       <div className="surface-panel space-y-4 p-5">
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-wrap items-start gap-3">
           <div className="min-w-[240px] flex-1">
             <label htmlFor={regexPatternId} className="block text-xs font-semibold text-[var(--text-primary)]">
               Regular Expression Pattern
@@ -408,21 +408,26 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 pb-1">
-            {(['g', 'i', 'm', 's', 'u'] as const).map((flag) => (
-              <label
-                key={flag}
-                className="mono-data flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-semibold text-[var(--text-primary)]"
-              >
-                <input
-                  type="checkbox"
-                  checked={flags[flag]}
-                  onChange={(e) => setFlags((prev) => ({ ...prev, [flag]: e.target.checked }))}
-                  className="h-3.5 w-3.5 accent-[var(--accent)]"
-                />
-                <span>{flag}</span>
-              </label>
-            ))}
+          <div>
+            <span className="block text-xs font-semibold text-[var(--text-primary)]">
+              Flags
+            </span>
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              {(['g', 'i', 'm', 's', 'u'] as const).map((flag) => (
+                <label
+                  key={flag}
+                  className="mono-data flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-semibold text-[var(--text-primary)]"
+                >
+                  <input
+                    type="checkbox"
+                    checked={flags[flag]}
+                    onChange={(e) => setFlags((prev) => ({ ...prev, [flag]: e.target.checked }))}
+                    className="h-3.5 w-3.5 accent-[var(--accent)]"
+                  />
+                  <span>{flag}</span>
+                </label>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -442,14 +447,14 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
             value={testText}
             onChange={(e) => setTestText(e.target.value)}
             spellCheck={false}
-            className="mono-data mt-1.5 w-full rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--text-primary)]"
+            className="mono-data mt-1.5 block w-full rounded-[var(--radius-sm)] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--text-primary)]"
           />
         </div>
       </div>
 
       {regexEval.ok && (
         <div className="grid gap-5 lg:grid-cols-12">
-          <div className="surface-panel space-y-2.5 p-5 lg:col-span-7">
+          <div className="surface-panel min-w-0 space-y-2.5 p-5 lg:col-span-7">
             <h2 className="text-sm font-semibold text-[var(--text-primary)]">
               Highlighted Matches ({regexEval.matches.length})
             </h2>
@@ -469,7 +474,7 @@ export function DevInspectorWorkbench({ mode }: { mode: DevInspectorMode }) {
             </div>
           </div>
 
-          <div className="surface-panel space-y-2.5 p-5 lg:col-span-5">
+          <div className="surface-panel min-w-0 space-y-2.5 p-5 lg:col-span-5">
             <h2 className="text-sm font-semibold text-[var(--text-primary)]">
               Match &amp; Group Details
             </h2>
