@@ -163,7 +163,7 @@ export const mvpTools: readonly ToolDescriptor[] = [
     slug: 'exif-remover',
     category: 'privacy-tools',
     name: 'Image EXIF & GPS Remover',
-    summary: 'Delete hidden GPS location and camera details before sharing photos, keeping image quality intact.',
+    summary: 'Remove hidden GPS location, camera details, and AI tags before sharing photos or images.',
     formats: ['JPG', 'PNG', 'WebP'],
     archetype: 'privacy-audit-table',
     status: 'live',

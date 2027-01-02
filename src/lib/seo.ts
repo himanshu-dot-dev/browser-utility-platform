@@ -16,7 +16,7 @@ export function buildWebSiteJsonLd(): Record<string, unknown> {
         name: siteConfig.brandName,
         description: siteConfig.description,
         url: `${siteConfig.siteUrl}/`,
-        logo: buildCanonicalUrl('/favicon.svg'),
+        logo: buildCanonicalUrl('/icon-512x512.png'),
       },
       {
         '@type': 'WebSite',

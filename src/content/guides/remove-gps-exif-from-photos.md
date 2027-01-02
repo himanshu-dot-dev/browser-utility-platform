@@ -15,6 +15,7 @@ Every photo taken by a modern smartphone can carry far more than pixels. Alongsi
 - **Timestamps & time zones:** Exact second and local offset when the photo was captured.
 - **Device fingerprint:** Phone model, lens focal length, OS version, and sometimes editing software history.
 - **Embedded thumbnails:** Some cameras store a small preview thumbnail inside EXIF—meaning if you crop an image carelessly without stripping EXIF, the old uncropped thumbnail can remain hidden inside the header.
+- **App & AI creation labels:** Editing apps and AI image generators often save hidden tags showing which software or AI tool created the image (including Content Credentials / C2PA tags that social media platforms check). Stripping file metadata clears those hidden file labels too, though it does not remove visible watermarks.
 
 ## Lossless Stripping vs. Re-Encoding
 

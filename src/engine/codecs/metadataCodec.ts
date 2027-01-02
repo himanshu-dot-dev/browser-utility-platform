@@ -85,8 +85,9 @@ export async function inspectImageMetadata(buffer: ArrayBuffer): Promise<Metadat
 }
 
 /**
- * Losslessly strips EXIF/XMP (APP1), IPTC/Photoshop (APP13), and JPEG comments (COM)
- * directly from JPEG marker segments while preserving image pixels and ICC color profiles (APP2).
+ * Losslessly strips EXIF/XMP (APP1), JUMBF/C2PA Content Credentials (APP11),
+ * IPTC/Photoshop (APP13), and JPEG comments (COM) directly from JPEG marker
+ * segments while preserving image pixels and ICC color profiles (APP2).
  */
 export function stripJpegMetadataLossless(buffer: ArrayBuffer): Uint8Array {
   const bytes = new Uint8Array(buffer);
@@ -137,8 +138,8 @@ export function stripJpegMetadataLossless(buffer: ArrayBuffer): Uint8Array {
 
     const segmentEnd = offset + segmentLength;
 
-    // Strip APP1 (0xE1: EXIF/XMP), APP13 (0xED: IPTC), COM (0xFE: Comments)
-    const shouldStrip = code === 0xe1 || code === 0xed || code === 0xfe;
+    // Strip APP1 (0xE1: EXIF/XMP), APP11 (0xEB: JUMBF/C2PA), APP13 (0xED: IPTC), COM (0xFE: Comments)
+    const shouldStrip = code === 0xe1 || code === 0xeb || code === 0xed || code === 0xfe;
     if (!shouldStrip) {
       chunks.push(new Uint8Array([marker, code]));
       chunks.push(bytes.subarray(offset, segmentEnd));
